@@ -1,0 +1,189 @@
+[
+  {
+    "schema_id": "ecom_product_flat_v1",
+    "domain": "ecommerce",
+    "subdomain": "products",
+    "concept_group": "product_listing_core",
+    "variant": "A_flat",
+    "complexity": "basic",
+    "split_role": "train_seen",
+    "features": ["flat", "number", "integer", "boolean", "nullable"],
+    "description": "Flat e-commerce product listing schema.",
+    "schema": {
+      "product_name": "string",
+      "brand": "string",
+      "category": "string",
+      "price": "number",
+      "currency": "string",
+      "in_stock": "boolean",
+      "warranty_months": "integer"
+    },
+    "sample_input": "Sony WH-1000XM5 Wireless Headphones in the Audio category are currently in stock for $348.00. Warranty information is not listed.",
+    "sample_output": {
+      "product_name": "Sony WH-1000XM5 Wireless Headphones",
+      "brand": "Sony",
+      "category": "Audio",
+      "price": 348.0,
+      "currency": "USD",
+      "in_stock": true,
+      "warranty_months": null
+    }
+  },
+  {
+    "schema_id": "ecom_product_nested_v1",
+    "domain": "ecommerce",
+    "subdomain": "products",
+    "concept_group": "product_listing_core",
+    "variant": "B_nested",
+    "complexity": "intermediate",
+    "split_role": "train_seen",
+    "features": ["nested_object", "number", "integer", "boolean", "nullable"],
+    "description": "Nested e-commerce product schema separating catalog metadata, pricing, and availability.",
+    "schema": {
+      "item": {
+        "title": "string",
+        "manufacturer": "string",
+        "department": "string"
+      },
+      "pricing": {
+        "amount": "number",
+        "currency": "string"
+      },
+      "availability": {
+        "is_available": "boolean",
+        "warranty_period_months": "integer"
+      }
+    },
+    "sample_input": "Sony WH-1000XM5 Wireless Headphones in the Audio category are currently in stock for $348.00. Warranty information is not listed.",
+    "sample_output": {
+      "item": {
+        "title": "Sony WH-1000XM5 Wireless Headphones",
+        "manufacturer": "Sony",
+        "department": "Audio"
+      },
+      "pricing": {
+        "amount": 348.0,
+        "currency": "USD"
+      },
+      "availability": {
+        "is_available": true,
+        "warranty_period_months": null
+      }
+    }
+  },
+  {
+    "schema_id": "ecom_product_synonym_v1",
+    "domain": "ecommerce",
+    "subdomain": "products",
+    "concept_group": "product_listing_core",
+    "variant": "C_synonym_restructured",
+    "complexity": "intermediate",
+    "split_role": "unseen_schema",
+    "features": ["nested_object", "synonym_keys", "camelCase", "number", "boolean", "nullable"],
+    "description": "Held-out camelCase synonym variant for product listings.",
+    "schema": {
+      "skuTitle": "string",
+      "maker": "string",
+      "productType": "string",
+      "offer": {
+        "listPrice": "number",
+        "currencyCode": "string",
+        "stockStatus": "boolean"
+      },
+      "warrantyMonths": "integer"
+    },
+    "sample_input": "Sony WH-1000XM5 Wireless Headphones in the Audio category are currently in stock for $348.00. Warranty information is not listed.",
+    "sample_output": {
+      "skuTitle": "Sony WH-1000XM5 Wireless Headphones",
+      "maker": "Sony",
+      "productType": "Audio",
+      "offer": {
+        "listPrice": 348.0,
+        "currencyCode": "USD",
+        "stockStatus": true
+      },
+      "warrantyMonths": null
+    }
+  },
+  {
+    "schema_id": "ecom_tech_specs_v1",
+    "domain": "ecommerce",
+    "subdomain": "specifications",
+    "concept_group": "hardware_specifications",
+    "variant": "A_specs_arrays",
+    "complexity": "advanced",
+    "split_role": "train_seen",
+    "features": ["nested_object", "array_of_strings", "integer", "number", "nullable"],
+    "description": "Structured technical specification extraction with arrays and nested hardware specs.",
+    "schema": {
+      "model_name": "string",
+      "hardware": {
+        "processor": "string",
+        "ram_gb": "integer",
+        "storage_gb": "integer",
+        "weight_kg": "number"
+      },
+      "ports": ["string"],
+      "battery_hours": "number"
+    },
+    "sample_input": "The AeroBook Pro 14 runs on an AMD Ryzen 7 8845HS with 16 GB RAM, 512 GB SSD, and weighs 1.35 kg. Connectivity includes 2x USB-C, HDMI 2.1, and an audio jack.",
+    "sample_output": {
+      "model_name": "AeroBook Pro 14",
+      "hardware": {
+        "processor": "AMD Ryzen 7 8845HS",
+        "ram_gb": 16,
+        "storage_gb": 512,
+        "weight_kg": 1.35
+      },
+      "ports": ["2x USB-C", "HDMI 2.1", "audio jack"],
+      "battery_hours": null
+    }
+  },
+  {
+    "schema_id": "ecom_order_discount_v1",
+    "domain": "ecommerce",
+    "subdomain": "pricing_offers",
+    "concept_group": "order_pricing_summary",
+    "variant": "A_unseen_pricing",
+    "complexity": "advanced",
+    "split_role": "unseen_schema",
+    "features": ["nested_object", "array_of_objects", "integer", "number", "nullable"],
+    "description": "Held-out order and discount summary schema with itemized cart and coupon fields.",
+    "schema": {
+      "order_id": "string",
+      "items": [
+        {
+          "name": "string",
+          "qty": "integer",
+          "price": "number"
+        }
+      ],
+      "discount": {
+        "promo_code": "string",
+        "discount_amount": "number"
+      },
+      "final_total": "number"
+    },
+    "sample_input": "Order ORD-9921 contains 1 Mechanical Keyboard (4500) and 2 Desk Mats (600 each). Applied code SAVE500 for 500 off; final total paid is 5200.",
+    "sample_output": {
+      "order_id": "ORD-9921",
+      "items": [
+        {
+          "name": "Mechanical Keyboard",
+          "qty": 1,
+          "price": 4500
+        },
+        {
+          "name": "Desk Mat",
+          "qty": 2,
+          "price": 600
+        }
+      ],
+      "discount": {
+        "promo_code": "SAVE500",
+        "discount_amount": 500
+      },
+      "final_total": 5200
+    }
+  }
+]

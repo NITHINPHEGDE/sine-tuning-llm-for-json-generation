@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "description": "Supported extraction domains and schema type DSL for Phase 2 (Steps 3 & 4).",
+  "allowed_primitive_types": [
+    "string",
+    "integer",
+    "number",
+    "boolean",
+    "date"
+  ],
+  "missing_value_policy": "Set missing or unsupported fields to null. Never infer or hallucinate values not grounded in the input text.",
+  "domains": [
+    {
+      "id": "finance",
+      "name": "Finance",
+      "subdomains": ["bank_transactions", "loans", "invoices"],
+      "target_examples": 1000,
+      "default_split_role": "seen",
+      "description": "Bank transactions, loan terms, and itemized invoices with currencies, dates, and tax calculations."
+    },
+    {
+      "id": "hr",
+      "name": "HR",
+      "subdomains": ["resumes", "job_descriptions", "employee_profiles"],
+      "target_examples": 1000,
+      "default_split_role": "seen",
+      "description": "Candidate resumes, job postings, and employee compensation/role records."
+    },
+    {
+      "id": "ecommerce",
+      "name": "E-commerce",
+      "subdomains": ["products", "pricing_offers", "specifications"],
+      "target_examples": 1000,
+      "default_split_role": "seen",
+      "description": "Product catalog listings, pricing/discounts, variants, and technical specifications."
+    },
+    {
+      "id": "legal",
+      "name": "Legal",
+      "subdomains": ["contracts", "agreements", "obligations"],
+      "target_examples": 1000,
+      "default_split_role": "unseen_domain",
+      "description": "Contracts, NDAs, and party obligations. Designated default held-out unseen domain for Step 8 generalization."
+    },
+    {
+      "id": "general",
+      "name": "General",
+      "subdomains": ["people", "dates_locations", "events"],
+      "target_examples": 1000,
+      "default_split_role": "seen",
+      "description": "General-domain biographical notes, events, dates, locations, and organizations."
+    }
+  ]
+}

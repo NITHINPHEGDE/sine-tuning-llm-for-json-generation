@@ -1,0 +1,70 @@
+[
+  {
+    "schema_id": "ood_vehicle_ownership_v1",
+    "domain": "automotive",
+    "subdomain": "vehicle_purchase",
+    "concept_group": "vehicle_ownership_step15",
+    "variant": "A_unseen_domain_nested",
+    "complexity": "intermediate",
+    "split_role": "unseen_domain",
+    "features": ["nested_object", "integer", "number", "nullable"],
+    "description": "Signature Step 15 unseen-domain & unseen-schema generalization benchmark.",
+    "schema": {
+      "vehicle_details": {
+        "manufacturer": "string",
+        "model": "string",
+        "year": "integer",
+        "fuel_type": "string"
+      },
+      "ownership": {
+        "owner": "string",
+        "purchase_price": "number"
+      }
+    },
+    "sample_input": "Arun purchased a 2024 Tata Nexon EV for ₹15 lakh. He uses it for daily commuting.",
+    "sample_output": {
+      "vehicle_details": {
+        "manufacturer": "Tata",
+        "model": "Nexon EV",
+        "year": 2024,
+        "fuel_type": null
+      },
+      "ownership": {
+        "owner": "Arun",
+        "purchase_price": 1500000
+      }
+    }
+  },
+  {
+    "schema_id": "ood_clinical_visit_v1",
+    "domain": "healthcare",
+    "subdomain": "clinic_summary",
+    "concept_group": "patient_visit_summary",
+    "variant": "A_unseen_domain_arrays",
+    "complexity": "advanced",
+    "split_role": "unseen_domain",
+    "features": ["nested_object", "array_of_strings", "date", "integer", "boolean", "nullable"],
+    "description": "Out-of-domain clinical appointment schema for zero-shot generalization testing.",
+    "schema": {
+      "patient": {
+        "name": "string",
+        "age": "integer"
+      },
+      "visit_date": "date",
+      "reported_symptoms": ["string"],
+      "follow_up_required": "boolean",
+      "prescribed_medication": "string"
+    },
+    "sample_input": "On 2026-08-12, patient Devika Iyer (age 41) visited reporting persistent cough and mild fever. A follow-up visit is required in one week.",
+    "sample_output": {
+      "patient": {
+        "name": "Devika Iyer",
+        "age": 41
+      },
+      "visit_date": "2026-08-12",
+      "reported_symptoms": ["persistent cough", "mild fever"],
+      "follow_up_required": true,
+      "prescribed_medication": null
+    }
+  }
+]

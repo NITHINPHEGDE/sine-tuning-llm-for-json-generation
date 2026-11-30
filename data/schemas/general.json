@@ -1,0 +1,154 @@
+[
+  {
+    "schema_id": "gen_person_flat_v1",
+    "domain": "general",
+    "subdomain": "people",
+    "concept_group": "person_profile_core",
+    "variant": "A_flat",
+    "complexity": "basic",
+    "split_role": "train_seen",
+    "features": ["flat", "integer", "nullable"],
+    "description": "Flat person profile schema matching Step 4 Schema A.",
+    "schema": {
+      "name": "string",
+      "age": "integer",
+      "location": "string",
+      "occupation": "string"
+    },
+    "sample_input": "Kavya Menon is 29 years old and lives in Kochi. Her occupation was not mentioned in the note.",
+    "sample_output": {
+      "name": "Kavya Menon",
+      "age": 29,
+      "location": "Kochi",
+      "occupation": null
+    }
+  },
+  {
+    "schema_id": "gen_person_nested_v1",
+    "domain": "general",
+    "subdomain": "people",
+    "concept_group": "person_profile_core",
+    "variant": "B_nested",
+    "complexity": "intermediate",
+    "split_role": "train_seen",
+    "features": ["nested_object", "integer", "nullable"],
+    "description": "Nested person schema matching Step 4 Schema B.",
+    "schema": {
+      "person": {
+        "name": "string",
+        "age": "integer",
+        "location": "string"
+      },
+      "role": "string"
+    },
+    "sample_input": "Kavya Menon is 29 years old and lives in Kochi. Her occupation was not mentioned in the note.",
+    "sample_output": {
+      "person": {
+        "name": "Kavya Menon",
+        "age": 29,
+        "location": "Kochi"
+      },
+      "role": null
+    }
+  },
+  {
+    "schema_id": "gen_person_synonym_v1",
+    "domain": "general",
+    "subdomain": "people",
+    "concept_group": "person_profile_core",
+    "variant": "C_synonym_restructured",
+    "complexity": "intermediate",
+    "split_role": "unseen_schema",
+    "features": ["nested_object", "synonym_keys", "integer", "nullable"],
+    "description": "Held-out synonym schema matching Step 4 Schema C.",
+    "schema": {
+      "individual": "string",
+      "demographics": {
+        "age": "integer"
+      },
+      "contact_location": "string",
+      "profession": "string"
+    },
+    "sample_input": "Kavya Menon is 29 years old and lives in Kochi. Her occupation was not mentioned in the note.",
+    "sample_output": {
+      "individual": "Kavya Menon",
+      "demographics": {
+        "age": 29
+      },
+      "contact_location": "Kochi",
+      "profession": null
+    }
+  },
+  {
+    "schema_id": "gen_event_details_v1",
+    "domain": "general",
+    "subdomain": "events",
+    "concept_group": "event_summary",
+    "variant": "A_nested_arrays",
+    "complexity": "advanced",
+    "split_role": "train_seen",
+    "features": ["nested_object", "array_of_strings", "date", "integer", "boolean", "nullable"],
+    "description": "Event schedule and venue extraction schema.",
+    "schema": {
+      "event_name": "string",
+      "event_date": "date",
+      "venue": {
+        "city": "string",
+        "country": "string"
+      },
+      "speakers": ["string"],
+      "expected_attendees": "integer",
+      "is_virtual": "boolean"
+    },
+    "sample_input": "The OpenAI & Local Models Summit takes place in Hyderabad, India on 2026-09-20 as an in-person event with Dr. Rao and Priya Sen speaking.",
+    "sample_output": {
+      "event_name": "OpenAI & Local Models Summit",
+      "event_date": "2026-09-20",
+      "venue": {
+        "city": "Hyderabad",
+        "country": "India"
+      },
+      "speakers": ["Dr. Rao", "Priya Sen"],
+      "expected_attendees": null,
+      "is_virtual": false
+    }
+  },
+  {
+    "schema_id": "gen_location_trip_v1",
+    "domain": "general",
+    "subdomain": "dates_locations",
+    "concept_group": "travel_itinerary",
+    "variant": "A_unseen_itinerary",
+    "complexity": "intermediate",
+    "split_role": "unseen_schema",
+    "features": ["nested_object", "array_of_objects", "date", "nullable"],
+    "description": "Held-out travel and date extraction schema with multi-leg stops.",
+    "schema": {
+      "traveler": "string",
+      "departure_date": "date",
+      "return_date": "date",
+      "stops": [
+        {
+          "city": "string",
+          "nights": "integer"
+        }
+      ]
+    },
+    "sample_input": "Vikram departs on 2026-12-05 for a trip visiting Jaipur for 3 nights and Udaipur for 2 nights.",
+    "sample_output": {
+      "traveler": "Vikram",
+      "departure_date": "2026-12-05",
+      "return_date": null,
+      "stops": [
+        {
+          "city": "Jaipur",
+          "nights": 3
+        },
+        {
+          "city": "Udaipur",
+          "nights": 2
+        }
+      ]
+    }
+  }
+]

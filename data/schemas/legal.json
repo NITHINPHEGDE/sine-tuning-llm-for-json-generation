@@ -1,0 +1,163 @@
+[
+  {
+    "schema_id": "legal_contract_flat_v1",
+    "domain": "legal",
+    "subdomain": "contracts",
+    "concept_group": "contract_metadata_core",
+    "variant": "A_flat",
+    "complexity": "basic",
+    "split_role": "unseen_domain",
+    "features": ["flat", "date", "integer", "nullable"],
+    "description": "Flat contract summary schema (held-out unseen domain default).",
+    "schema": {
+      "agreement_title": "string",
+      "party_one": "string",
+      "party_two": "string",
+      "effective_date": "date",
+      "term_months": "integer",
+      "governing_law": "string"
+    },
+    "sample_input": "This Master Services Agreement is entered into on 2026-04-01 between Vertex Labs Inc. and Horizon Logistics Ltd. for a duration of 24 months, governed by the laws of Karnataka.",
+    "sample_output": {
+      "agreement_title": "Master Services Agreement",
+      "party_one": "Vertex Labs Inc.",
+      "party_two": "Horizon Logistics Ltd.",
+      "effective_date": "2026-04-01",
+      "term_months": 24,
+      "governing_law": "Karnataka"
+    }
+  },
+  {
+    "schema_id": "legal_contract_nested_v1",
+    "domain": "legal",
+    "subdomain": "contracts",
+    "concept_group": "contract_metadata_core",
+    "variant": "B_nested",
+    "complexity": "intermediate",
+    "split_role": "unseen_domain",
+    "features": ["nested_object", "array_of_strings", "date", "integer", "nullable"],
+    "description": "Nested contract schema grouping parties and jurisdiction terms.",
+    "schema": {
+      "contract": {
+        "title": "string",
+        "effective_on": "date",
+        "duration_months": "integer"
+      },
+      "signatories": ["string"],
+      "jurisdiction": "string",
+      "termination_notice_days": "integer"
+    },
+    "sample_input": "This Master Services Agreement is entered into on 2026-04-01 between Vertex Labs Inc. and Horizon Logistics Ltd. for a duration of 24 months, governed by the laws of Karnataka.",
+    "sample_output": {
+      "contract": {
+        "title": "Master Services Agreement",
+        "effective_on": "2026-04-01",
+        "duration_months": 24
+      },
+      "signatories": ["Vertex Labs Inc.", "Horizon Logistics Ltd."],
+      "jurisdiction": "Karnataka",
+      "termination_notice_days": null
+    }
+  },
+  {
+    "schema_id": "legal_contract_synonym_v1",
+    "domain": "legal",
+    "subdomain": "contracts",
+    "concept_group": "contract_metadata_core",
+    "variant": "C_synonym_restructured",
+    "complexity": "intermediate",
+    "split_role": "unseen_domain",
+    "features": ["nested_object", "synonym_keys", "camelCase", "date", "integer", "nullable"],
+    "description": "CamelCase synonym variant for contract summaries.",
+    "schema": {
+      "documentName": "string",
+      "parties": {
+        "client": "string",
+        "vendor": "string"
+      },
+      "validity": {
+        "startDate": "date",
+        "lengthMonths": "integer",
+        "applicableLaw": "string"
+      }
+    },
+    "sample_input": "This Master Services Agreement is entered into on 2026-04-01 between Vertex Labs Inc. and Horizon Logistics Ltd. for a duration of 24 months, governed by the laws of Karnataka.",
+    "sample_output": {
+      "documentName": "Master Services Agreement",
+      "parties": {
+        "client": "Vertex Labs Inc.",
+        "vendor": "Horizon Logistics Ltd."
+      },
+      "validity": {
+        "startDate": "2026-04-01",
+        "lengthMonths": 24,
+        "applicableLaw": "Karnataka"
+      }
+    }
+  },
+  {
+    "schema_id": "legal_obligations_v1",
+    "domain": "legal",
+    "subdomain": "obligations",
+    "concept_group": "contract_obligations",
+    "variant": "A_array_of_objects",
+    "complexity": "advanced",
+    "split_role": "unseen_domain",
+    "features": ["nested_object", "array_of_objects", "boolean", "date", "nullable"],
+    "description": "Structured extraction of party obligations, deadlines, and penalties.",
+    "schema": {
+      "obligations": [
+        {
+          "responsible_party": "string",
+          "action": "string",
+          "due_date": "date"
+        }
+      ],
+      "auto_renewal": "boolean",
+      "penalty_clause": "string"
+    },
+    "sample_input": "The Supplier must deliver hardware units by 2026-05-15, and the Buyer must settle the invoice within 30 days. The agreement does not auto-renew.",
+    "sample_output": {
+      "obligations": [
+        {
+          "responsible_party": "Supplier",
+          "action": "deliver hardware units",
+          "due_date": "2026-05-15"
+        },
+        {
+          "responsible_party": "Buyer",
+          "action": "settle the invoice within 30 days",
+          "due_date": null
+        }
+      ],
+      "auto_renewal": false,
+      "penalty_clause": null
+    }
+  },
+  {
+    "schema_id": "legal_nda_terms_v1",
+    "domain": "legal",
+    "subdomain": "agreements",
+    "concept_group": "nda_confidentiality",
+    "variant": "A_nested_nda",
+    "complexity": "intermediate",
+    "split_role": "unseen_domain",
+    "features": ["nested_object", "array_of_strings", "boolean", "integer", "nullable"],
+    "description": "Non-disclosure agreement schema covering mutual status, survival period, and exclusions.",
+    "schema": {
+      "disclosing_party": "string",
+      "receiving_party": "string",
+      "is_mutual": "boolean",
+      "confidentiality_years": "integer",
+      "exclusions": ["string"]
+    },
+    "sample_input": "Under this mutual NDA between NovaBio Corp and Apex Diagnostics, confidentiality obligations survive for 5 years. Publicly available information and prior knowledge are excluded.",
+    "sample_output": {
+      "disclosing_party": "NovaBio Corp",
+      "receiving_party": "Apex Diagnostics",
+      "is_mutual": true,
+      "confidentiality_years": 5,
+      "exclusions": ["Publicly available information", "prior knowledge"]
+    }
+  }
+]

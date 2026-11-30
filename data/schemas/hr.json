@@ -1,0 +1,183 @@
+[
+  {
+    "schema_id": "hr_employee_flat_v1",
+    "domain": "hr",
+    "subdomain": "employee_profiles",
+    "concept_group": "employee_profile_core",
+    "variant": "A_flat",
+    "complexity": "basic",
+    "split_role": "train_seen",
+    "features": ["flat", "integer", "number", "nullable"],
+    "description": "Flat employee profile schema matching the project baseline example.",
+    "schema": {
+      "name": "string",
+      "age": "integer",
+      "job_role": "string",
+      "company": "string",
+      "location": "string",
+      "experience_years": "number",
+      "salary_lpa": "number"
+    },
+    "sample_input": "Rahul, aged 25, works as a Python developer at Infosys in Bengaluru. He has 3 years of experience and earns 8 LPA.",
+    "sample_output": {
+      "name": "Rahul",
+      "age": 25,
+      "job_role": "Python developer",
+      "company": "Infosys",
+      "location": "Bengaluru",
+      "experience_years": 3,
+      "salary_lpa": 8
+    }
+  },
+  {
+    "schema_id": "hr_employee_nested_v1",
+    "domain": "hr",
+    "subdomain": "employee_profiles",
+    "concept_group": "employee_profile_core",
+    "variant": "B_nested",
+    "complexity": "intermediate",
+    "split_role": "train_seen",
+    "features": ["nested_object", "integer", "number", "nullable"],
+    "description": "Nested employee profile schema grouping candidate info, employment, and compensation.",
+    "schema": {
+      "employee": {
+        "full_name": "string",
+        "age": "integer",
+        "city": "string"
+      },
+      "employment": {
+        "title": "string",
+        "employer": "string",
+        "years_of_experience": "number"
+      },
+      "compensation": {
+        "annual_lpa": "number"
+      }
+    },
+    "sample_input": "Rahul, aged 25, works as a Python developer at Infosys in Bengaluru. He has 3 years of experience and earns 8 LPA.",
+    "sample_output": {
+      "employee": {
+        "full_name": "Rahul",
+        "age": 25,
+        "city": "Bengaluru"
+      },
+      "employment": {
+        "title": "Python developer",
+        "employer": "Infosys",
+        "years_of_experience": 3
+      },
+      "compensation": {
+        "annual_lpa": 8
+      }
+    }
+  },
+  {
+    "schema_id": "hr_employee_synonym_v1",
+    "domain": "hr",
+    "subdomain": "employee_profiles",
+    "concept_group": "employee_profile_core",
+    "variant": "C_synonym_restructured",
+    "complexity": "intermediate",
+    "split_role": "unseen_schema",
+    "features": ["nested_object", "synonym_keys", "integer", "number", "nullable"],
+    "description": "Held-out synonym variant for employee profiles with renamed fields and restructured demographics.",
+    "schema": {
+      "individual": "string",
+      "demographics": {
+        "age": "integer",
+        "work_location": "string"
+      },
+      "career": {
+        "designation": "string",
+        "organization": "string",
+        "tenure_years": "number",
+        "ctc_lpa": "number"
+      }
+    },
+    "sample_input": "Rahul, aged 25, works as a Python developer at Infosys in Bengaluru. He has 3 years of experience and earns 8 LPA.",
+    "sample_output": {
+      "individual": "Rahul",
+      "demographics": {
+        "age": 25,
+        "work_location": "Bengaluru"
+      },
+      "career": {
+        "designation": "Python developer",
+        "organization": "Infosys",
+        "tenure_years": 3,
+        "ctc_lpa": 8
+      }
+    }
+  },
+  {
+    "schema_id": "hr_resume_experience_v1",
+    "domain": "hr",
+    "subdomain": "resumes",
+    "concept_group": "resume_structured",
+    "variant": "A_arrays_and_objects",
+    "complexity": "advanced",
+    "split_role": "train_seen",
+    "features": ["nested_object", "array_of_strings", "array_of_objects", "integer", "nullable"],
+    "description": "Resume extraction schema containing skills list and employment history array.",
+    "schema": {
+      "candidate_name": "string",
+      "email": "string",
+      "skills": ["string"],
+      "work_history": [
+        {
+          "company": "string",
+          "role": "string",
+          "duration_months": "integer"
+        }
+      ],
+      "highest_degree": "string"
+    },
+    "sample_input": "Ananya Verma (ananya.v@example.com) holds an M.Tech in Computer Science. Skills include PyTorch, FastAPI, and Docker. She worked at Razorpay as ML Intern for 6 months and at TCS as Systems Engineer for 18 months.",
+    "sample_output": {
+      "candidate_name": "Ananya Verma",
+      "email": "ananya.v@example.com",
+      "skills": ["PyTorch", "FastAPI", "Docker"],
+      "work_history": [
+        {
+          "company": "Razorpay",
+          "role": "ML Intern",
+          "duration_months": 6
+        },
+        {
+          "company": "TCS",
+          "role": "Systems Engineer",
+          "duration_months": 18
+        }
+      ],
+      "highest_degree": "M.Tech in Computer Science"
+    }
+  },
+  {
+    "schema_id": "hr_job_posting_v1",
+    "domain": "hr",
+    "subdomain": "job_descriptions",
+    "concept_group": "job_posting_requirements",
+    "variant": "A_unseen_posting",
+    "complexity": "intermediate",
+    "split_role": "unseen_schema",
+    "features": ["nested_object", "array_of_strings", "boolean", "integer", "nullable"],
+    "description": "Held-out job description schema with remote flag, experience range, and required skills.",
+    "schema": {
+      "job_title": "string",
+      "department": "string",
+      "remote_allowed": "boolean",
+      "min_experience_years": "integer",
+      "required_skills": ["string"],
+      "application_deadline": "date"
+    },
+    "sample_input": "Hiring a Senior Backend Engineer for our Platform Engineering team. Hybrid role (remote work is not available). Minimum 4 years of experience with Go, PostgreSQL, and Kubernetes required.",
+    "sample_output": {
+      "job_title": "Senior Backend Engineer",
+      "department": "Platform Engineering",
+      "remote_allowed": false,
+      "min_experience_years": 4,
+      "required_skills": ["Go", "PostgreSQL", "Kubernetes"],
+      "application_deadline": null
+    }
+  }
+]

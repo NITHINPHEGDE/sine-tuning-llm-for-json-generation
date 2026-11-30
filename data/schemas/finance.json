@@ -1,0 +1,181 @@
+[
+  {
+    "schema_id": "fin_transaction_flat_v1",
+    "domain": "finance",
+    "subdomain": "bank_transactions",
+    "concept_group": "bank_transaction_core",
+    "variant": "A_flat",
+    "complexity": "basic",
+    "split_role": "train_seen",
+    "features": ["flat", "number", "date", "nullable"],
+    "description": "Flat bank transaction extraction schema.",
+    "schema": {
+      "merchant": "string",
+      "amount": "number",
+      "currency": "string",
+      "transaction_date": "date",
+      "payment_method": "string",
+      "reference_id": "string"
+    },
+    "sample_input": "On 2026-03-14, Rs. 2,450.50 was debited at Swiggy Instamart via UPI. No reference number was printed on the alert.",
+    "sample_output": {
+      "merchant": "Swiggy Instamart",
+      "amount": 2450.5,
+      "currency": "INR",
+      "transaction_date": "2026-03-14",
+      "payment_method": "UPI",
+      "reference_id": null
+    }
+  },
+  {
+    "schema_id": "fin_transaction_nested_v1",
+    "domain": "finance",
+    "subdomain": "bank_transactions",
+    "concept_group": "bank_transaction_core",
+    "variant": "B_nested",
+    "complexity": "intermediate",
+    "split_role": "train_seen",
+    "features": ["nested_object", "number", "date", "nullable"],
+    "description": "Nested representation of the same bank transaction concept.",
+    "schema": {
+      "transaction": {
+        "merchant_name": "string",
+        "posted_on": "date",
+        "payment_channel": "string",
+        "reference_code": "string"
+      },
+      "monetary": {
+        "value": "number",
+        "currency_code": "string"
+      }
+    },
+    "sample_input": "On 2026-03-14, Rs. 2,450.50 was debited at Swiggy Instamart via UPI. No reference number was printed on the alert.",
+    "sample_output": {
+      "transaction": {
+        "merchant_name": "Swiggy Instamart",
+        "posted_on": "2026-03-14",
+        "payment_channel": "UPI",
+        "reference_code": null
+      },
+      "monetary": {
+        "value": 2450.5,
+        "currency_code": "INR"
+      }
+    }
+  },
+  {
+    "schema_id": "fin_transaction_synonym_v1",
+    "domain": "finance",
+    "subdomain": "bank_transactions",
+    "concept_group": "bank_transaction_core",
+    "variant": "C_synonym_restructured",
+    "complexity": "intermediate",
+    "split_role": "unseen_schema",
+    "features": ["nested_object", "synonym_keys", "camelCase", "number", "date", "nullable"],
+    "description": "Held-out camelCase synonym schema for bank transactions to test unseen-schema generalization.",
+    "schema": {
+      "payee": "string",
+      "chargeDetails": {
+        "totalDebited": "number",
+        "currency": "string",
+        "settledDate": "date"
+      },
+      "instrument": "string",
+      "utrNumber": "string"
+    },
+    "sample_input": "On 2026-03-14, Rs. 2,450.50 was debited at Swiggy Instamart via UPI. No reference number was printed on the alert.",
+    "sample_output": {
+      "payee": "Swiggy Instamart",
+      "chargeDetails": {
+        "totalDebited": 2450.5,
+        "currency": "INR",
+        "settledDate": "2026-03-14"
+      },
+      "instrument": "UPI",
+      "utrNumber": null
+    }
+  },
+  {
+    "schema_id": "fin_invoice_items_v1",
+    "domain": "finance",
+    "subdomain": "invoices",
+    "concept_group": "invoice_itemized",
+    "variant": "A_array_of_objects",
+    "complexity": "advanced",
+    "split_role": "train_seen",
+    "features": ["nested_object", "array_of_objects", "integer", "number", "date", "nullable"],
+    "description": "Itemized invoice extraction with vendor info, line items array, and totals.",
+    "schema": {
+      "invoice_number": "string",
+      "issue_date": "date",
+      "vendor": {
+        "name": "string",
+        "tax_id": "string"
+      },
+      "line_items": [
+        {
+          "description": "string",
+          "quantity": "integer",
+          "unit_price": "number"
+        }
+      ],
+      "total_amount": "number"
+    },
+    "sample_input": "Invoice #INV-2041 dated 2026-01-10 from CloudScale Pvt Ltd. Items: 2x Dedicated GPU Node at 15000 each, 1x Storage Addon at 2500. Total payable: 32500.",
+    "sample_output": {
+      "invoice_number": "INV-2041",
+      "issue_date": "2026-01-10",
+      "vendor": {
+        "name": "CloudScale Pvt Ltd",
+        "tax_id": null
+      },
+      "line_items": [
+        {
+          "description": "Dedicated GPU Node",
+          "quantity": 2,
+          "unit_price": 15000
+        },
+        {
+          "description": "Storage Addon",
+          "quantity": 1,
+          "unit_price": 2500
+        }
+      ],
+      "total_amount": 32500
+    }
+  },
+  {
+    "schema_id": "fin_loan_terms_v1",
+    "domain": "finance",
+    "subdomain": "loans",
+    "concept_group": "loan_agreement_summary",
+    "variant": "A_nested_booleans",
+    "complexity": "intermediate",
+    "split_role": "unseen_schema",
+    "features": ["nested_object", "boolean", "integer", "number", "nullable"],
+    "description": "Held-out loan terms schema testing booleans, numeric rates, and missing collateral info.",
+    "schema": {
+      "lender": "string",
+      "borrower": "string",
+      "loan_terms": {
+        "principal_amount": "number",
+        "interest_rate_percent": "number",
+        "tenure_months": "integer",
+        "is_secured": "boolean"
+      },
+      "collateral_description": "string"
+    },
+    "sample_input": "HDFC Bank sanctioned an unsecured personal loan of 500000 INR to Meera Nair at 11.25% annual interest for 36 months.",
+    "sample_output": {
+      "lender": "HDFC Bank",
+      "borrower": "Meera Nair",
+      "loan_terms": {
+        "principal_amount": 500000,
+        "interest_rate_percent": 11.25,
+        "tenure_months": 36,
+        "is_secured": false
+      },
+      "collateral_description": null
+    }
+  }
+]
