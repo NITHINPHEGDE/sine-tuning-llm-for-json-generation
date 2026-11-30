@@ -57,17 +57,38 @@ RAW_DIR = ROOT_DIR / "data" / "raw"
 RAW_DIR.mkdir(parents=True, exist_ok=True)
 
 # API keys & model names
-TOGETHER_API_KEY  = os.getenv("TOGETHER_API_KEY", "")
-GROQ_API_KEY      = os.getenv("GROQ_API_KEY", "")
-GOOGLE_API_KEY    = os.getenv("GOOGLE_API_KEY", "")
+def _is_configured(key: str) -> bool:
+    return bool(key) and not key.startswith("your_")
 
+
+TOGETHER_API_KEY = os.getenv("TOGETHER_API_KEY", "")
+GROQ_API_KEY     = os.getenv("GROQ_API_KEY", "")
+GROQ_API_KEYS    = [
+    k.strip() for k in os.getenv("GROQ_API_KEYS", "").split(",") if _is_configured(k.strip())
+]
+if not GROQ_API_KEYS and _is_configured(GROQ_API_KEY):
+    GROQ_API_KEYS = [GROQ_API_KEY]
+GOOGLE_API_KEY   = os.getenv("GOOGLE_API_KEY", "")
+
+TEACHER_PRIMARY        = os.getenv("TEACHER_PRIMARY", "groq")
 TEACHER_MODEL_TOGETHER = os.getenv("TEACHER_MODEL_TOGETHER", "meta-llama/Llama-3.3-70B-Instruct-Turbo")
 TEACHER_MODEL_GROQ     = os.getenv("TEACHER_MODEL_GROQ",    "llama-3.3-70b-versatile")
 TEACHER_MODEL_GEMINI   = os.getenv("TEACHER_MODEL_GEMINI",  "gemini-2.0-flash")
 
-MAX_RETRIES      = int(os.getenv("MAX_RETRIES",   "3"))
-REQUEST_DELAY    = float(os.getenv("REQUEST_DELAY_SECONDS", "1.0"))   # Together AI is generous
+MAX_RETRIES       = int(os.getenv("MAX_RETRIES",   "3"))
+REQUEST_DELAY     = float(os.getenv("REQUEST_DELAY_SECONDS", "2.0"))
 TARGET_PER_DOMAIN = int(os.getenv("TARGET_EXAMPLES_PER_DOMAIN", "2000"))
+
+_groq_key_idx = 0
+
+
+def _next_groq_key() -> str:
+    global _groq_key_idx
+    if not GROQ_API_KEYS:
+        return ""
+    key = GROQ_API_KEYS[_groq_key_idx % len(GROQ_API_KEYS)]
+    _groq_key_idx += 1
+    return key
 
 INSTRUCTION = (
     "Extract information from the input text strictly according to the provided JSON schema. "
@@ -316,10 +337,13 @@ async def call_together_async(input_text: str, schema: dict) -> dict | None:
 
 
 async def call_groq_async(input_text: str, schema: dict) -> dict | None:
-    """Groq async call — JSON mode."""
+    """Groq async call — JSON mode with multi-key rotation."""
+    api_key = _next_groq_key()
+    if not api_key:
+        return None
     try:
         from groq import AsyncGroq
-        client = AsyncGroq(api_key=GROQ_API_KEY)
+        client = AsyncGroq(api_key=api_key)
         response = await client.chat.completions.create(
             model=TEACHER_MODEL_GROQ,
             messages=[{"role": "user", "content": _build_prompt(input_text, schema)}],
@@ -335,6 +359,8 @@ async def call_groq_async(input_text: str, schema: dict) -> dict | None:
 
 async def call_gemini_async(input_text: str, schema: dict) -> dict | None:
     """Gemini call — run in thread executor since SDK is sync."""
+    if not _is_configured(GOOGLE_API_KEY):
+        return None
     try:
         import google.generativeai as genai
         genai.configure(api_key=GOOGLE_API_KEY)
@@ -361,25 +387,35 @@ TEACHER_FN_MAP = {
     "groq":     call_groq_async,
     "gemini":   call_gemini_async,
 }
+TEACHER_CONFIGURED = {
+    "together": lambda: _is_configured(TOGETHER_API_KEY),
+    "groq":     lambda: bool(GROQ_API_KEYS),
+    "gemini":   lambda: _is_configured(GOOGLE_API_KEY),
+}
 FALLBACK_ORDER = {
+    "groq":     ["groq", "gemini", "together"],
+    "gemini":   ["gemini", "groq", "together"],
     "together": ["together", "groq", "gemini"],
-    "groq":     ["groq", "together", "gemini"],
-    "gemini":   ["gemini", "together", "groq"],
 }
 
 
-async def call_teacher_async(input_text: str, schema: dict, teacher: str = "together") -> dict | None:
-    """Try teachers in fallback order with retry."""
+async def call_teacher_async(
+    input_text: str, schema: dict, teacher: str = "groq"
+) -> tuple[dict | None, str]:
+    """Try configured teachers in fallback order with exponential backoff."""
     for teacher_name in FALLBACK_ORDER[teacher]:
+        if not TEACHER_CONFIGURED[teacher_name]():
+            continue
         fn = TEACHER_FN_MAP[teacher_name]
         for attempt in range(1, MAX_RETRIES + 1):
             result = await fn(input_text, schema)
             if result is not None:
-                return result
+                return result, teacher_name
             if attempt < MAX_RETRIES:
-                await asyncio.sleep(REQUEST_DELAY)
+                backoff = min(30.0, REQUEST_DELAY * (2 ** (attempt - 1)))
+                await asyncio.sleep(backoff)
         log.warning(f"All {MAX_RETRIES} attempts failed for {teacher_name}, trying next fallback...")
-    return None
+    return None, teacher
 
 
 # ---------------------------------------------------------------------------
@@ -445,7 +481,7 @@ async def generate_example_async(
     async with semaphore:
         input_text = build_input_text(schema_entry)
         schema = schema_entry["schema"]
-        output = await call_teacher_async(input_text, schema, teacher=teacher)
+        output, used_teacher = await call_teacher_async(input_text, schema, teacher=teacher)
         if output is None:
             return None
         valid, reason = validate_output(output, schema)
@@ -465,14 +501,14 @@ async def generate_example_async(
                 "split_role":         schema_entry["split_role"],
                 "complexity":         schema_entry["complexity"],
                 "features":           schema_entry["features"],
-                "teacher":            teacher,
+                "teacher":            used_teacher,
                 "hallucination_flag": has_hallucination(output, input_text, schema),
             },
         }
 
 
 # ---------------------------------------------------------------------------
-# Domain generation loop (async, concurrent workers)
+# Domain generation loop (async, concurrent workers, auto-resume)
 # ---------------------------------------------------------------------------
 async def generate_for_domain_async(
     domain: str,
@@ -486,21 +522,32 @@ async def generate_for_domain_async(
         log.error(f"No schemas for domain '{domain}'")
         return 0
 
+    existing = 0
+    if output_path.exists():
+        with open(output_path, encoding="utf-8") as ef:
+            existing = sum(1 for line in ef if line.strip())
+    if existing >= count:
+        log.info(f"[{domain}] Already has {existing}/{count} examples → {output_path}")
+        return 0
+
     train_schemas = [s for s in schemas if s["split_role"] == "train_seen"] or schemas
-    semaphore = asyncio.Semaphore(workers)   # max concurrent requests
+    semaphore = asyncio.Semaphore(workers)
 
-    log.info(f"[{domain}] Generating {count} examples | teacher={teacher} | workers={workers}")
-    pbar = tqdm(total=count, desc=domain, unit="ex", ncols=80)
+    log.info(
+        f"[{domain}] Generating {count - existing} remaining ({existing}/{count} done) "
+        f"| teacher={teacher} | workers={workers}"
+    )
+    pbar = tqdm(total=count, initial=existing, desc=domain, unit="ex", ncols=80)
 
-    written = 0
-    failed  = 0
+    written = existing
+    newly_written = 0
+    failed = 0
 
     with open(output_path, "a", encoding="utf-8") as f:
-        # Build tasks in batches to avoid creating 2000 coroutines at once
-        batch_size = workers * 4
+        batch_size = workers * 3
         while written < count:
             remaining = count - written
-            batch = min(batch_size, remaining + int(remaining * 0.3))  # over-generate slightly
+            batch = min(batch_size, remaining)
             tasks = [
                 generate_example_async(random.choice(train_schemas), teacher, semaphore)
                 for _ in range(batch)
@@ -511,20 +558,20 @@ async def generate_for_domain_async(
                     f.write(json.dumps(result, ensure_ascii=False) + "\n")
                     f.flush()
                     written += 1
+                    newly_written += 1
                     pbar.update(1)
                 elif result is None:
                     failed += 1
 
-            if failed > count * 0.3:
-                log.error(f"[{domain}] >30% failure rate — stopping early. Check API key/quota.")
+            if failed > max(20, (count - existing) * 0.3):
+                log.error(f"[{domain}] High failure rate ({failed} failed) — stopping early. Check API key/quota.")
                 break
 
-            # Small inter-batch pause to avoid burst rate-limit
             await asyncio.sleep(REQUEST_DELAY)
 
     pbar.close()
-    log.info(f"[{domain}] Done: {written} written, {failed} failed → {output_path}")
-    return written
+    log.info(f"[{domain}] Done: +{newly_written} new ({written}/{count} total), {failed} failed → {output_path}")
+    return newly_written
 
 
 # ---------------------------------------------------------------------------
@@ -539,24 +586,21 @@ def main() -> None:
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
-  # Together AI — fastest, 5 concurrent workers, all domains
-  python src/data/generate_data.py --all --count 2000 --teacher together --workers 5
-
-  # Groq free tier — 5 async workers at 30 RPM
+  # Groq primary + Gemini fallback, 5 concurrent workers, all domains (auto-resumes)
   python src/data/generate_data.py --all --count 2000 --teacher groq --workers 5
 
   # Quick 10-example test on a single domain
-  python src/data/generate_data.py --domain finance --count 10 --teacher together
+  python src/data/generate_data.py --domain finance --count 10 --teacher groq
         """,
     )
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--domain",  choices=SUPPORTED_DOMAINS, help="Single domain.")
     group.add_argument("--all",     action="store_true", help="All 5 domains.")
-    parser.add_argument("--count",   type=int, default=TARGET_PER_DOMAIN, help="Examples per domain.")
-    parser.add_argument("--teacher", choices=["together", "groq", "gemini"], default="together",
-                        help="Primary teacher LLM (default: together).")
+    parser.add_argument("--count",   type=int, default=TARGET_PER_DOMAIN, help="Target total examples per domain.")
+    parser.add_argument("--teacher", choices=["groq", "gemini", "together"], default=TEACHER_PRIMARY,
+                        help=f"Primary teacher LLM (default: {TEACHER_PRIMARY}).")
     parser.add_argument("--workers", type=int, default=5,
-                        help="Concurrent async workers (default: 5). Together AI: up to 10 is fine.")
+                        help="Concurrent async workers (default: 5).")
     parser.add_argument("--out-dir", type=Path, default=RAW_DIR, help="Output directory.")
     args = parser.parse_args()
 
