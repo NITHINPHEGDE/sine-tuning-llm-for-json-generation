@@ -10,7 +10,6 @@ unsloth
 evaluate
 
 # Data generation (Steps 5 & 6) — async multi-teacher pipeline
-together==3.5.0
 groq==1.7.0
 google-generativeai==0.8.6
 python-dotenv==1.2.4

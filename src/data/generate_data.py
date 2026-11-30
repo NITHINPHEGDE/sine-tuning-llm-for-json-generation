@@ -1,22 +1,17 @@
 """
 src/data/generate_data.py
-Steps 5 & 6 — High-speed async dataset generation using Together AI (primary),
-Groq (secondary), and Google Gemini (fallback).
-
-Together AI free $25 credit: https://api.together.xyz
-  - Model: meta-llama/Llama-3.3-70B-Instruct-Turbo (~$0.00088 / 1k tokens)
-  - 10,000 examples ≈ $2–4 → comfortably within free credit
-  - 5 async concurrent workers → ~1–2 hours for full 10k dataset
+Steps 5 & 6 — High-speed async dataset generation running up to 5 Groq
+accounts and 5 Google Gemini accounts simultaneously (10 concurrent workers).
 
 Usage:
-    # Recommended: Together AI, 5 workers, all domains
-    python src/data/generate_data.py --all --count 2000 --teacher together --workers 5
+    # Recommended: run all configured Groq + Gemini keys simultaneously
+    python src/data/generate_data.py --all --count 2000 --teacher both
 
-    # Groq free tier, 5 async workers (30 RPM)
-    python src/data/generate_data.py --all --count 2000 --teacher groq --workers 5
+    # Groq only (all configured Groq keys)
+    python src/data/generate_data.py --all --count 2000 --teacher groq
 
     # Single domain test run (10 examples)
-    python src/data/generate_data.py --domain finance --count 10 --teacher together
+    python src/data/generate_data.py --domain finance --count 10 --teacher both
 """
 
 from __future__ import annotations
@@ -80,12 +75,10 @@ def _collect_keys(single_var: str, list_var: str, prefix: str, max_slots: int = 
     return keys
 
 
-TOGETHER_API_KEY = os.getenv("TOGETHER_API_KEY", "").strip()
 GROQ_API_KEYS    = _collect_keys("GROQ_API_KEY", "GROQ_API_KEYS", "GROQ_API_KEY")
 GOOGLE_API_KEYS  = _collect_keys("GOOGLE_API_KEY", "GOOGLE_API_KEYS", "GOOGLE_API_KEY")
 
 TEACHER_PRIMARY        = os.getenv("TEACHER_PRIMARY", "both")
-TEACHER_MODEL_TOGETHER = os.getenv("TEACHER_MODEL_TOGETHER", "meta-llama/Llama-3.3-70B-Instruct-Turbo")
 TEACHER_MODEL_GROQ     = os.getenv("TEACHER_MODEL_GROQ",    "llama-3.3-70b-versatile")
 TEACHER_MODEL_GEMINI   = os.getenv("TEACHER_MODEL_GEMINI",  "gemini-2.0-flash")
 
@@ -348,8 +341,6 @@ def build_worker_pool(teacher_mode: str) -> list[TeacherSlot]:
     if teacher_mode in ("both", "gemini"):
         for idx, key in enumerate(GOOGLE_API_KEYS, 1):
             slots.append(TeacherSlot("gemini", f"gemini#{idx}", key, TEACHER_MODEL_GEMINI))
-    if teacher_mode == "together" and _is_configured(TOGETHER_API_KEY):
-        slots.append(TeacherSlot("together", "together#1", TOGETHER_API_KEY, TEACHER_MODEL_TOGETHER))
     return slots
 
 
@@ -404,18 +395,6 @@ async def call_slot_async(slot: TeacherSlot, input_text: str, schema: dict) -> d
                     data = await resp.json()
             text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
             return json.loads(text)
-
-        if slot.provider == "together":
-            from together import AsyncTogether
-            client = AsyncTogether(api_key=slot.api_key)
-            response = await client.chat.completions.create(
-                model=slot.model,
-                messages=[{"role": "user", "content": prompt}],
-                temperature=0.0,
-                max_tokens=1024,
-                response_format={"type": "json_object"},
-            )
-            return json.loads(response.choices[0].message.content.strip())
     except Exception as exc:
         err_str = str(exc)
         if "429" in err_str or "rate" in err_str.lower():
@@ -614,7 +593,7 @@ Examples:
     group.add_argument("--domain",  choices=SUPPORTED_DOMAINS, help="Single domain.")
     group.add_argument("--all",     action="store_true", help="All 5 domains.")
     parser.add_argument("--count",   type=int, default=TARGET_PER_DOMAIN, help="Target total examples per domain.")
-    parser.add_argument("--teacher", choices=["both", "groq", "gemini", "together"], default=TEACHER_PRIMARY,
+    parser.add_argument("--teacher", choices=["both", "groq", "gemini"], default=TEACHER_PRIMARY,
                         help=f"Teacher pool (default: {TEACHER_PRIMARY}). 'both' runs all Groq + Gemini keys simultaneously.")
     parser.add_argument("--workers", type=int, default=None,
                         help="Max simultaneous workers (default: 1 worker per configured API key, e.g. 10).")
