@@ -1,38 +1,43 @@
-# Core ML/training stack (install in Colab/Kaggle for training)
-torch
-transformers
-datasets
-peft
-trl
-bitsandbytes
-accelerate
-unsloth
-evaluate
+# ==============================================================================
+# Local Project Requirements (Windows / Linux / macOS)
+# Install before running data generation, validation, splitting, evaluation,
+# notebooks, or local Ollama/FastAPI deployment:
+#     pip install -r requirements.txt
+#
+# For cloud GPU QLoRA training (Colab / Kaggle, Step 11), also install:
+#     pip install -r requirements-train.txt
+# ==============================================================================
 
-# Data generation (Steps 5 & 6) — async multi-teacher pipeline
+# Configuration & Environment
+pyyaml>=6.0.1
+python-dotenv==1.2.4
+
+# Data Generation (Steps 5 & 6 — async Groq + Gemini teacher pipeline)
 groq==1.7.0
 google-generativeai==0.8.6
-python-dotenv==1.2.4
-tqdm==4.70.1
 aiohttp==3.14.5
 aiofiles==25.1.0
+tqdm==4.70.1
 
-# Validation & data quality (Step 7)
+# Validation, Splitting & Schema Quality (Steps 4, 7, 8)
 pydantic>=2.0
+jsonschema>=4.20
 
-# Evaluation & metrics (Steps 9-10, 14-16)
-sacrebleu
-rouge-score
-scipy
-scikit-learn
-numpy
-pandas
+# Evaluation, Metrics & Analysis Notebooks (Steps 9-10, 14-16)
+numpy>=1.26
+pandas>=2.1
+scikit-learn>=1.4
+scipy>=1.11
+matplotlib>=3.8
+ipykernel>=6.29
 
-# Deployment (Step 18)
-fastapi
-uvicorn[standard]
-httpx
+# Local Deployment & Serving (Step 18 — Ollama + FastAPI)
+fastapi>=0.115
+uvicorn[standard]>=0.30
+httpx>=0.27
+requests>=2.32
+ollama>=0.4
 
-# Dev tooling
-ruff
-pytest
+# Testing & Code Quality
+pytest>=8.0
+ruff>=0.6
