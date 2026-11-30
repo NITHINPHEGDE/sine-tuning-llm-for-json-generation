@@ -9,11 +9,14 @@ accelerate
 unsloth
 evaluate
 
-# Data generation (Steps 5 & 6)
+# Data generation (Steps 5 & 6) — async multi-teacher pipeline
+together==3.5.0
 groq==1.7.0
 google-generativeai==0.8.6
 python-dotenv==1.2.4
 tqdm==4.70.1
+aiohttp==3.14.5
+aiofiles==25.1.0
 
 # Validation & data quality (Step 7)
 pydantic>=2.0
