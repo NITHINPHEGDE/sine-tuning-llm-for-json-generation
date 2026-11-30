@@ -29,6 +29,7 @@ import os
 import random
 import time
 import uuid
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -61,16 +62,29 @@ def _is_configured(key: str) -> bool:
     return bool(key) and not key.startswith("your_")
 
 
-TOGETHER_API_KEY = os.getenv("TOGETHER_API_KEY", "")
-GROQ_API_KEY     = os.getenv("GROQ_API_KEY", "")
-GROQ_API_KEYS    = [
-    k.strip() for k in os.getenv("GROQ_API_KEYS", "").split(",") if _is_configured(k.strip())
-]
-if not GROQ_API_KEYS and _is_configured(GROQ_API_KEY):
-    GROQ_API_KEYS = [GROQ_API_KEY]
-GOOGLE_API_KEY   = os.getenv("GOOGLE_API_KEY", "")
+def _collect_keys(single_var: str, list_var: str, prefix: str, max_slots: int = 10) -> list[str]:
+    """Collect deduplicated API keys from _1.._N, comma-list, and single env var."""
+    candidates: list[str] = []
+    for i in range(1, max_slots + 1):
+        candidates.append(os.getenv(f"{prefix}_{i}", "").strip())
+    for k in os.getenv(list_var, "").split(","):
+        candidates.append(k.strip())
+    candidates.append(os.getenv(single_var, "").strip())
 
-TEACHER_PRIMARY        = os.getenv("TEACHER_PRIMARY", "groq")
+    seen: set[str] = set()
+    keys: list[str] = []
+    for k in candidates:
+        if _is_configured(k) and k not in seen:
+            seen.add(k)
+            keys.append(k)
+    return keys
+
+
+TOGETHER_API_KEY = os.getenv("TOGETHER_API_KEY", "").strip()
+GROQ_API_KEYS    = _collect_keys("GROQ_API_KEY", "GROQ_API_KEYS", "GROQ_API_KEY")
+GOOGLE_API_KEYS  = _collect_keys("GOOGLE_API_KEY", "GOOGLE_API_KEYS", "GOOGLE_API_KEY")
+
+TEACHER_PRIMARY        = os.getenv("TEACHER_PRIMARY", "both")
 TEACHER_MODEL_TOGETHER = os.getenv("TEACHER_MODEL_TOGETHER", "meta-llama/Llama-3.3-70B-Instruct-Turbo")
 TEACHER_MODEL_GROQ     = os.getenv("TEACHER_MODEL_GROQ",    "llama-3.3-70b-versatile")
 TEACHER_MODEL_GEMINI   = os.getenv("TEACHER_MODEL_GEMINI",  "gemini-2.0-flash")
@@ -78,17 +92,6 @@ TEACHER_MODEL_GEMINI   = os.getenv("TEACHER_MODEL_GEMINI",  "gemini-2.0-flash")
 MAX_RETRIES       = int(os.getenv("MAX_RETRIES",   "3"))
 REQUEST_DELAY     = float(os.getenv("REQUEST_DELAY_SECONDS", "2.0"))
 TARGET_PER_DOMAIN = int(os.getenv("TARGET_EXAMPLES_PER_DOMAIN", "2000"))
-
-_groq_key_idx = 0
-
-
-def _next_groq_key() -> str:
-    global _groq_key_idx
-    if not GROQ_API_KEYS:
-        return ""
-    key = GROQ_API_KEYS[_groq_key_idx % len(GROQ_API_KEYS)]
-    _groq_key_idx += 1
-    return key
 
 INSTRUCTION = (
     "Extract information from the input text strictly according to the provided JSON schema. "
@@ -318,104 +321,112 @@ def _build_prompt(input_text: str, schema: dict) -> str:
     )
 
 
-async def call_together_async(input_text: str, schema: dict) -> dict | None:
-    """Together AI async call — OpenAI-compatible, JSON mode."""
+@dataclass
+class TeacherSlot:
+    """One isolated API-key worker slot (e.g. groq#1..5 or gemini#1..5)."""
+    provider: str
+    slot_name: str
+    api_key: str
+    model: str
+    disabled: bool = False
+    cooldown_until: float = 0.0
+    _client: Any = field(default=None, repr=False)
+
+    def get_groq_client(self) -> Any:
+        if self._client is None:
+            from groq import AsyncGroq
+            self._client = AsyncGroq(api_key=self.api_key)
+        return self._client
+
+
+def build_worker_pool(teacher_mode: str) -> list[TeacherSlot]:
+    """Build dedicated worker slots for all configured accounts."""
+    slots: list[TeacherSlot] = []
+    if teacher_mode in ("both", "groq"):
+        for idx, key in enumerate(GROQ_API_KEYS, 1):
+            slots.append(TeacherSlot("groq", f"groq#{idx}", key, TEACHER_MODEL_GROQ))
+    if teacher_mode in ("both", "gemini"):
+        for idx, key in enumerate(GOOGLE_API_KEYS, 1):
+            slots.append(TeacherSlot("gemini", f"gemini#{idx}", key, TEACHER_MODEL_GEMINI))
+    if teacher_mode == "together" and _is_configured(TOGETHER_API_KEY):
+        slots.append(TeacherSlot("together", "together#1", TOGETHER_API_KEY, TEACHER_MODEL_TOGETHER))
+    return slots
+
+
+def _is_permanent_auth_or_quota_error(msg: str) -> bool:
+    lower = msg.lower()
+    return any(tok in lower for tok in ("invalid api key", "api_key_invalid", "401", "403", "daily", "tokens per day"))
+
+
+async def call_slot_async(slot: TeacherSlot, input_text: str, schema: dict) -> dict | None:
+    """Execute one extraction call on a specific isolated TeacherSlot."""
+    now = time.monotonic()
+    if slot.cooldown_until > now:
+        await asyncio.sleep(slot.cooldown_until - now)
+
+    prompt = _build_prompt(input_text, schema)
     try:
-        from together import AsyncTogether
-        client = AsyncTogether(api_key=TOGETHER_API_KEY)
-        response = await client.chat.completions.create(
-            model=TEACHER_MODEL_TOGETHER,
-            messages=[{"role": "user", "content": _build_prompt(input_text, schema)}],
-            temperature=0.0,
-            max_tokens=1024,
-            response_format={"type": "json_object"},
-        )
-        return json.loads(response.choices[0].message.content.strip())
+        if slot.provider == "groq":
+            client = slot.get_groq_client()
+            response = await client.chat.completions.create(
+                model=slot.model,
+                messages=[{"role": "user", "content": prompt}],
+                temperature=0.0,
+                max_tokens=1024,
+                response_format={"type": "json_object"},
+            )
+            return json.loads(response.choices[0].message.content.strip())
+
+        if slot.provider == "gemini":
+            import aiohttp
+            url = (
+                f"https://generativelanguage.googleapis.com/v1beta/models/"
+                f"{slot.model}:generateContent?key={slot.api_key}"
+            )
+            payload = {
+                "contents": [{"parts": [{"text": prompt}]}],
+                "generationConfig": {
+                    "temperature": 0.0,
+                    "responseMimeType": "application/json",
+                },
+            }
+            async with aiohttp.ClientSession() as session:
+                async with session.post(url, json=payload, timeout=aiohttp.ClientTimeout(total=45)) as resp:
+                    if resp.status == 429:
+                        slot.cooldown_until = time.monotonic() + max(5.0, REQUEST_DELAY * 3)
+                        log.warning(f"[{slot.slot_name}] Rate limited (429), cooling down.")
+                        return None
+                    if resp.status in (401, 403):
+                        slot.disabled = True
+                        log.error(f"[{slot.slot_name}] Auth error ({resp.status}), disabling slot.")
+                        return None
+                    resp.raise_for_status()
+                    data = await resp.json()
+            text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+            return json.loads(text)
+
+        if slot.provider == "together":
+            from together import AsyncTogether
+            client = AsyncTogether(api_key=slot.api_key)
+            response = await client.chat.completions.create(
+                model=slot.model,
+                messages=[{"role": "user", "content": prompt}],
+                temperature=0.0,
+                max_tokens=1024,
+                response_format={"type": "json_object"},
+            )
+            return json.loads(response.choices[0].message.content.strip())
     except Exception as exc:
-        log.warning(f"Together AI call failed: {exc}")
+        err_str = str(exc)
+        if "429" in err_str or "rate" in err_str.lower():
+            slot.cooldown_until = time.monotonic() + max(5.0, REQUEST_DELAY * 3)
+        if _is_permanent_auth_or_quota_error(err_str):
+            slot.disabled = True
+            log.error(f"[{slot.slot_name}] Disabled due to auth/daily quota error: {exc}")
+        else:
+            log.warning(f"[{slot.slot_name}] Call failed: {exc}")
         return None
-
-
-async def call_groq_async(input_text: str, schema: dict) -> dict | None:
-    """Groq async call — JSON mode with multi-key rotation."""
-    api_key = _next_groq_key()
-    if not api_key:
-        return None
-    try:
-        from groq import AsyncGroq
-        client = AsyncGroq(api_key=api_key)
-        response = await client.chat.completions.create(
-            model=TEACHER_MODEL_GROQ,
-            messages=[{"role": "user", "content": _build_prompt(input_text, schema)}],
-            temperature=0.0,
-            max_tokens=1024,
-            response_format={"type": "json_object"},
-        )
-        return json.loads(response.choices[0].message.content.strip())
-    except Exception as exc:
-        log.warning(f"Groq call failed: {exc}")
-        return None
-
-
-async def call_gemini_async(input_text: str, schema: dict) -> dict | None:
-    """Gemini call — run in thread executor since SDK is sync."""
-    if not _is_configured(GOOGLE_API_KEY):
-        return None
-    try:
-        import google.generativeai as genai
-        genai.configure(api_key=GOOGLE_API_KEY)
-        model = genai.GenerativeModel(TEACHER_MODEL_GEMINI)
-        loop = asyncio.get_event_loop()
-        response = await loop.run_in_executor(
-            None,
-            lambda: model.generate_content(
-                _build_prompt(input_text, schema),
-                generation_config=genai.GenerationConfig(
-                    temperature=0.0,
-                    response_mime_type="application/json",
-                ),
-            ),
-        )
-        return json.loads(response.text.strip())
-    except Exception as exc:
-        log.warning(f"Gemini call failed: {exc}")
-        return None
-
-
-TEACHER_FN_MAP = {
-    "together": call_together_async,
-    "groq":     call_groq_async,
-    "gemini":   call_gemini_async,
-}
-TEACHER_CONFIGURED = {
-    "together": lambda: _is_configured(TOGETHER_API_KEY),
-    "groq":     lambda: bool(GROQ_API_KEYS),
-    "gemini":   lambda: _is_configured(GOOGLE_API_KEY),
-}
-FALLBACK_ORDER = {
-    "groq":     ["groq", "gemini", "together"],
-    "gemini":   ["gemini", "groq", "together"],
-    "together": ["together", "groq", "gemini"],
-}
-
-
-async def call_teacher_async(
-    input_text: str, schema: dict, teacher: str = "groq"
-) -> tuple[dict | None, str]:
-    """Try configured teachers in fallback order with exponential backoff."""
-    for teacher_name in FALLBACK_ORDER[teacher]:
-        if not TEACHER_CONFIGURED[teacher_name]():
-            continue
-        fn = TEACHER_FN_MAP[teacher_name]
-        for attempt in range(1, MAX_RETRIES + 1):
-            result = await fn(input_text, schema)
-            if result is not None:
-                return result, teacher_name
-            if attempt < MAX_RETRIES:
-                backoff = min(30.0, REQUEST_DELAY * (2 ** (attempt - 1)))
-                await asyncio.sleep(backoff)
-        log.warning(f"All {MAX_RETRIES} attempts failed for {teacher_name}, trying next fallback...")
-    return None, teacher
+    return None
 
 
 # ---------------------------------------------------------------------------
@@ -470,51 +481,35 @@ def has_hallucination(output: Any, input_text: str, schema: Any) -> bool:
 
 
 # ---------------------------------------------------------------------------
-# Single example generator (async)
+# Simultaneous multi-account worker pool (Step 5 & 6)
 # ---------------------------------------------------------------------------
-async def generate_example_async(
-    schema_entry: dict,
-    teacher: str,
-    semaphore: asyncio.Semaphore,
-) -> dict | None:
-    """Generate one labelled example; returns None on failure."""
-    async with semaphore:
-        input_text = build_input_text(schema_entry)
-        schema = schema_entry["schema"]
-        output, used_teacher = await call_teacher_async(input_text, schema, teacher=teacher)
-        if output is None:
-            return None
-        valid, reason = validate_output(output, schema)
-        if not valid:
-            log.warning(f"Schema mismatch ({schema_entry['schema_id']}): {reason}")
-            return None
-        return {
-            "id": str(uuid.uuid4()),
-            "instruction": INSTRUCTION,
-            "schema": schema,
-            "input": input_text,
-            "output": output,
-            "metadata": {
-                "schema_id":          schema_entry["schema_id"],
-                "domain":             schema_entry["domain"],
-                "subdomain":          schema_entry["subdomain"],
-                "split_role":         schema_entry["split_role"],
-                "complexity":         schema_entry["complexity"],
-                "features":           schema_entry["features"],
-                "teacher":            used_teacher,
-                "hallucination_flag": has_hallucination(output, input_text, schema),
-            },
-        }
+def _build_record(schema_entry: dict, input_text: str, output: dict, slot: TeacherSlot) -> dict:
+    return {
+        "id": str(uuid.uuid4()),
+        "instruction": INSTRUCTION,
+        "schema": schema_entry["schema"],
+        "input": input_text,
+        "output": output,
+        "metadata": {
+            "schema_id":          schema_entry["schema_id"],
+            "domain":             schema_entry["domain"],
+            "subdomain":          schema_entry["subdomain"],
+            "split_role":         schema_entry["split_role"],
+            "complexity":         schema_entry["complexity"],
+            "features":           schema_entry["features"],
+            "teacher":            slot.provider,
+            "teacher_model":      slot.model,
+            "teacher_slot":       slot.slot_name,
+            "hallucination_flag": has_hallucination(output, input_text, schema_entry["schema"]),
+        },
+    }
 
 
-# ---------------------------------------------------------------------------
-# Domain generation loop (async, concurrent workers, auto-resume)
-# ---------------------------------------------------------------------------
 async def generate_for_domain_async(
     domain: str,
     count: int,
     teacher: str,
-    workers: int,
+    workers: int | None,
     output_path: Path,
 ) -> int:
     schemas = load_domain_schemas(domain)
@@ -530,48 +525,70 @@ async def generate_for_domain_async(
         log.info(f"[{domain}] Already has {existing}/{count} examples → {output_path}")
         return 0
 
+    slots = build_worker_pool(teacher)
+    if not slots:
+        log.error(f"No configured API keys found for teacher='{teacher}'. Check .env.")
+        return 0
+
+    if workers is not None and workers < len(slots):
+        slots = slots[:workers]
+
     train_schemas = [s for s in schemas if s["split_role"] == "train_seen"] or schemas
-    semaphore = asyncio.Semaphore(workers)
+    state = {"written": existing, "newly_written": 0, "failed": 0}
+    write_lock = asyncio.Lock()
 
     log.info(
         f"[{domain}] Generating {count - existing} remaining ({existing}/{count} done) "
-        f"| teacher={teacher} | workers={workers}"
+        f"| mode={teacher} | active_slots={len(slots)} ({', '.join(s.slot_name for s in slots)})"
     )
     pbar = tqdm(total=count, initial=existing, desc=domain, unit="ex", ncols=80)
 
-    written = existing
-    newly_written = 0
-    failed = 0
+    async def _slot_worker(slot: TeacherSlot, f: Any) -> None:
+        consecutive_failures = 0
+        while not slot.disabled:
+            async with write_lock:
+                if state["written"] >= count:
+                    return
+
+            schema_entry = random.choice(train_schemas)
+            input_text = build_input_text(schema_entry)
+            output = await call_slot_async(slot, input_text, schema_entry["schema"])
+
+            if output is not None:
+                valid, reason = validate_output(output, schema_entry["schema"])
+                if valid:
+                    record = _build_record(schema_entry, input_text, output, slot)
+                    async with write_lock:
+                        if state["written"] < count:
+                            f.write(json.dumps(record, ensure_ascii=False) + "\n")
+                            f.flush()
+                            state["written"] += 1
+                            state["newly_written"] += 1
+                            pbar.update(1)
+                    consecutive_failures = 0
+                    await asyncio.sleep(REQUEST_DELAY)
+                    continue
+                log.warning(f"[{slot.slot_name}] Schema mismatch ({schema_entry['schema_id']}): {reason}")
+
+            consecutive_failures += 1
+            async with write_lock:
+                state["failed"] += 1
+            if consecutive_failures >= MAX_RETRIES * 2:
+                log.warning(f"[{slot.slot_name}] {consecutive_failures} consecutive failures, resting 15s...")
+                await asyncio.sleep(15.0)
+                consecutive_failures = 0
+            else:
+                await asyncio.sleep(REQUEST_DELAY)
 
     with open(output_path, "a", encoding="utf-8") as f:
-        batch_size = workers * 3
-        while written < count:
-            remaining = count - written
-            batch = min(batch_size, remaining)
-            tasks = [
-                generate_example_async(random.choice(train_schemas), teacher, semaphore)
-                for _ in range(batch)
-            ]
-            results = await asyncio.gather(*tasks)
-            for result in results:
-                if result and written < count:
-                    f.write(json.dumps(result, ensure_ascii=False) + "\n")
-                    f.flush()
-                    written += 1
-                    newly_written += 1
-                    pbar.update(1)
-                elif result is None:
-                    failed += 1
-
-            if failed > max(20, (count - existing) * 0.3):
-                log.error(f"[{domain}] High failure rate ({failed} failed) — stopping early. Check API key/quota.")
-                break
-
-            await asyncio.sleep(REQUEST_DELAY)
+        await asyncio.gather(*(_slot_worker(slot, f) for slot in slots))
 
     pbar.close()
-    log.info(f"[{domain}] Done: +{newly_written} new ({written}/{count} total), {failed} failed → {output_path}")
-    return newly_written
+    log.info(
+        f"[{domain}] Done: +{state['newly_written']} new "
+        f"({state['written']}/{count} total), {state['failed']} failed → {output_path}"
+    )
+    return state["newly_written"]
 
 
 # ---------------------------------------------------------------------------
@@ -582,25 +599,25 @@ SUPPORTED_DOMAINS = ["finance", "hr", "ecommerce", "legal", "general"]
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Steps 5 & 6 — Async teacher-labelled dataset generation.",
+        description="Steps 5 & 6 — Simultaneous multi-account teacher-labelled dataset generation.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
-  # Groq primary + Gemini fallback, 5 concurrent workers, all domains (auto-resumes)
-  python src/data/generate_data.py --all --count 2000 --teacher groq --workers 5
+  # Run all configured Groq + Gemini keys simultaneously (up to 10 workers, auto-resumes)
+  python src/data/generate_data.py --all --count 2000 --teacher both
 
   # Quick 10-example test on a single domain
-  python src/data/generate_data.py --domain finance --count 10 --teacher groq
+  python src/data/generate_data.py --domain finance --count 10 --teacher both
         """,
     )
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--domain",  choices=SUPPORTED_DOMAINS, help="Single domain.")
     group.add_argument("--all",     action="store_true", help="All 5 domains.")
     parser.add_argument("--count",   type=int, default=TARGET_PER_DOMAIN, help="Target total examples per domain.")
-    parser.add_argument("--teacher", choices=["groq", "gemini", "together"], default=TEACHER_PRIMARY,
-                        help=f"Primary teacher LLM (default: {TEACHER_PRIMARY}).")
-    parser.add_argument("--workers", type=int, default=5,
-                        help="Concurrent async workers (default: 5).")
+    parser.add_argument("--teacher", choices=["both", "groq", "gemini", "together"], default=TEACHER_PRIMARY,
+                        help=f"Teacher pool (default: {TEACHER_PRIMARY}). 'both' runs all Groq + Gemini keys simultaneously.")
+    parser.add_argument("--workers", type=int, default=None,
+                        help="Max simultaneous workers (default: 1 worker per configured API key, e.g. 10).")
     parser.add_argument("--out-dir", type=Path, default=RAW_DIR, help="Output directory.")
     args = parser.parse_args()
 
