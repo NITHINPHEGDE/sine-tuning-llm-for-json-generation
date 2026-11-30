@@ -1,0 +1,36 @@
+# Core ML/training stack (install in Colab/Kaggle for training)
+torch
+transformers
+datasets
+peft
+trl
+bitsandbytes
+accelerate
+unsloth
+evaluate
+
+# Data generation (Steps 5 & 6)
+groq==1.7.0
+google-generativeai==0.8.6
+python-dotenv==1.2.4
+tqdm==4.70.1
+
+# Validation & data quality (Step 7)
+pydantic>=2.0
+
+# Evaluation & metrics (Steps 9-10, 14-16)
+sacrebleu
+rouge-score
+scipy
+scikit-learn
+numpy
+pandas
+
+# Deployment (Step 18)
+fastapi
+uvicorn[standard]
+httpx
+
+# Dev tooling
+ruff
+pytest
