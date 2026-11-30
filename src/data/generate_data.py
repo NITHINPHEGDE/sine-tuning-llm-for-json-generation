@@ -4,13 +4,13 @@ Steps 5 & 6 — High-speed async dataset generation running up to 5 Groq
 accounts and 5 Google Gemini accounts simultaneously (10 concurrent workers).
 
 Usage:
-    # Recommended: run all configured Groq + Gemini keys simultaneously
-    python src/data/generate_data.py --all --count 2000 --teacher both
+    # Recommended: generate 5,000 examples (1,000 per domain) across all configured keys
+    python src/data/generate_data.py --all
 
-    # Groq only (all configured Groq keys)
-    python src/data/generate_data.py --all --count 2000 --teacher groq
+    # Or specify a custom total split evenly across all 5 domains
+    python src/data/generate_data.py --all --total 5000
 
-    # Single domain test run (10 examples)
+    # Quick 10-example test on a single domain
     python src/data/generate_data.py --domain finance --count 10 --teacher both
 """
 
@@ -84,7 +84,7 @@ TEACHER_MODEL_GEMINI   = os.getenv("TEACHER_MODEL_GEMINI",  "gemini-2.0-flash")
 
 MAX_RETRIES       = int(os.getenv("MAX_RETRIES",   "3"))
 REQUEST_DELAY     = float(os.getenv("REQUEST_DELAY_SECONDS", "2.0"))
-TARGET_PER_DOMAIN = int(os.getenv("TARGET_EXAMPLES_PER_DOMAIN", "2000"))
+TARGET_PER_DOMAIN = int(os.getenv("TARGET_EXAMPLES_PER_DOMAIN", "1000"))
 
 INSTRUCTION = (
     "Extract information from the input text strictly according to the provided JSON schema. "
@@ -484,6 +484,55 @@ def _build_record(schema_entry: dict, input_text: str, output: dict, slot: Teach
     }
 
 
+def build_balanced_schema_queue(
+    schemas: list[dict[str, Any]],
+    total_count: int,
+    existing_counts: dict[str, int] | None = None,
+) -> list[dict[str, Any]]:
+    """
+    Build a neatly balanced, shuffled queue of schema entries for a domain.
+    - Seen domains: 85% across train_seen schemas, 15% across unseen_schema schemas.
+    - Held-out domains (e.g. legal): 100% evenly split across all domain schemas.
+    """
+    existing_counts = existing_counts or {}
+    train_schemas = [s for s in schemas if s["split_role"] == "train_seen"]
+    unseen_schemas = [s for s in schemas if s["split_role"] == "unseen_schema"]
+
+    targets: dict[str, int] = {}
+
+    def _assign_even(group: list[dict[str, Any]], quota: int) -> None:
+        if not group or quota <= 0:
+            return
+        base, rem = divmod(quota, len(group))
+        for idx, s in enumerate(group):
+            targets[s["schema_id"]] = base + (1 if idx < rem else 0)
+
+    if train_schemas and unseen_schemas:
+        unseen_quota = round(total_count * 0.15) if total_count >= 10 else 0
+        train_quota = total_count - unseen_quota
+        _assign_even(train_schemas, train_quota)
+        _assign_even(unseen_schemas, unseen_quota)
+    else:
+        _assign_even(train_schemas or schemas, total_count)
+
+    by_id = {s["schema_id"]: s for s in schemas}
+    queue: list[dict[str, Any]] = []
+    for sid, target in targets.items():
+        needed = max(0, target - existing_counts.get(sid, 0))
+        queue.extend([by_id[sid]] * needed)
+
+    # Top up if existing_counts exceeded one schema's target while total < total_count
+    total_existing = sum(existing_counts.values())
+    shortfall = max(0, (total_count - total_existing) - len(queue))
+    if shortfall > 0:
+        pool = train_schemas or schemas
+        for i in range(shortfall):
+            queue.append(pool[i % len(pool)])
+
+    random.shuffle(queue)
+    return queue
+
+
 async def generate_for_domain_async(
     domain: str,
     count: int,
@@ -497,9 +546,20 @@ async def generate_for_domain_async(
         return 0
 
     existing = 0
+    existing_counts: dict[str, int] = {}
     if output_path.exists():
         with open(output_path, encoding="utf-8") as ef:
-            existing = sum(1 for line in ef if line.strip())
+            for line in ef:
+                line = line.strip()
+                if not line:
+                    continue
+                existing += 1
+                try:
+                    sid = json.loads(line).get("metadata", {}).get("schema_id")
+                    if sid:
+                        existing_counts[sid] = existing_counts.get(sid, 0) + 1
+                except json.JSONDecodeError:
+                    pass
     if existing >= count:
         log.info(f"[{domain}] Already has {existing}/{count} examples → {output_path}")
         return 0
@@ -512,12 +572,12 @@ async def generate_for_domain_async(
     if workers is not None and workers < len(slots):
         slots = slots[:workers]
 
-    train_schemas = [s for s in schemas if s["split_role"] == "train_seen"] or schemas
+    schema_queue = build_balanced_schema_queue(schemas, count, existing_counts)
     state = {"written": existing, "newly_written": 0, "failed": 0}
     write_lock = asyncio.Lock()
 
     log.info(
-        f"[{domain}] Generating {count - existing} remaining ({existing}/{count} done) "
+        f"[{domain}] Generating {len(schema_queue)} remaining ({existing}/{count} done) "
         f"| mode={teacher} | active_slots={len(slots)} ({', '.join(s.slot_name for s in slots)})"
     )
     pbar = tqdm(total=count, initial=existing, desc=domain, unit="ex", ncols=80)
@@ -526,10 +586,10 @@ async def generate_for_domain_async(
         consecutive_failures = 0
         while not slot.disabled:
             async with write_lock:
-                if state["written"] >= count:
+                if state["written"] >= count or not schema_queue:
                     return
+                schema_entry = schema_queue.pop()
 
-            schema_entry = random.choice(train_schemas)
             input_text = build_input_text(schema_entry)
             output = await call_slot_async(slot, input_text, schema_entry["schema"])
 
@@ -544,14 +604,19 @@ async def generate_for_domain_async(
                             state["written"] += 1
                             state["newly_written"] += 1
                             pbar.update(1)
+                        else:
+                            schema_queue.append(schema_entry)
                     consecutive_failures = 0
                     await asyncio.sleep(REQUEST_DELAY)
                     continue
                 log.warning(f"[{slot.slot_name}] Schema mismatch ({schema_entry['schema_id']}): {reason}")
 
-            consecutive_failures += 1
+            # Re-queue failed schema so distribution stays balanced
             async with write_lock:
+                schema_queue.insert(0, schema_entry)
                 state["failed"] += 1
+
+            consecutive_failures += 1
             if consecutive_failures >= MAX_RETRIES * 2:
                 log.warning(f"[{slot.slot_name}] {consecutive_failures} consecutive failures, resting 15s...")
                 await asyncio.sleep(15.0)
@@ -582,8 +647,11 @@ def main() -> None:
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
-  # Run all configured Groq + Gemini keys simultaneously (up to 10 workers, auto-resumes)
-  python src/data/generate_data.py --all --count 2000 --teacher both
+  # Default: 5,000 examples total (1,000 per domain) across all configured Groq + Gemini keys
+  python src/data/generate_data.py --all
+
+  # Explicit total split evenly across all 5 domains
+  python src/data/generate_data.py --all --total 5000 --teacher both
 
   # Quick 10-example test on a single domain
   python src/data/generate_data.py --domain finance --count 10 --teacher both
@@ -592,7 +660,10 @@ Examples:
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--domain",  choices=SUPPORTED_DOMAINS, help="Single domain.")
     group.add_argument("--all",     action="store_true", help="All 5 domains.")
-    parser.add_argument("--count",   type=int, default=TARGET_PER_DOMAIN, help="Target total examples per domain.")
+    parser.add_argument("--count",   type=int, default=TARGET_PER_DOMAIN,
+                        help=f"Target examples per domain (default: {TARGET_PER_DOMAIN}).")
+    parser.add_argument("--total",   type=int, default=None,
+                        help="Total examples across selected domains (overrides --count, e.g. --total 5000).")
     parser.add_argument("--teacher", choices=["both", "groq", "gemini"], default=TEACHER_PRIMARY,
                         help=f"Teacher pool (default: {TEACHER_PRIMARY}). 'both' runs all Groq + Gemini keys simultaneously.")
     parser.add_argument("--workers", type=int, default=None,
@@ -603,15 +674,21 @@ Examples:
     args.out_dir.mkdir(parents=True, exist_ok=True)
     domains = SUPPORTED_DOMAINS if args.all else [args.domain]
 
+    if args.total is not None:
+        base, rem = divmod(args.total, len(domains))
+        domain_targets = {d: base + (1 if i < rem else 0) for i, d in enumerate(domains)}
+    else:
+        domain_targets = {d: args.count for d in domains}
+
     async def run_all() -> None:
         total = 0
         for domain in domains:
             out_path = args.out_dir / f"{domain}_raw.jsonl"
             n = await generate_for_domain_async(
-                domain, args.count, args.teacher, args.workers, out_path
+                domain, domain_targets[domain], args.teacher, args.workers, out_path
             )
             total += n
-        log.info(f"=== Generation complete. Total examples written: {total} ===")
+        log.info(f"=== Generation complete. Total new examples written: {total} ===")
 
     asyncio.run(run_all())
 
