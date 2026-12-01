@@ -1,0 +1,51 @@
+# ==============================================================================
+# configs/evaluation.yaml
+# Step 9 — Benchmark configuration
+# ==============================================================================
+
+# ── Ollama serving ─────────────────────────────────────────────────────────────
+ollama:
+  base_url: "http://localhost:11434"
+  # Pull the model once with:  ollama pull qwen2.5:1.5b-instruct
+  model: "qwen2.5:1.5b-instruct"
+  request_timeout_s: 120           # per-request timeout
+
+# ── Generation parameters (deterministic for structured extraction) ────────────
+generation:
+  temperature: 0.0
+  top_p: 1.0
+  num_ctx: 2048                    # keep KV cache small so 1.5B fits in 4GB VRAM
+  num_predict: 512                 # max tokens to generate
+  stop: []                         # extra stop sequences (empty = model default)
+
+# ── Benchmark run settings ────────────────────────────────────────────────────
+benchmark:
+  # Datasets to evaluate (relative to project root)
+  test_datasets:
+    seen:          "data/test.jsonl"
+    unseen_schema: "data/test_unseen_schema.jsonl"
+    unseen_domain: "data/test_unseen_domain.jsonl"
+
+  # Maximum examples to run per dataset (null = run all)
+  max_examples: null
+
+  # Number of few-shot examples to prepend for the few-shot baseline
+  few_shot_k: 3
+
+  # Path to source pool for sampling few-shot examples
+  few_shot_pool: "data/train.jsonl"
+
+  # Output directory for results (relative to project root)
+  results_dir: "results"
+
+  # Seed for reproducible sampling
+  seed: 42
+
+# ── Metrics ───────────────────────────────────────────────────────────────────
+metrics:
+  # Tolerance when comparing numeric leaf values (relative)
+  numeric_tolerance: 0.0           # 0.0 = exact match only
+  # Treat boolean True/False as integers 1/0 for type checking
+  bool_as_int: false
+  # Case-insensitive string comparison for field values
+  case_insensitive: false

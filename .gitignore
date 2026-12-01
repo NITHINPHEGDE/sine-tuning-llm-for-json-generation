@@ -95,7 +95,11 @@ unsloth_compiled_cache/
 # ==============================================================================
 # Scratch, IDE & OS Files
 # ==============================================================================
-.txt
+*.txt
+!requirements.txt
+!requirements-train.txt
+*.png
+*.zip
 .vscode/
 .idea/
 *.swp

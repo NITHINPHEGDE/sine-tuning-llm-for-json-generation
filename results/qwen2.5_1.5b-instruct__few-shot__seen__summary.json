@@ -1,0 +1,17 @@
+{
+  "model": "qwen2.5_1.5b-instruct",
+  "mode": "few-shot",
+  "dataset": "seen",
+  "n": 750,
+  "json_validity_rate": 0.9986666666666667,
+  "schema_compliance_rate": 0.968,
+  "exact_match_rate": 0.6066666666666667,
+  "field_precision_mean": 0.91599494949495,
+  "field_recall_mean": 0.9130324675324679,
+  "field_f1_mean": 0.9143971579145492,
+  "hallucination_rate": 0.076,
+  "latency_mean_s": 0.7191186148000069,
+  "latency_p50_s": 0.7205032000001665,
+  "latency_p95_s": 1.2247230000002673,
+  "latency_total_s": 539.3389611000052
+}

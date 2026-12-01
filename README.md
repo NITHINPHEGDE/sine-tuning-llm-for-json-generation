@@ -1,94 +1,93 @@
 # Structured Extraction LLM
 
-Fine-tuned small language model for **dynamic structured JSON extraction** from unstructured text given arbitrary, user-defined JSON schemas—including unseen schemas and missing fields without hallucination.
+Fine-tuned small language model (`Qwen/Qwen2.5-1.5B-Instruct` with **4-bit NF4 QLoRA**) for **dynamic structured JSON extraction** from unstructured text given arbitrary, user-defined JSON schemas—including unseen domains and missing fields without hallucination.
 
-## Project Goal
+## Key Results
 
-Train `Qwen/Qwen2.5-1.5B-Instruct` with **4-bit NF4 QLoRA** to extract structured JSON from free-form text given any user-supplied schema at inference time, generalising to unseen schemas and domains without hallucination.
+### Base vs. Fine-Tuned (`Qwen2.5-1.5B`, Q4_K_M via Ollama)
 
-## Current Progress
+| Dataset | Mode | Base EM | Fine-Tuned EM | Base F1 | Fine-Tuned F1 | Base Hallucination | Fine-Tuned Hallucination |
+|---|---|---:|---:|---:|---:|---:|---:|
+| **seen** (`n=750`) | `zero-shot` | 61.2% | **70.4%** (+9.2%) | 0.9088 | **0.9384** | 15.1% | **1.2%** (-13.9%) |
+| **seen** (`n=750`) | `constrained` | 59.1% | **68.8%** (+9.7%) | 0.9062 | **0.9464** | 10.7% | **2.4%** (-8.3%) |
+| **unseen-domain** (`n=1000`) | `zero-shot` | 57.9% | **60.9%** (+3.0%) | 0.8984 | **0.9103** | 7.5% | **1.6%** (-5.9%) |
+| **unseen-domain** (`n=1000`) | `constrained` | 57.2% | **63.9%** (+6.7%) | 0.8923 | **0.9196** | 8.1% | **4.9%** (-3.2%) |
+| **unseen-schema** (`n=600`) | `zero-shot` | **64.2%** | 38.0% | **0.9159** | 0.8751 | **6.0%** | 8.7% |
+| **unseen-schema** (`n=600`) | `constrained` | **64.7%** | 54.2% | **0.9131** | 0.8895 | **6.0%** | 10.3% |
 
-- [x] **Step 1:** Understand core technologies (Transformers, Tokenization, Attention, SFT, LoRA/QLoRA, Distillation, Quantization, Evaluation)
-- [x] **Step 2:** Select base model and document configuration (`Qwen/Qwen2.5-1.5B-Instruct`)
-  - Configuration: [`configs/model.yaml`](configs/model.yaml)
-  - Evaluation & rationale: [`docs/model_selection.md`](docs/model_selection.md)
-- [x] **Step 3:** Define supported domains (Finance, HR, E-commerce, Legal, General)
-- [x] **Step 4:** Design dynamic JSON schemas (27 multi-domain schemas with nested objects, arrays, synonym keys, dates, booleans, and null-handling fixtures)
-  - Domain registry & schemas: [`data/schemas/domains.json`](data/schemas/domains.json)
-  - Documentation: [`docs/domains_and_schemas.md`](docs/domains_and_schemas.md)
-  - Validation tests: [`tests/test_schema.py`](tests/test_schema.py)
-- [ ] **Step 5:** Generate dataset — **5,000 examples** (1,000 per domain × 5 domains)
-  - Pipeline: [`src/data/generate_data.py`](src/data/generate_data.py)
-  - 10 concurrent workers: 5 Groq + 5 Gemini API key slots
-  - Run: `python src/data/generate_data.py --all`
-- [ ] **Step 6:** Implement prompt formatting (`src/data/format_prompts.py`)
-- [ ] **Step 7:** Validate & clean raw dataset (`src/data/validate_data.py`)
-- [ ] **Step 8:** Split into train / val / test (`src/data/split_data.py`)
-- [ ] **Step 9:** Benchmark base model (zero-shot JSON extraction)
-- [ ] **Step 10:** Establish baselines (zero-shot, few-shot, constrained decoding, teacher)
-- [ ] **Step 11:** QLoRA fine-tuning on Colab/Kaggle
-- [ ] **Step 12:** Evaluate fine-tuned model
-- [ ] **Step 13:** Compare fine-tuned vs baselines
-- [ ] **Step 14–20:** Deployment, optimisation, documentation, demo
+- **Hallucination reduction:** Cut hallucinations by **12×** on `seen` (`15.1% → 1.2%`) and **4.7×** on `unseen-domain` (`7.5% → 1.6%`).
+- **Quantization (`Q4_K_M` GGUF):** **940.4 MB** on disk (**69.5% smaller** than 3,087 MB FP16), **1,057.2 MB VRAM** live in Ollama, **0.843 s** mean latency.
+- **Cost per 1,000 requests:** **\$0.0221** locally (hardware amortization + electricity) vs. **\$0.8590** on GPT-4o (**~38.9× cheaper**).
 
-## Selected Base Model
+## Pipeline Checklist
 
-| Field | Value |
-| :--- | :--- |
-| **Model** | `Qwen/Qwen2.5-1.5B-Instruct` |
-| **Parameters** | ~1.54B (~1.31B non-embedding) |
-| **License** | Apache-2.0 (ungated) |
-| **Native Context** | 32,768 tokens (project training sequence length: `2048`) |
-| **Training Quantization** | 4-bit NF4 with double quantization (QLoRA) |
-| **Local Deployment Target** | `Q4_K_M` GGUF via `llama.cpp` + Ollama (RTX 3050 4 GB VRAM) |
+- [x] **Steps 1–4:** Core theory, base model selection (`Qwen/Qwen2.5-1.5B-Instruct`), 5 domains, 27 dynamic schemas (`data/schemas/domains.json`)
+- [x] **Steps 5–8:** 5,000-example dataset generated, validated (`src/data/validate_data.py`), and split with leakage guard (`src/data/split_data.py`: 1,900 train / 750 val / 750 seen test / 600 unseen-schema / 1,000 unseen-domain)
+- [x] **Steps 9–10:** Evaluation framework (`src/evaluation/metrics.py`, `src/evaluation/benchmark.py`) and full baseline suite
+- [x] **Steps 11–13:** 4-bit QLoRA fine-tuning on Tesla T4 (`src/training/train.py`, `configs/training.yaml`, 66.47 min, `eval_loss=0.1253`, 1.89 GB peak VRAM)
+- [x] **Steps 14–16:** Fine-tuned evaluation + automated error analysis (`src/evaluation/error_analysis.py`, `results/error_analysis__qwen2.5-1.5b-structured__zero-shot.md`)
+- [x] **Step 17:** LoRA merge, GGUF export & `Q4_K_M` quantization (`src/quantization/quantize.py`, `results/quantization_report.md`)
+- [x] **Step 18:** FastAPI deployment backed by Ollama (`src/deployment/app.py`)
+- [x] **Steps 19–20:** Cost & throughput benchmark (`src/evaluation/cost_benchmark.py`, `results/cost_benchmark.md`) and documentation
 
-## Setup
+## Quickstart
 
-### Install local dependencies
-
+### 1. Install local dependencies
 ```bash
+python -m venv .venv
+.venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### Install training dependencies (Colab / Kaggle only)
-
+### 2. Register the quantized model in Ollama
+Place `qwen2.5-1.5b-structured-q4_k_m.gguf` in `models/quantized/` and run:
 ```bash
-pip install -r requirements-train.txt
+cd models/quantized
+ollama create qwen2.5-1.5b-structured -f Modelfile
 ```
 
-### Configure API keys
-
-Copy `.env.example` to `.env` and fill in your Groq and Gemini API keys:
-
+### 3. Run the FastAPI Extraction Service (`POST /extract`)
 ```bash
-cp .env.example .env
-# Edit .env — add GROQ_API_KEY_1..5 and GOOGLE_API_KEY_1..5
+uvicorn src.deployment.app:app --host 127.0.0.1 --port 8000
+```
+Example request:
+```bash
+curl -X POST http://127.0.0.1:8000/extract \
+  -H "Content-Type: application/json" \
+  -d '{
+    "text": "Rahul is 25 and works at Google.",
+    "schema": {"name": "string", "age": "integer", "company": "string"}
+  }'
 ```
 
-### Generate dataset
-
+### 4. Run Evaluations, Error Analysis & Cost Benchmark
 ```bash
-# Quick smoke-test (10 examples, finance domain)
-python src/data/generate_data.py --domain finance --count 10
-
-# Full 5,000-example run across all domains
-python src/data/generate_data.py --all
+python src/evaluation/benchmark.py --mode all --datasets all --ollama-model qwen2.5-1.5b-structured
+python src/evaluation/error_analysis.py --model qwen2.5-1.5b-structured --mode zero-shot
+python src/quantization/quantize.py --report-only
+python src/evaluation/cost_benchmark.py
 ```
 
 ## Repository Structure
 
 ```
 structured-extraction-llm/
-├── configs/           # Model & training configuration YAML
+├── configs/                 # Model, training, and evaluation YAML configs
 ├── data/
-│   ├── schemas/       # 27 JSON schemas (5 domains + OOD)
-│   ├── raw/           # Generated raw JSONL (gitignored)
-│   └── processed/     # Cleaned & split datasets (gitignored)
-├── docs/              # Design decisions & experiment notes
+│   ├── schemas/             # 27 JSON schemas (5 domains + OOD)
+│   ├── train.jsonl          # 1,900 training examples
+│   ├── validation.jsonl     # 750 validation examples
+│   └── test*.jsonl          # seen (750), unseen-schema (600), unseen-domain (1,000)
+├── results/                 # Benchmark summaries, error analysis, quantization & cost reports
 ├── src/
-│   ├── data/          # Data generation, validation, splitting
-│   └── evaluation/    # Benchmarking & metrics
-├── tests/             # Unit tests (pytest)
-├── requirements.txt         # Local deps (data gen, eval, deploy)
-└── requirements-train.txt   # Cloud GPU training deps
+│   ├── data/                # Data generation, validation, splitting
+│   ├── training/            # QLoRA training script (train.py)
+│   ├── evaluation/          # Metrics, benchmark, error analysis, cost benchmark
+│   ├── quantization/        # Merge + GGUF Q4_K_M export & memory report
+│   └── deployment/          # FastAPI /extract API (app.py)
+└── tests/                   # Unit tests
 ```
+
+## License
+
+Base model `Qwen/Qwen2.5-1.5B-Instruct` is licensed under Apache-2.0.

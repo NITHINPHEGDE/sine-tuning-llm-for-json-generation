@@ -1,0 +1,2366 @@
+{
+  "model": "qwen2.5-1.5b-structured",
+  "mode": "zero-shot",
+  "total_examples": 2350,
+  "total_failures": 985,
+  "overall_exact_match_pct": 58.09,
+  "overall_primary_counts": {
+    "nested_structure_error": 440,
+    "schema_mismatch": 229,
+    "missing_information": 216,
+    "hallucinated_information": 74,
+    "invalid_json": 26
+  },
+  "overall_all_tag_counts": {
+    "missing_information": 955,
+    "nested_structure_error": 531,
+    "incorrect_information": 480,
+    "schema_mismatch": 229,
+    "hallucinated_information": 77,
+    "invalid_json": 26
+  },
+  "splits": {
+    "seen": {
+      "total": 750,
+      "failures": 222,
+      "exact_match_pct": 70.4,
+      "primary_category_counts": {
+        "nested_structure_error": 92,
+        "missing_information": 89,
+        "schema_mismatch": 20,
+        "invalid_json": 12,
+        "hallucinated_information": 9
+      },
+      "all_category_counts": {
+        "missing_information": 210,
+        "incorrect_information": 146,
+        "nested_structure_error": 97,
+        "schema_mismatch": 20,
+        "invalid_json": 12,
+        "hallucinated_information": 9
+      },
+      "failures_by_domain": {
+        "finance": 96,
+        "ecommerce": 65,
+        "general": 40,
+        "hr": 21
+      },
+      "worst_schemas": [
+        {
+          "schema_id": "fin_transaction_nested_v1",
+          "failures": 37,
+          "total": 66,
+          "fail_rate_pct": 56.1
+        },
+        {
+          "schema_id": "fin_invoice_items_v1",
+          "failures": 32,
+          "total": 55,
+          "fail_rate_pct": 58.2
+        },
+        {
+          "schema_id": "ecom_product_flat_v1",
+          "failures": 28,
+          "total": 71,
+          "fail_rate_pct": 39.4
+        },
+        {
+          "schema_id": "fin_transaction_flat_v1",
+          "failures": 27,
+          "total": 61,
+          "fail_rate_pct": 44.3
+        },
+        {
+          "schema_id": "gen_event_details_v1",
+          "failures": 24,
+          "total": 58,
+          "fail_rate_pct": 41.4
+        },
+        {
+          "schema_id": "ecom_product_nested_v1",
+          "failures": 24,
+          "total": 57,
+          "fail_rate_pct": 42.1
+        },
+        {
+          "schema_id": "hr_resume_experience_v1",
+          "failures": 21,
+          "total": 70,
+          "fail_rate_pct": 30.0
+        },
+        {
+          "schema_id": "ecom_tech_specs_v1",
+          "failures": 13,
+          "total": 66,
+          "fail_rate_pct": 19.7
+        },
+        {
+          "schema_id": "gen_person_nested_v1",
+          "failures": 11,
+          "total": 64,
+          "fail_rate_pct": 17.2
+        },
+        {
+          "schema_id": "gen_person_flat_v1",
+          "failures": 5,
+          "total": 56,
+          "fail_rate_pct": 8.9
+        }
+      ]
+    },
+    "unseen-schema": {
+      "total": 600,
+      "failures": 372,
+      "exact_match_pct": 38.0,
+      "primary_category_counts": {
+        "schema_mismatch": 159,
+        "nested_structure_error": 105,
+        "hallucinated_information": 51,
+        "missing_information": 43,
+        "invalid_json": 14
+      },
+      "all_category_counts": {
+        "missing_information": 358,
+        "schema_mismatch": 159,
+        "nested_structure_error": 144,
+        "incorrect_information": 140,
+        "hallucinated_information": 52,
+        "invalid_json": 14
+      },
+      "failures_by_domain": {
+        "finance": 133,
+        "hr": 120,
+        "ecommerce": 107,
+        "general": 12
+      },
+      "worst_schemas": [
+        {
+          "schema_id": "ecom_product_synonym_v1",
+          "failures": 75,
+          "total": 75,
+          "fail_rate_pct": 100.0
+        },
+        {
+          "schema_id": "hr_employee_synonym_v1",
+          "failures": 71,
+          "total": 75,
+          "fail_rate_pct": 94.7
+        },
+        {
+          "schema_id": "fin_loan_terms_v1",
+          "failures": 68,
+          "total": 75,
+          "fail_rate_pct": 90.7
+        },
+        {
+          "schema_id": "fin_transaction_synonym_v1",
+          "failures": 65,
+          "total": 75,
+          "fail_rate_pct": 86.7
+        },
+        {
+          "schema_id": "hr_job_posting_v1",
+          "failures": 49,
+          "total": 75,
+          "fail_rate_pct": 65.3
+        },
+        {
+          "schema_id": "ecom_order_discount_v1",
+          "failures": 32,
+          "total": 75,
+          "fail_rate_pct": 42.7
+        },
+        {
+          "schema_id": "gen_person_synonym_v1",
+          "failures": 12,
+          "total": 75,
+          "fail_rate_pct": 16.0
+        }
+      ]
+    },
+    "unseen-domain": {
+      "total": 1000,
+      "failures": 391,
+      "exact_match_pct": 60.9,
+      "primary_category_counts": {
+        "nested_structure_error": 243,
+        "missing_information": 84,
+        "schema_mismatch": 50,
+        "hallucinated_information": 14
+      },
+      "all_category_counts": {
+        "missing_information": 387,
+        "nested_structure_error": 290,
+        "incorrect_information": 194,
+        "schema_mismatch": 50,
+        "hallucinated_information": 16
+      },
+      "failures_by_domain": {
+        "legal": 391
+      },
+      "worst_schemas": [
+        {
+          "schema_id": "legal_obligations_v1",
+          "failures": 196,
+          "total": 200,
+          "fail_rate_pct": 98.0
+        },
+        {
+          "schema_id": "legal_contract_synonym_v1",
+          "failures": 77,
+          "total": 200,
+          "fail_rate_pct": 38.5
+        },
+        {
+          "schema_id": "legal_nda_terms_v1",
+          "failures": 71,
+          "total": 200,
+          "fail_rate_pct": 35.5
+        },
+        {
+          "schema_id": "legal_contract_nested_v1",
+          "failures": 27,
+          "total": 200,
+          "fail_rate_pct": 13.5
+        },
+        {
+          "schema_id": "legal_contract_flat_v1",
+          "failures": 20,
+          "total": 200,
+          "fail_rate_pct": 10.0
+        }
+      ]
+    }
+  },
+  "inspected_samples": [
+    {
+      "split": "unseen-schema",
+      "id": "edefb832-6233-48c7-b7ee-19dd15b71312",
+      "domain": "finance",
+      "schema_id": "fin_loan_terms_v1",
+      "primary_category": "invalid_json",
+      "all_categories": [
+        "invalid_json"
+      ],
+      "compliance_error": "invalid JSON",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "error": "unparseable JSON"
+      },
+      "input": "Sneha has been granted a vehicle loan of Rs. 10,312.46 from Axis Bank. Rate: 8.31% p.a., tenure: 36 months.",
+      "schema": {
+        "lender": "string",
+        "borrower": "string",
+        "loan_terms": {
+          "principal_amount": "number",
+          "interest_rate_percent": "number",
+          "tenure_months": "integer",
+          "is_secured": "boolean"
+        },
+        "collateral_description": "string"
+      },
+      "expected": {
+        "lender": "Axis Bank",
+        "borrower": "Sneha",
+        "loan_terms": {
+          "principal_amount": 10312.46,
+          "interest_rate_percent": 8.31,
+          "tenure_months": 36,
+          "is_secured": null
+        },
+        "collateral_description": null
+      },
+      "predicted_text": "{\"lender\": \"Axis Bank\", \"borrower\": \"Sneha\", \"loan_terms\": {\"principal_amount\": 10312.46, \"interest_rate_percent\": 8.31, \"tenure_months\": 36, \"is_secured\": null}, \"collateral_description\": null\"}"
+    },
+    {
+      "split": "unseen-schema",
+      "id": "6c506a0e-3226-4a78-8d5f-593836dc0f32",
+      "domain": "finance",
+      "schema_id": "fin_transaction_synonym_v1",
+      "primary_category": "invalid_json",
+      "all_categories": [
+        "invalid_json"
+      ],
+      "compliance_error": "invalid JSON",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "error": "unparseable JSON"
+      },
+      "input": "A Wallet transaction of Rs. 25,168.04 to Dominos was processed on 2025-08-03.",
+      "schema": {
+        "payee": "string",
+        "chargeDetails": {
+          "totalDebited": "number",
+          "currency": "string",
+          "settledDate": "date"
+        },
+        "instrument": "string",
+        "utrNumber": "string"
+      },
+      "expected": {
+        "payee": "Dominos",
+        "chargeDetails": {
+          "totalDebited": 25168.04,
+          "currency": "INR",
+          "settledDate": "2025-08-03"
+        },
+        "instrument": "Wallet",
+        "utrNumber": null
+      },
+      "predicted_text": "{\"payee\": \"Dominos\", \"chargeDetails\": {\"totalDebited\": 25168.04, \"currency\": \"Rs.\", \"settledDate\": \"2025-08-03\"}}, {\"instrument\": null, \"utrNumber\": null}"
+    },
+    {
+      "split": "seen",
+      "id": "fc984506-2cb2-481d-9e52-aee882797805",
+      "domain": "finance",
+      "schema_id": "fin_transaction_nested_v1",
+      "primary_category": "invalid_json",
+      "all_categories": [
+        "invalid_json"
+      ],
+      "compliance_error": "invalid JSON",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "error": "unparseable JSON"
+      },
+      "input": "Rs. 19,754.86 was debited from your account to Nykaa via NEFT on 2025-04-28. Transaction ID: TXN644703.",
+      "schema": {
+        "transaction": {
+          "merchant_name": "string",
+          "posted_on": "date",
+          "payment_channel": "string",
+          "reference_code": "string"
+        },
+        "monetary": {
+          "value": "number",
+          "currency_code": "string"
+        }
+      },
+      "expected": {
+        "transaction": {
+          "merchant_name": "Nykaa",
+          "posted_on": "2025-04-28",
+          "payment_channel": "NEFT",
+          "reference_code": "TXN644703"
+        },
+        "monetary": {
+          "value": 19754.86,
+          "currency_code": "Rs."
+        }
+      },
+      "predicted_text": "{\"transaction\": {\"merchant_name\": \"Nykaa\", \"posted_on\": \"2025-04-28\", \"payment_channel\": \"NEFT\", \"reference_code\": \"TXN644703\"}}, {\"monetary\": {\"value\": 19754.86, \"currency_code\": \"INR\"}}"
+    },
+    {
+      "split": "unseen-schema",
+      "id": "85aabb83-f53c-48ca-b600-35100a6cd9e1",
+      "domain": "finance",
+      "schema_id": "fin_loan_terms_v1",
+      "primary_category": "invalid_json",
+      "all_categories": [
+        "invalid_json"
+      ],
+      "compliance_error": "invalid JSON",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "error": "unparseable JSON"
+      },
+      "input": "Anjali has been granted a home loan of Rs. 21,780.17 from ICICI Bank. Rate: 9.21% p.a., tenure: 48 months.",
+      "schema": {
+        "lender": "string",
+        "borrower": "string",
+        "loan_terms": {
+          "principal_amount": "number",
+          "interest_rate_percent": "number",
+          "tenure_months": "integer",
+          "is_secured": "boolean"
+        },
+        "collateral_description": "string"
+      },
+      "expected": {
+        "lender": "ICICI Bank",
+        "borrower": "Anjali",
+        "loan_terms": {
+          "principal_amount": 21780.17,
+          "interest_rate_percent": 9.21,
+          "tenure_months": 48,
+          "is_secured": true
+        },
+        "collateral_description": null
+      },
+      "predicted_text": "{\"lender\": \"ICICI Bank\", \"borrower\": \"Anjali\", \"loan_terms\": {\"principal_amount\": 21780.17, \"interest_rate_percent\": 9.21, \"tenure_months\": 48, \"is_secured\": null}, \"collateral_description\": null\"}"
+    },
+    {
+      "split": "unseen-schema",
+      "id": "c7c78c6f-f034-435a-bb11-187f373ba32c",
+      "domain": "finance",
+      "schema_id": "fin_transaction_synonym_v1",
+      "primary_category": "invalid_json",
+      "all_categories": [
+        "invalid_json"
+      ],
+      "compliance_error": "invalid JSON",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "error": "unparseable JSON"
+      },
+      "input": "A Wallet transaction of Rs. 5,580.20 to McDonald's was processed on 2026-07-09.",
+      "schema": {
+        "payee": "string",
+        "chargeDetails": {
+          "totalDebited": "number",
+          "currency": "string",
+          "settledDate": "date"
+        },
+        "instrument": "string",
+        "utrNumber": "string"
+      },
+      "expected": {
+        "payee": "McDonald's",
+        "chargeDetails": {
+          "totalDebited": 5580.2,
+          "currency": "Rs.",
+          "settledDate": "2026-07-09"
+        },
+        "instrument": null,
+        "utrNumber": null
+      },
+      "predicted_text": "{\"payee\": \"McDonald's\", \"chargeDetails\": {\"totalDebited\": 5580.2, \"currency\": \"Rs.\", \"settledDate\": \"2026-07-09\"}}, {\"instrument\": null, \"utrNumber\": null}"
+    },
+    {
+      "split": "seen",
+      "id": "74949ecd-88a0-4e31-a1ae-97b30f3315f0",
+      "domain": "finance",
+      "schema_id": "fin_transaction_nested_v1",
+      "primary_category": "invalid_json",
+      "all_categories": [
+        "invalid_json"
+      ],
+      "compliance_error": "invalid JSON",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "error": "unparseable JSON"
+      },
+      "input": "Debit alert: Rs. 24,776.50 paid to IRCTC on 2025-08-17. Mode: IMPS. Ref ID: TXN107747.",
+      "schema": {
+        "transaction": {
+          "merchant_name": "string",
+          "posted_on": "date",
+          "payment_channel": "string",
+          "reference_code": "string"
+        },
+        "monetary": {
+          "value": "number",
+          "currency_code": "string"
+        }
+      },
+      "expected": {
+        "transaction": {
+          "merchant_name": "IRCTC",
+          "posted_on": "2025-08-17",
+          "payment_channel": "IMPS",
+          "reference_code": "TXN107747"
+        },
+        "monetary": {
+          "value": 24776.5,
+          "currency_code": "Rs."
+        }
+      },
+      "predicted_text": "{\"transaction\": {\"merchant_name\": \"IRCTC\", \"posted_on\": \"2025-08-17\", \"payment_channel\": \"IMPS\", \"reference_code\": \"TXN107747\"}}, {\"monetary\": {\"value\": 24776.5, \"currency_code\": \"INR\"}}"
+    },
+    {
+      "split": "seen",
+      "id": "5b1c0a5f-7720-4e56-9fa8-52159f547ca6",
+      "domain": "finance",
+      "schema_id": "fin_transaction_nested_v1",
+      "primary_category": "invalid_json",
+      "all_categories": [
+        "invalid_json"
+      ],
+      "compliance_error": "invalid JSON",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "error": "unparseable JSON"
+      },
+      "input": "Rs. 38,234.55 was debited from your account to 1mg via Credit Card on 2026-04-14. Transaction ID: TXN449574.",
+      "schema": {
+        "transaction": {
+          "merchant_name": "string",
+          "posted_on": "date",
+          "payment_channel": "string",
+          "reference_code": "string"
+        },
+        "monetary": {
+          "value": "number",
+          "currency_code": "string"
+        }
+      },
+      "expected": {
+        "transaction": {
+          "merchant_name": "1mg",
+          "posted_on": "2026-04-14",
+          "payment_channel": "Credit Card",
+          "reference_code": "TXN449574"
+        },
+        "monetary": {
+          "value": 38234.55,
+          "currency_code": "INR"
+        }
+      },
+      "predicted_text": "{\"transaction\": {\"merchant_name\": \"1mg\", \"posted_on\": \"2026-04-14\", \"payment_channel\": \"Credit Card\", \"reference_code\": \"TXN449574\"}}, {\"monetary\": {\"value\": 38234.55, \"currency_code\": \"INR\"}}"
+    },
+    {
+      "split": "seen",
+      "id": "f2eff35c-531b-47fc-bcb7-898c55f20337",
+      "domain": "finance",
+      "schema_id": "fin_transaction_nested_v1",
+      "primary_category": "invalid_json",
+      "all_categories": [
+        "invalid_json"
+      ],
+      "compliance_error": "invalid JSON",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "error": "unparseable JSON"
+      },
+      "input": "Rs. 30,707.41 was debited from your account to Amazon via NEFT on 2025-07-21. Transaction ID: TXN211505.",
+      "schema": {
+        "transaction": {
+          "merchant_name": "string",
+          "posted_on": "date",
+          "payment_channel": "string",
+          "reference_code": "string"
+        },
+        "monetary": {
+          "value": "number",
+          "currency_code": "string"
+        }
+      },
+      "expected": {
+        "transaction": {
+          "merchant_name": "Amazon",
+          "posted_on": "2025-07-21",
+          "payment_channel": "NEFT",
+          "reference_code": "TXN211505"
+        },
+        "monetary": {
+          "value": 30707.41,
+          "currency_code": "INR"
+        }
+      },
+      "predicted_text": "{\"transaction\": {\"merchant_name\": \"Amazon\", \"posted_on\": \"2025-07-21\", \"payment_channel\": \"NEFT\", \"reference_code\": \"TXN211505\"}}, {\"monetary\": {\"value\": 30707.41, \"currency_code\": \"INR\"}}"
+    },
+    {
+      "split": "unseen-schema",
+      "id": "23d20575-6232-4151-a244-8b517badcc1f",
+      "domain": "finance",
+      "schema_id": "fin_loan_terms_v1",
+      "primary_category": "invalid_json",
+      "all_categories": [
+        "invalid_json"
+      ],
+      "compliance_error": "invalid JSON",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "error": "unparseable JSON"
+      },
+      "input": "ICICI Bank approved a home loan of Rs. 565.26 to Swati at 17.69% annual interest for 36 months.",
+      "schema": {
+        "lender": "string",
+        "borrower": "string",
+        "loan_terms": {
+          "principal_amount": "number",
+          "interest_rate_percent": "number",
+          "tenure_months": "integer",
+          "is_secured": "boolean"
+        },
+        "collateral_description": "string"
+      },
+      "expected": {
+        "lender": "ICICI Bank",
+        "borrower": "Swati",
+        "loan_terms": {
+          "principal_amount": 565.26,
+          "interest_rate_percent": 17.69,
+          "tenure_months": 36,
+          "is_secured": true
+        },
+        "collateral_description": null
+      },
+      "predicted_text": "{\"lender\": \"ICICI Bank\", \"borrower\": \"Swati\", \"loan_terms\": {\"principal_amount\": 565.26, \"interest_rate_percent\": 17.69, \"tenure_months\": 36, \"is_secured\": null}, \"collateral_description\": null\"}"
+    },
+    {
+      "split": "unseen-schema",
+      "id": "4b12bdb2-b068-411a-8021-4669f8914bbc",
+      "domain": "ecommerce",
+      "schema_id": "ecom_order_discount_v1",
+      "primary_category": "hallucinated_information",
+      "all_categories": [
+        "hallucinated_information",
+        "missing_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [
+        "order_id"
+      ],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [],
+        "nested_errors": []
+      },
+      "input": "Webcam x3 at 1956 each and Smartwatch x1 at 4571 each. Promo SAVE610: 1424 discount. Final: 8869.",
+      "schema": {
+        "order_id": "string",
+        "items": [
+          {
+            "name": "string",
+            "qty": "integer",
+            "price": "number"
+          }
+        ],
+        "discount": {
+          "promo_code": "string",
+          "discount_amount": "number"
+        },
+        "final_total": "number"
+      },
+      "expected": {
+        "order_id": null,
+        "items": [
+          {
+            "name": "Webcam",
+            "qty": 3,
+            "price": 1956
+          },
+          {
+            "name": "Smartwatch",
+            "qty": 1,
+            "price": 4571
+          }
+        ],
+        "discount": {
+          "promo_code": "SAVE610",
+          "discount_amount": 1424
+        },
+        "final_total": 8869
+      },
+      "predicted_text": "{\"order_id\": \"N/A\", \"items\": [{\"name\": \"Webcam\", \"qty\": 3, \"price\": 1956}, {\"name\": \"Smartwatch\", \"qty\": 1, \"price\": 4571}], \"discount\": {\"promo_code\": \"SAVE610\", \"discount_amount\": 1424}, \"final_total\": 8869}"
+    },
+    {
+      "split": "unseen-schema",
+      "id": "9a426f26-ddf2-4d98-abb2-f2fe4837bad3",
+      "domain": "ecommerce",
+      "schema_id": "ecom_product_synonym_v1",
+      "primary_category": "hallucinated_information",
+      "all_categories": [
+        "hallucinated_information",
+        "nested_structure_error",
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [
+        "offer.stockStatus"
+      ],
+      "diffs": {
+        "type_errors": [],
+        "missing": [
+          "root.maker"
+        ],
+        "wrong_values": [
+          "root.offer.currencyCode: '$' != 'USD'"
+        ],
+        "nested_errors": [
+          "root.offer.currencyCode",
+          "root.offer.stockStatus"
+        ]
+      },
+      "input": "Samsung Monitor is available in Computers for $672.76. Warranty: 6 months.",
+      "schema": {
+        "skuTitle": "string",
+        "maker": "string",
+        "productType": "string",
+        "offer": {
+          "listPrice": "number",
+          "currencyCode": "string",
+          "stockStatus": "boolean"
+        },
+        "warrantyMonths": "integer"
+      },
+      "expected": {
+        "skuTitle": "Samsung Monitor",
+        "maker": "Samsung",
+        "productType": "Computers",
+        "offer": {
+          "listPrice": 672.76,
+          "currencyCode": "USD",
+          "stockStatus": null
+        },
+        "warrantyMonths": 6
+      },
+      "predicted_text": "{\"skuTitle\": \"Samsung Monitor\", \"maker\": null, \"productType\": \"Computers\", \"offer\": {\"listPrice\": 672.76, \"currencyCode\": \"$\", \"stockStatus\": true}, \"warrantyMonths\": 6}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "d498b91a-1143-4b8f-a10a-e83ebb562048",
+      "domain": "legal",
+      "schema_id": "legal_nda_terms_v1",
+      "primary_category": "hallucinated_information",
+      "all_categories": [
+        "hallucinated_information",
+        "missing_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [
+        "disclosing_party",
+        "receiving_party"
+      ],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [],
+        "nested_errors": []
+      },
+      "input": "This mutual NDA is between StrideTech LLP and Apex Diagnostics. Confidentiality lasts 3 years. Exclusions: information received from a third party and independently developed information.",
+      "schema": {
+        "disclosing_party": "string",
+        "receiving_party": "string",
+        "is_mutual": "boolean",
+        "confidentiality_years": "integer",
+        "exclusions": [
+          "string"
+        ]
+      },
+      "expected": {
+        "disclosing_party": null,
+        "receiving_party": null,
+        "is_mutual": true,
+        "confidentiality_years": 3,
+        "exclusions": [
+          "information received from a third party",
+          "independently developed information"
+        ]
+      },
+      "predicted_text": "{\"disclosing_party\": \"StrideTech LLP\", \"receiving_party\": \"Apex Diagnostics\", \"is_mutual\": true, \"confidentiality_years\": 3, \"exclusions\": [\"information received from a third party\", \"independently developed information\"]}"
+    },
+    {
+      "split": "unseen-schema",
+      "id": "363f7a27-57d4-4d0f-802b-cbe1bfc4298a",
+      "domain": "hr",
+      "schema_id": "hr_job_posting_v1",
+      "primary_category": "hallucinated_information",
+      "all_categories": [
+        "hallucinated_information",
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [
+        "department"
+      ],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.job_title: 'AI Researcher' != 'AI Researcher — Security'"
+        ],
+        "nested_errors": []
+      },
+      "input": "Job opening: AI Researcher — Security. Skills: Node.js, Git. Experience: 14+ years. Hybrid (3 days on-site). Deadline: 2025-06-19.",
+      "schema": {
+        "job_title": "string",
+        "department": "string",
+        "remote_allowed": "boolean",
+        "min_experience_years": "integer",
+        "required_skills": [
+          "string"
+        ],
+        "application_deadline": "date"
+      },
+      "expected": {
+        "job_title": "AI Researcher — Security",
+        "department": null,
+        "remote_allowed": false,
+        "min_experience_years": 14,
+        "required_skills": [
+          "Node.js",
+          "Git"
+        ],
+        "application_deadline": "2025-06-19"
+      },
+      "predicted_text": "{\"job_title\": \"AI Researcher\", \"department\": \"Security\", \"remote_allowed\": false, \"min_experience_years\": 14, \"required_skills\": [\"Node.js\", \"Git\"], \"application_deadline\": \"2025-06-19\"}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "f7a0263c-9d9b-4a07-aeae-e19270745800",
+      "domain": "legal",
+      "schema_id": "legal_nda_terms_v1",
+      "primary_category": "hallucinated_information",
+      "all_categories": [
+        "hallucinated_information",
+        "missing_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [
+        "disclosing_party",
+        "receiving_party"
+      ],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [],
+        "nested_errors": []
+      },
+      "input": "This mutual NDA is between GreenLeaf Agro Ltd. and ClearPath Financial Services. Confidentiality lasts 7 years. Exclusions: publicly available information and information required to be disclosed by law.",
+      "schema": {
+        "disclosing_party": "string",
+        "receiving_party": "string",
+        "is_mutual": "boolean",
+        "confidentiality_years": "integer",
+        "exclusions": [
+          "string"
+        ]
+      },
+      "expected": {
+        "disclosing_party": null,
+        "receiving_party": null,
+        "is_mutual": true,
+        "confidentiality_years": 7,
+        "exclusions": [
+          "publicly available information",
+          "information required to be disclosed by law"
+        ]
+      },
+      "predicted_text": "{\"disclosing_party\": \"GreenLeaf Agro Ltd.\", \"receiving_party\": \"ClearPath Financial Services\", \"is_mutual\": true, \"confidentiality_years\": 7, \"exclusions\": [\"publicly available information\", \"information required to be disclosed by law\"]}"
+    },
+    {
+      "split": "unseen-schema",
+      "id": "8bd964b9-6e47-4cb9-aa07-62bb87005b29",
+      "domain": "ecommerce",
+      "schema_id": "ecom_order_discount_v1",
+      "primary_category": "hallucinated_information",
+      "all_categories": [
+        "hallucinated_information",
+        "missing_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [
+        "order_id"
+      ],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [],
+        "nested_errors": []
+      },
+      "input": "Earbuds x5 at 4981 each and Mechanical Keyboard x1 at 3581 each. Promo SAVE863: 1057 discount. Final: 38474.",
+      "schema": {
+        "order_id": "string",
+        "items": [
+          {
+            "name": "string",
+            "qty": "integer",
+            "price": "number"
+          }
+        ],
+        "discount": {
+          "promo_code": "string",
+          "discount_amount": "number"
+        },
+        "final_total": "number"
+      },
+      "expected": {
+        "order_id": null,
+        "items": [
+          {
+            "name": "Earbuds",
+            "qty": 5,
+            "price": 4981
+          },
+          {
+            "name": "Mechanical Keyboard",
+            "qty": 1,
+            "price": 3581
+          }
+        ],
+        "discount": {
+          "promo_code": "SAVE863",
+          "discount_amount": 1057
+        },
+        "final_total": 38474
+      },
+      "predicted_text": "{\"order_id\": \"N/A\", \"items\": [{\"name\": \"Earbuds\", \"qty\": 5, \"price\": 4981}, {\"name\": \"Mechanical Keyboard\", \"qty\": 1, \"price\": 3581}], \"discount\": {\"promo_code\": \"SAVE863\", \"discount_amount\": 1057}, \"final_total\": 38474}"
+    },
+    {
+      "split": "seen",
+      "id": "1f2510b2-1f39-403f-b507-3be1716dba06",
+      "domain": "ecommerce",
+      "schema_id": "ecom_product_flat_v1",
+      "primary_category": "hallucinated_information",
+      "all_categories": [
+        "hallucinated_information",
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [
+        "in_stock"
+      ],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.currency: '$' != 'USD'"
+        ],
+        "nested_errors": []
+      },
+      "input": "Noise Laptop is available in Wearables for $957.88. Warranty: 12 months.",
+      "schema": {
+        "product_name": "string",
+        "brand": "string",
+        "category": "string",
+        "price": "number",
+        "currency": "string",
+        "in_stock": "boolean",
+        "warranty_months": "integer"
+      },
+      "expected": {
+        "product_name": "Noise Laptop",
+        "brand": null,
+        "category": "Wearables",
+        "price": 957.88,
+        "currency": "USD",
+        "in_stock": null,
+        "warranty_months": 12
+      },
+      "predicted_text": "{\"product_name\": \"Noise Laptop\", \"brand\": null, \"category\": \"Wearables\", \"price\": 957.88, \"currency\": \"$\", \"in_stock\": true, \"warranty_months\": 12}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "9df1e9f1-3d29-44e9-a23c-1650edd507f9",
+      "domain": "legal",
+      "schema_id": "legal_nda_terms_v1",
+      "primary_category": "hallucinated_information",
+      "all_categories": [
+        "hallucinated_information",
+        "missing_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [
+        "disclosing_party",
+        "receiving_party"
+      ],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [],
+        "nested_errors": []
+      },
+      "input": "This mutual NDA is between Vertex Labs Inc. and GreenLeaf Agro Ltd.. Confidentiality lasts 4 years. Exclusions: prior knowledge and information required to be disclosed by law.",
+      "schema": {
+        "disclosing_party": "string",
+        "receiving_party": "string",
+        "is_mutual": "boolean",
+        "confidentiality_years": "integer",
+        "exclusions": [
+          "string"
+        ]
+      },
+      "expected": {
+        "disclosing_party": null,
+        "receiving_party": null,
+        "is_mutual": true,
+        "confidentiality_years": 4,
+        "exclusions": [
+          "prior knowledge",
+          "information required to be disclosed by law"
+        ]
+      },
+      "predicted_text": "{\"disclosing_party\": \"Vertex Labs Inc.\", \"receiving_party\": \"GreenLeaf Agro Ltd.\", \"is_mutual\": true, \"confidentiality_years\": 4, \"exclusions\": [\"prior knowledge\", \"information required to be disclosed by law\"]}"
+    },
+    {
+      "split": "unseen-schema",
+      "id": "cbf0695f-0b7d-41e0-8b8d-8ba060c73b87",
+      "domain": "ecommerce",
+      "schema_id": "ecom_order_discount_v1",
+      "primary_category": "hallucinated_information",
+      "all_categories": [
+        "hallucinated_information",
+        "missing_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [
+        "order_id"
+      ],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [],
+        "nested_errors": []
+      },
+      "input": "Smartwatch x4 at 1959 each and Mechanical Keyboard x2 at 3629 each. Promo SAVE476: 1745 discount. Final: 23644.",
+      "schema": {
+        "order_id": "string",
+        "items": [
+          {
+            "name": "string",
+            "qty": "integer",
+            "price": "number"
+          }
+        ],
+        "discount": {
+          "promo_code": "string",
+          "discount_amount": "number"
+        },
+        "final_total": "number"
+      },
+      "expected": {
+        "order_id": null,
+        "items": [
+          {
+            "name": "Smartwatch",
+            "qty": 4,
+            "price": 1959
+          },
+          {
+            "name": "Mechanical Keyboard",
+            "qty": 2,
+            "price": 3629
+          }
+        ],
+        "discount": {
+          "promo_code": "SAVE476",
+          "discount_amount": 1745
+        },
+        "final_total": 23644
+      },
+      "predicted_text": "{\"order_id\": \"N/A\", \"items\": [{\"name\": \"Smartwatch\", \"qty\": 4, \"price\": 1959}, {\"name\": \"Mechanical Keyboard\", \"qty\": 2, \"price\": 3629}], \"discount\": {\"promo_code\": \"SAVE476\", \"discount_amount\": 1745}, \"final_total\": 23644}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "7e6322f7-a42d-4fa0-b64b-b54239fbc7bf",
+      "domain": "legal",
+      "schema_id": "legal_obligations_v1",
+      "primary_category": "nested_structure_error",
+      "all_categories": [
+        "nested_structure_error",
+        "missing_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [
+          "root.obligations"
+        ],
+        "wrong_values": [],
+        "nested_errors": [
+          "root.obligations (len 1 != 2)"
+        ]
+      },
+      "input": "The NextGen Retail Pvt Ltd. must complete onboarding by 2025-11-06. The Apex Diagnostics must pay the agreed fee. The agreement auto-renews annually.",
+      "schema": {
+        "obligations": [
+          {
+            "responsible_party": "string",
+            "action": "string",
+            "due_date": "date"
+          }
+        ],
+        "auto_renewal": "boolean",
+        "penalty_clause": "string"
+      },
+      "expected": {
+        "obligations": [
+          {
+            "responsible_party": "NextGen Retail Pvt Ltd.",
+            "action": "complete onboarding",
+            "due_date": "2025-11-06"
+          },
+          {
+            "responsible_party": "Apex Diagnostics",
+            "action": "pay the agreed fee",
+            "due_date": null
+          }
+        ],
+        "auto_renewal": true,
+        "penalty_clause": null
+      },
+      "predicted_text": "{\"obligations\": [{\"responsible_party\": \"NextGen Retail Pvt Ltd.\", \"action\": \"complete onboarding\", \"due_date\": \"2025-11-06\"}], \"auto_renewal\": true, \"penalty_clause\": null}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "f6139b27-69ba-43db-842c-39cc469d0ea4",
+      "domain": "legal",
+      "schema_id": "legal_obligations_v1",
+      "primary_category": "nested_structure_error",
+      "all_categories": [
+        "nested_structure_error",
+        "missing_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [
+          "root.obligations"
+        ],
+        "wrong_values": [],
+        "nested_errors": [
+          "root.obligations (len 1 != 2)"
+        ]
+      },
+      "input": "The Apex Diagnostics must provide system access by 2025-05-06. The DataBridge Analytics Inc. must pay the agreed fee. The agreement auto-renews annually.",
+      "schema": {
+        "obligations": [
+          {
+            "responsible_party": "string",
+            "action": "string",
+            "due_date": "date"
+          }
+        ],
+        "auto_renewal": "boolean",
+        "penalty_clause": "string"
+      },
+      "expected": {
+        "obligations": [
+          {
+            "responsible_party": "Apex Diagnostics",
+            "action": "provide system access",
+            "due_date": "2025-05-06"
+          },
+          {
+            "responsible_party": "DataBridge Analytics Inc.",
+            "action": "pay the agreed fee",
+            "due_date": null
+          }
+        ],
+        "auto_renewal": true,
+        "penalty_clause": null
+      },
+      "predicted_text": "{\"obligations\": [{\"responsible_party\": \"Apex Diagnostics\", \"action\": \"provide system access\", \"due_date\": \"2025-05-06\"}], \"auto_renewal\": true, \"penalty_clause\": null}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "9f0c4d6d-7103-4d41-a926-367896e1c3e1",
+      "domain": "legal",
+      "schema_id": "legal_obligations_v1",
+      "primary_category": "nested_structure_error",
+      "all_categories": [
+        "nested_structure_error",
+        "missing_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [
+          "root.obligations"
+        ],
+        "wrong_values": [],
+        "nested_errors": [
+          "root.obligations (len 1 != 2)"
+        ]
+      },
+      "input": "Apex Diagnostics is obligated to complete onboarding by 2025-01-26. Horizon Logistics Ltd. to review and approve deliverables. Auto-renewal: No.",
+      "schema": {
+        "obligations": [
+          {
+            "responsible_party": "string",
+            "action": "string",
+            "due_date": "date"
+          }
+        ],
+        "auto_renewal": "boolean",
+        "penalty_clause": "string"
+      },
+      "expected": {
+        "obligations": [
+          {
+            "responsible_party": "Apex Diagnostics",
+            "action": "complete onboarding",
+            "due_date": "2025-01-26"
+          },
+          {
+            "responsible_party": "Horizon Logistics Ltd.",
+            "action": "review and approve deliverables",
+            "due_date": null
+          }
+        ],
+        "auto_renewal": false,
+        "penalty_clause": null
+      },
+      "predicted_text": "{\"obligations\": [{\"responsible_party\": \"Apex Diagnostics\", \"action\": \"complete onboarding\", \"due_date\": \"2025-01-26\"}], \"auto_renewal\": false, \"penalty_clause\": null}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "5ba6a32b-0df4-4a5a-bb32-e4ef4444f4b5",
+      "domain": "legal",
+      "schema_id": "legal_obligations_v1",
+      "primary_category": "nested_structure_error",
+      "all_categories": [
+        "nested_structure_error",
+        "missing_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [
+          "root.obligations"
+        ],
+        "wrong_values": [],
+        "nested_errors": [
+          "root.obligations (len 1 != 2)"
+        ]
+      },
+      "input": "The Horizon Logistics Ltd. must deliver hardware units by 2025-12-17. The GreenLeaf Agro Ltd. must review and approve deliverables. The agreement auto-renews annually.",
+      "schema": {
+        "obligations": [
+          {
+            "responsible_party": "string",
+            "action": "string",
+            "due_date": "date"
+          }
+        ],
+        "auto_renewal": "boolean",
+        "penalty_clause": "string"
+      },
+      "expected": {
+        "obligations": [
+          {
+            "responsible_party": "Horizon Logistics Ltd.",
+            "action": "deliver hardware units",
+            "due_date": "2025-12-17"
+          },
+          {
+            "responsible_party": "GreenLeaf Agro Ltd.",
+            "action": "review and approve deliverables",
+            "due_date": null
+          }
+        ],
+        "auto_renewal": true,
+        "penalty_clause": null
+      },
+      "predicted_text": "{\"obligations\": [{\"responsible_party\": \"Horizon Logistics Ltd.\", \"action\": \"deliver hardware units\", \"due_date\": \"2025-12-17\"}], \"auto_renewal\": true, \"penalty_clause\": null}"
+    },
+    {
+      "split": "unseen-schema",
+      "id": "8835fb75-7263-48e2-841f-568defa0ec96",
+      "domain": "ecommerce",
+      "schema_id": "ecom_product_synonym_v1",
+      "primary_category": "nested_structure_error",
+      "all_categories": [
+        "nested_structure_error",
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.productType: 'Audio Device' != 'Audio'",
+          "root.offer.currencyCode: '$' != 'USD'"
+        ],
+        "nested_errors": [
+          "root.offer.currencyCode"
+        ]
+      },
+      "input": "Desk Mat by HP in Audio. Price: $235.73. Currently in stock.",
+      "schema": {
+        "skuTitle": "string",
+        "maker": "string",
+        "productType": "string",
+        "offer": {
+          "listPrice": "number",
+          "currencyCode": "string",
+          "stockStatus": "boolean"
+        },
+        "warrantyMonths": "integer"
+      },
+      "expected": {
+        "skuTitle": "Desk Mat",
+        "maker": "HP",
+        "productType": "Audio",
+        "offer": {
+          "listPrice": 235.73,
+          "currencyCode": "USD",
+          "stockStatus": true
+        },
+        "warrantyMonths": null
+      },
+      "predicted_text": "{\"skuTitle\": \"Desk Mat\", \"maker\": \"HP\", \"productType\": \"Audio Device\", \"offer\": {\"listPrice\": 235.73, \"currencyCode\": \"$\", \"stockStatus\": true}, \"warrantyMonths\": null}"
+    },
+    {
+      "split": "unseen-schema",
+      "id": "8b5e705b-ad28-4f10-a858-d6226a5319de",
+      "domain": "finance",
+      "schema_id": "fin_transaction_synonym_v1",
+      "primary_category": "nested_structure_error",
+      "all_categories": [
+        "nested_structure_error",
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [
+          "root.instrument"
+        ],
+        "wrong_values": [
+          "root.chargeDetails.currency: 'Rs.' != 'INR'"
+        ],
+        "nested_errors": [
+          "root.chargeDetails.currency"
+        ]
+      },
+      "input": "A IMPS transaction of Rs. 9,031.28 to BookMyShow was processed on 2025-12-14.",
+      "schema": {
+        "payee": "string",
+        "chargeDetails": {
+          "totalDebited": "number",
+          "currency": "string",
+          "settledDate": "date"
+        },
+        "instrument": "string",
+        "utrNumber": "string"
+      },
+      "expected": {
+        "payee": "BookMyShow",
+        "chargeDetails": {
+          "totalDebited": 9031.28,
+          "currency": "INR",
+          "settledDate": "2025-12-14"
+        },
+        "instrument": "IMPS",
+        "utrNumber": null
+      },
+      "predicted_text": "{\"payee\": \"BookMyShow\", \"chargeDetails\": {\"totalDebited\": 9031.28, \"currency\": \"Rs.\", \"settledDate\": \"2025-12-14\"}, \"instrument\": null, \"utrNumber\": null}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "fe04da60-f01a-4d25-b58a-4407f30df6a9",
+      "domain": "legal",
+      "schema_id": "legal_obligations_v1",
+      "primary_category": "nested_structure_error",
+      "all_categories": [
+        "nested_structure_error",
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.obligations[1].action: 'settle invoice' != 'settle the invoice'"
+        ],
+        "nested_errors": [
+          "root.obligations[1].action"
+        ]
+      },
+      "input": "The GreenLeaf Agro Ltd. must provide system access by 2026-10-20. The Horizon Logistics Ltd. must settle the invoice within 30 days. The agreement auto-renews annually.",
+      "schema": {
+        "obligations": [
+          {
+            "responsible_party": "string",
+            "action": "string",
+            "due_date": "date"
+          }
+        ],
+        "auto_renewal": "boolean",
+        "penalty_clause": "string"
+      },
+      "expected": {
+        "obligations": [
+          {
+            "responsible_party": "GreenLeaf Agro Ltd.",
+            "action": "provide system access",
+            "due_date": "2026-10-20"
+          },
+          {
+            "responsible_party": "Horizon Logistics Ltd.",
+            "action": "settle the invoice",
+            "due_date": null
+          }
+        ],
+        "auto_renewal": true,
+        "penalty_clause": null
+      },
+      "predicted_text": "{\"obligations\": [{\"responsible_party\": \"GreenLeaf Agro Ltd.\", \"action\": \"provide system access\", \"due_date\": \"2026-10-20\"}, {\"responsible_party\": \"Horizon Logistics Ltd.\", \"action\": \"settle invoice\", \"due_date\": null}], \"auto_renewal\": true, \"penalty_clause\": null}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "a33b3d96-0a62-4791-91e0-5ad772c04848",
+      "domain": "legal",
+      "schema_id": "legal_obligations_v1",
+      "primary_category": "nested_structure_error",
+      "all_categories": [
+        "nested_structure_error",
+        "missing_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [
+          "root.obligations"
+        ],
+        "wrong_values": [],
+        "nested_errors": [
+          "root.obligations (len 1 != 2)"
+        ]
+      },
+      "input": "NextGen Retail Pvt Ltd. is obligated to provide system access by 2026-07-17. DataBridge Analytics Inc. to settle the invoice within 30 days. Auto-renewal: No.",
+      "schema": {
+        "obligations": [
+          {
+            "responsible_party": "string",
+            "action": "string",
+            "due_date": "date"
+          }
+        ],
+        "auto_renewal": "boolean",
+        "penalty_clause": "string"
+      },
+      "expected": {
+        "obligations": [
+          {
+            "responsible_party": "NextGen Retail Pvt Ltd.",
+            "action": "provide system access",
+            "due_date": "2026-07-17"
+          },
+          {
+            "responsible_party": "DataBridge Analytics Inc.",
+            "action": "settle the invoice",
+            "due_date": null
+          }
+        ],
+        "auto_renewal": false,
+        "penalty_clause": null
+      },
+      "predicted_text": "{\"obligations\": [{\"responsible_party\": \"NextGen Retail Pvt Ltd.\", \"action\": \"provide system access\", \"due_date\": \"2026-07-17\"}], \"auto_renewal\": false, \"penalty_clause\": null}"
+    },
+    {
+      "split": "unseen-schema",
+      "id": "3f7b7578-02bf-4771-b3ee-7fb8f0164119",
+      "domain": "finance",
+      "schema_id": "fin_transaction_synonym_v1",
+      "primary_category": "nested_structure_error",
+      "all_categories": [
+        "nested_structure_error",
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [
+          "root.utrNumber"
+        ],
+        "wrong_values": [
+          "root.chargeDetails.currency: 'Rs.' != 'INR'"
+        ],
+        "nested_errors": [
+          "root.chargeDetails.currency"
+        ]
+      },
+      "input": "Debit alert: Rs. 28,750.99 paid to Flipkart on 2025-03-22. Mode: Net Banking. Ref ID: TXN368870.",
+      "schema": {
+        "payee": "string",
+        "chargeDetails": {
+          "totalDebited": "number",
+          "currency": "string",
+          "settledDate": "date"
+        },
+        "instrument": "string",
+        "utrNumber": "string"
+      },
+      "expected": {
+        "payee": "Flipkart",
+        "chargeDetails": {
+          "totalDebited": 28750.99,
+          "currency": "INR",
+          "settledDate": "2025-03-22"
+        },
+        "instrument": "Net Banking",
+        "utrNumber": "TXN368870"
+      },
+      "predicted_text": "{\"payee\": \"Flipkart\", \"chargeDetails\": {\"totalDebited\": 28750.99, \"currency\": \"Rs.\", \"settledDate\": \"2025-03-22\"}, \"instrument\": \"Net Banking\", \"utrNumber\": null}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "8d3a6399-7d36-473f-8123-4f8dea8b3783",
+      "domain": "legal",
+      "schema_id": "legal_contract_synonym_v1",
+      "primary_category": "missing_information",
+      "all_categories": [
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.documentName: 'NDA between Apex Diagnostics and Vertex Labs Inc.' != 'Non-Disclosure Agreement'"
+        ],
+        "nested_errors": []
+      },
+      "input": "Non-Disclosure Agreement signed by Apex Diagnostics and Vertex Labs Inc. on 2025-07-16. Duration: 12 months. Jurisdiction: Tamil Nadu.",
+      "schema": {
+        "documentName": "string",
+        "parties": {
+          "client": "string",
+          "vendor": "string"
+        },
+        "validity": {
+          "startDate": "date",
+          "lengthMonths": "integer",
+          "applicableLaw": "string"
+        }
+      },
+      "expected": {
+        "documentName": "Non-Disclosure Agreement",
+        "parties": {
+          "client": "Apex Diagnostics",
+          "vendor": "Vertex Labs Inc."
+        },
+        "validity": {
+          "startDate": "2025-07-16",
+          "lengthMonths": 12,
+          "applicableLaw": "Tamil Nadu"
+        }
+      },
+      "predicted_text": "{\"documentName\": \"NDA between Apex Diagnostics and Vertex Labs Inc.\", \"parties\": {\"client\": \"Apex Diagnostics\", \"vendor\": \"Vertex Labs Inc.\"}, \"validity\": {\"startDate\": \"2025-07-16\", \"lengthMonths\": 12, \"applicableLaw\": \"Tamil Nadu\"}}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "d796a985-2def-4434-a3c1-d992503e5733",
+      "domain": "legal",
+      "schema_id": "legal_nda_terms_v1",
+      "primary_category": "missing_information",
+      "all_categories": [
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.disclosing_party: 'NextGen Retail Pvt Ltd' != 'NextGen Retail Pvt Ltd.'"
+        ],
+        "nested_errors": []
+      },
+      "input": "Mutual NDA between NextGen Retail Pvt Ltd. and BluePeak Solutions Pvt Ltd for 7 years. Excluded: information required to be disclosed by law, information required to be disclosed by law.",
+      "schema": {
+        "disclosing_party": "string",
+        "receiving_party": "string",
+        "is_mutual": "boolean",
+        "confidentiality_years": "integer",
+        "exclusions": [
+          "string"
+        ]
+      },
+      "expected": {
+        "disclosing_party": "NextGen Retail Pvt Ltd.",
+        "receiving_party": "BluePeak Solutions Pvt Ltd",
+        "is_mutual": true,
+        "confidentiality_years": 7,
+        "exclusions": [
+          "information required to be disclosed by law"
+        ]
+      },
+      "predicted_text": "{\"disclosing_party\": \"NextGen Retail Pvt Ltd\", \"receiving_party\": \"BluePeak Solutions Pvt Ltd\", \"is_mutual\": true, \"confidentiality_years\": 7, \"exclusions\": [\"information required to be disclosed by law\"]}"
+    },
+    {
+      "split": "seen",
+      "id": "911a8e94-97de-4312-b06a-57a1389c494a",
+      "domain": "ecommerce",
+      "schema_id": "ecom_product_flat_v1",
+      "primary_category": "missing_information",
+      "all_categories": [
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.currency: '$' != 'USD'"
+        ],
+        "nested_errors": []
+      },
+      "input": "Earbuds (Microsoft) — Gaming, priced at $1142.81. No warranty info available.",
+      "schema": {
+        "product_name": "string",
+        "brand": "string",
+        "category": "string",
+        "price": "number",
+        "currency": "string",
+        "in_stock": "boolean",
+        "warranty_months": "integer"
+      },
+      "expected": {
+        "product_name": "Earbuds",
+        "brand": "Microsoft",
+        "category": "Gaming",
+        "price": 1142.81,
+        "currency": "USD",
+        "in_stock": null,
+        "warranty_months": null
+      },
+      "predicted_text": "{\"product_name\": \"Earbuds\", \"brand\": \"Microsoft\", \"category\": \"Gaming\", \"price\": 1142.81, \"currency\": \"$\", \"in_stock\": null, \"warranty_months\": null}"
+    },
+    {
+      "split": "seen",
+      "id": "6a481fa1-3c8e-432b-9263-156fd7af3837",
+      "domain": "finance",
+      "schema_id": "fin_transaction_flat_v1",
+      "primary_category": "missing_information",
+      "all_categories": [
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [
+          "root.reference_id"
+        ],
+        "wrong_values": [
+          "root.currency: 'Rs.' != 'Rs'"
+        ],
+        "nested_errors": []
+      },
+      "input": "On 2026-09-04, a payment of Rs. 6,000.84 was made to Amazon using UPI. Reference: N/A.",
+      "schema": {
+        "merchant": "string",
+        "amount": "number",
+        "currency": "string",
+        "transaction_date": "date",
+        "payment_method": "string",
+        "reference_id": "string"
+      },
+      "expected": {
+        "merchant": "Amazon",
+        "amount": 6000.84,
+        "currency": "Rs",
+        "transaction_date": "2026-09-04",
+        "payment_method": "UPI",
+        "reference_id": "N/A"
+      },
+      "predicted_text": "{\"merchant\": \"Amazon\", \"amount\": 6000.84, \"currency\": \"Rs.\", \"transaction_date\": \"2026-09-04\", \"payment_method\": \"UPI\", \"reference_id\": null}"
+    },
+    {
+      "split": "unseen-schema",
+      "id": "bd450302-f22e-4d84-942f-019795123235",
+      "domain": "hr",
+      "schema_id": "hr_job_posting_v1",
+      "primary_category": "missing_information",
+      "all_categories": [
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.department: 'Data' != 'Data team'"
+        ],
+        "nested_errors": []
+      },
+      "input": "Hiring a Backend Developer for the Data team. On-site only. Minimum 14 years of experience. Must know Kafka, LangChain, and Docker.",
+      "schema": {
+        "job_title": "string",
+        "department": "string",
+        "remote_allowed": "boolean",
+        "min_experience_years": "integer",
+        "required_skills": [
+          "string"
+        ],
+        "application_deadline": "date"
+      },
+      "expected": {
+        "job_title": "Backend Developer",
+        "department": "Data team",
+        "remote_allowed": false,
+        "min_experience_years": 14,
+        "required_skills": [
+          "Kafka",
+          "LangChain",
+          "Docker"
+        ],
+        "application_deadline": null
+      },
+      "predicted_text": "{\"job_title\": \"Backend Developer\", \"department\": \"Data\", \"remote_allowed\": false, \"min_experience_years\": 14, \"required_skills\": [\"Kafka\", \"LangChain\", \"Docker\"], \"application_deadline\": null}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "946022ff-c1e1-45d1-8d2f-164c342e95e1",
+      "domain": "legal",
+      "schema_id": "legal_contract_synonym_v1",
+      "primary_category": "missing_information",
+      "all_categories": [
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.documentName: 'License Agreement' != 'Software License Agreement'"
+        ],
+        "nested_errors": []
+      },
+      "input": "Software License Agreement signed by GreenLeaf Agro Ltd. and DataBridge Analytics Inc. on 2025-03-26. Duration: 60 months. Jurisdiction: Gujarat.",
+      "schema": {
+        "documentName": "string",
+        "parties": {
+          "client": "string",
+          "vendor": "string"
+        },
+        "validity": {
+          "startDate": "date",
+          "lengthMonths": "integer",
+          "applicableLaw": "string"
+        }
+      },
+      "expected": {
+        "documentName": "Software License Agreement",
+        "parties": {
+          "client": "GreenLeaf Agro Ltd.",
+          "vendor": "DataBridge Analytics Inc."
+        },
+        "validity": {
+          "startDate": "2025-03-26",
+          "lengthMonths": 60,
+          "applicableLaw": "Gujarat"
+        }
+      },
+      "predicted_text": "{\"documentName\": \"License Agreement\", \"parties\": {\"client\": \"GreenLeaf Agro Ltd.\", \"vendor\": \"DataBridge Analytics Inc.\"}, \"validity\": {\"startDate\": \"2025-03-26\", \"lengthMonths\": 60, \"applicableLaw\": \"Gujarat\"}}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "9af22bde-a99d-4b96-91cf-facdac4b9e9c",
+      "domain": "legal",
+      "schema_id": "legal_nda_terms_v1",
+      "primary_category": "missing_information",
+      "all_categories": [
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.disclosing_party: 'GreenLeaf Agro Ltd' != 'GreenLeaf Agro Ltd. and BluePeak Solutions Pvt Ltd'",
+          "root.receiving_party: 'BluePeak Solutions Pvt Ltd' != 'GreenLeaf Agro Ltd. and BluePeak Solutions Pvt Ltd'"
+        ],
+        "nested_errors": []
+      },
+      "input": "Mutual NDA between GreenLeaf Agro Ltd. and BluePeak Solutions Pvt Ltd for 7 years. Excluded: publicly available information, information required to be disclosed by law.",
+      "schema": {
+        "disclosing_party": "string",
+        "receiving_party": "string",
+        "is_mutual": "boolean",
+        "confidentiality_years": "integer",
+        "exclusions": [
+          "string"
+        ]
+      },
+      "expected": {
+        "disclosing_party": "GreenLeaf Agro Ltd. and BluePeak Solutions Pvt Ltd",
+        "receiving_party": "GreenLeaf Agro Ltd. and BluePeak Solutions Pvt Ltd",
+        "is_mutual": true,
+        "confidentiality_years": 7,
+        "exclusions": [
+          "publicly available information",
+          "information required to be disclosed by law"
+        ]
+      },
+      "predicted_text": "{\"disclosing_party\": \"GreenLeaf Agro Ltd\", \"receiving_party\": \"BluePeak Solutions Pvt Ltd\", \"is_mutual\": true, \"confidentiality_years\": 7, \"exclusions\": [\"publicly available information\", \"information required to be disclosed by law\"]}"
+    },
+    {
+      "split": "seen",
+      "id": "74a3da4a-6748-442e-8d99-4a51fa465e65",
+      "domain": "finance",
+      "schema_id": "fin_transaction_flat_v1",
+      "primary_category": "missing_information",
+      "all_categories": [
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [
+          "root.payment_method"
+        ],
+        "wrong_values": [
+          "root.currency: 'Rs.' != 'INR'"
+        ],
+        "nested_errors": []
+      },
+      "input": "A Wallet transaction of Rs. 10,353.90 to Flipkart was processed on 2025-02-03.",
+      "schema": {
+        "merchant": "string",
+        "amount": "number",
+        "currency": "string",
+        "transaction_date": "date",
+        "payment_method": "string",
+        "reference_id": "string"
+      },
+      "expected": {
+        "merchant": "Flipkart",
+        "amount": 10353.9,
+        "currency": "INR",
+        "transaction_date": "2025-02-03",
+        "payment_method": "Wallet",
+        "reference_id": null
+      },
+      "predicted_text": "{\"merchant\": \"Flipkart\", \"amount\": 10353.9, \"currency\": \"Rs.\", \"transaction_date\": \"2025-02-03\", \"payment_method\": null, \"reference_id\": null}"
+    },
+    {
+      "split": "unseen-schema",
+      "id": "44bcca36-a76c-4165-a5ae-17f2792fde7b",
+      "domain": "finance",
+      "schema_id": "fin_transaction_synonym_v1",
+      "primary_category": "missing_information",
+      "all_categories": [
+        "missing_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [
+          "root.instrument"
+        ],
+        "wrong_values": [],
+        "nested_errors": []
+      },
+      "input": "Your account was charged Rs. 29,203.78 at Dominos on 2026-11-17. Mode of payment: Net Banking.",
+      "schema": {
+        "payee": "string",
+        "chargeDetails": {
+          "totalDebited": "number",
+          "currency": "string",
+          "settledDate": "date"
+        },
+        "instrument": "string",
+        "utrNumber": "string"
+      },
+      "expected": {
+        "payee": "Dominos",
+        "chargeDetails": {
+          "totalDebited": 29203.78,
+          "currency": "Rs.",
+          "settledDate": "2026-11-17"
+        },
+        "instrument": "Net Banking",
+        "utrNumber": null
+      },
+      "predicted_text": "{\"payee\": \"Dominos\", \"chargeDetails\": {\"totalDebited\": 29203.78, \"currency\": \"Rs.\", \"settledDate\": \"2026-11-17\"}, \"instrument\": null, \"utrNumber\": null}"
+    },
+    {
+      "split": "unseen-schema",
+      "id": "ff131dd4-64fe-453c-bdb2-8e203385513c",
+      "domain": "finance",
+      "schema_id": "fin_loan_terms_v1",
+      "primary_category": "schema_mismatch",
+      "all_categories": [
+        "schema_mismatch",
+        "missing_information"
+      ],
+      "compliance_error": "root.loan_terms: missing key 'is_secured'",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [
+          "root.loan_terms.is_secured"
+        ],
+        "wrong_values": [],
+        "nested_errors": []
+      },
+      "input": "Yes Bank approved a business loan of Rs. 48,835.69 to Riya at 8.45% annual interest for 84 months.",
+      "schema": {
+        "lender": "string",
+        "borrower": "string",
+        "loan_terms": {
+          "principal_amount": "number",
+          "interest_rate_percent": "number",
+          "tenure_months": "integer",
+          "is_secured": "boolean"
+        },
+        "collateral_description": "string"
+      },
+      "expected": {
+        "lender": "Yes Bank",
+        "borrower": "Riya",
+        "loan_terms": {
+          "principal_amount": 48835.69,
+          "interest_rate_percent": 8.45,
+          "tenure_months": 84,
+          "is_secured": null
+        },
+        "collateral_description": null
+      },
+      "predicted_text": "{\"lender\": \"Yes Bank\", \"borrower\": \"Riya\", \"loan_terms\": {\"principal_amount\": 48835.69, \"interest_rate_percent\": 8.45, \"tenure_months\": 84}, \"collateral_description\": null}"
+    },
+    {
+      "split": "unseen-schema",
+      "id": "5963288d-48df-42b1-ba1e-0fff11f01d38",
+      "domain": "finance",
+      "schema_id": "fin_loan_terms_v1",
+      "primary_category": "schema_mismatch",
+      "all_categories": [
+        "schema_mismatch",
+        "missing_information"
+      ],
+      "compliance_error": "root.loan_terms: missing key 'is_secured'",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [
+          "root.loan_terms.is_secured"
+        ],
+        "wrong_values": [],
+        "nested_errors": []
+      },
+      "input": "Rahul has been granted a vehicle loan of Rs. 42,967.63 from Axis Bank. Rate: 14.62% p.a., tenure: 24 months.",
+      "schema": {
+        "lender": "string",
+        "borrower": "string",
+        "loan_terms": {
+          "principal_amount": "number",
+          "interest_rate_percent": "number",
+          "tenure_months": "integer",
+          "is_secured": "boolean"
+        },
+        "collateral_description": "string"
+      },
+      "expected": {
+        "lender": "Axis Bank",
+        "borrower": "Rahul",
+        "loan_terms": {
+          "principal_amount": 42967.63,
+          "interest_rate_percent": 14.62,
+          "tenure_months": 24,
+          "is_secured": null
+        },
+        "collateral_description": null
+      },
+      "predicted_text": "{\"lender\": \"Axis Bank\", \"borrower\": \"Rahul\", \"loan_terms\": {\"principal_amount\": 42967.63, \"interest_rate_percent\": 14.62, \"tenure_months\": 24}, \"collateral_description\": null}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "e82da7ce-8ce3-47de-864e-4fc71b72743f",
+      "domain": "legal",
+      "schema_id": "legal_obligations_v1",
+      "primary_category": "schema_mismatch",
+      "all_categories": [
+        "schema_mismatch",
+        "nested_structure_error",
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "root.obligations[0]: missing key 'due_date'",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [
+          "root.obligations[0].due_date",
+          "root.obligations[1].due_date"
+        ],
+        "wrong_values": [
+          "root.obligations[0].action: 'complete onboarding by 2026-03-18' != 'complete onboarding'"
+        ],
+        "nested_errors": [
+          "root.obligations[0].action",
+          "root.obligations[0].due_date",
+          "root.obligations[1].due_date"
+        ]
+      },
+      "input": "The NovaBio Corp must complete onboarding by 2026-03-18. The Vertex Labs Inc. must review and approve deliverables. The agreement does not auto-renew.",
+      "schema": {
+        "obligations": [
+          {
+            "responsible_party": "string",
+            "action": "string",
+            "due_date": "date"
+          }
+        ],
+        "auto_renewal": "boolean",
+        "penalty_clause": "string"
+      },
+      "expected": {
+        "obligations": [
+          {
+            "responsible_party": "NovaBio Corp",
+            "action": "complete onboarding",
+            "due_date": "2026-03-18"
+          },
+          {
+            "responsible_party": "Vertex Labs Inc.",
+            "action": "review and approve deliverables",
+            "due_date": null
+          }
+        ],
+        "auto_renewal": false,
+        "penalty_clause": null
+      },
+      "predicted_text": "{\"obligations\": [{\"responsible_party\": \"NovaBio Corp\", \"action\": \"complete onboarding by 2026-03-18\"}, {\"responsible_party\": \"Vertex Labs Inc.\", \"action\": \"review and approve deliverables\"}], \"auto_renewal\": false, \"penalty_clause\": null}"
+    },
+    {
+      "split": "unseen-schema",
+      "id": "07045a9c-c32f-4616-8457-e62cb798141c",
+      "domain": "finance",
+      "schema_id": "fin_loan_terms_v1",
+      "primary_category": "schema_mismatch",
+      "all_categories": [
+        "schema_mismatch",
+        "missing_information"
+      ],
+      "compliance_error": "root.loan_terms: missing key 'is_secured'",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [
+          "root.loan_terms.is_secured"
+        ],
+        "wrong_values": [],
+        "nested_errors": []
+      },
+      "input": "A personal loan of Rs. 4,539.97 was sanctioned by Yes Bank to Rohan at 14.5% p.a. for 24 months.",
+      "schema": {
+        "lender": "string",
+        "borrower": "string",
+        "loan_terms": {
+          "principal_amount": "number",
+          "interest_rate_percent": "number",
+          "tenure_months": "integer",
+          "is_secured": "boolean"
+        },
+        "collateral_description": "string"
+      },
+      "expected": {
+        "lender": "Yes Bank",
+        "borrower": "Rohan",
+        "loan_terms": {
+          "principal_amount": 4539.97,
+          "interest_rate_percent": 14.5,
+          "tenure_months": 24,
+          "is_secured": false
+        },
+        "collateral_description": null
+      },
+      "predicted_text": "{\"lender\": \"Yes Bank\", \"borrower\": \"Rohan\", \"loan_terms\": {\"principal_amount\": 4539.97, \"interest_rate_percent\": 14.5, \"tenure_months\": 24}, \"collateral_description\": null}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "6ed65c2d-14ba-4ffd-8376-15349776d043",
+      "domain": "legal",
+      "schema_id": "legal_obligations_v1",
+      "primary_category": "schema_mismatch",
+      "all_categories": [
+        "schema_mismatch",
+        "nested_structure_error",
+        "missing_information"
+      ],
+      "compliance_error": "root.obligations[1]: missing key 'due_date'",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [
+          "root.obligations[1].due_date"
+        ],
+        "wrong_values": [],
+        "nested_errors": [
+          "root.obligations[1].due_date"
+        ]
+      },
+      "input": "ClearPath Financial Services is obligated to provide system access by 2025-09-15. BluePeak Solutions Pvt Ltd to pay the agreed fee. Auto-renewal: No.",
+      "schema": {
+        "obligations": [
+          {
+            "responsible_party": "string",
+            "action": "string",
+            "due_date": "date"
+          }
+        ],
+        "auto_renewal": "boolean",
+        "penalty_clause": "string"
+      },
+      "expected": {
+        "obligations": [
+          {
+            "responsible_party": "ClearPath Financial Services",
+            "action": "provide system access",
+            "due_date": "2025-09-15"
+          },
+          {
+            "responsible_party": "BluePeak Solutions Pvt Ltd",
+            "action": "pay the agreed fee",
+            "due_date": null
+          }
+        ],
+        "auto_renewal": false,
+        "penalty_clause": null
+      },
+      "predicted_text": "{\"obligations\":[{\"responsible_party\":\"ClearPath Financial Services\",\"action\":\"provide system access\",\"due_date\":\"2025-09-15\"},{\"responsible_party\":\"BluePeak Solutions Pvt Ltd\",\"action\":\"pay the agreed fee\"}],\"auto_renewal\":false,\"penalty_clause\":null}"
+    },
+    {
+      "split": "unseen-schema",
+      "id": "fa575a08-ee3b-4496-b854-caeb78d6aef7",
+      "domain": "finance",
+      "schema_id": "fin_loan_terms_v1",
+      "primary_category": "schema_mismatch",
+      "all_categories": [
+        "schema_mismatch",
+        "missing_information"
+      ],
+      "compliance_error": "root.loan_terms: missing key 'is_secured'",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [
+          "root.loan_terms.is_secured"
+        ],
+        "wrong_values": [],
+        "nested_errors": []
+      },
+      "input": "IDFC FIRST approved a vehicle loan of Rs. 37,280.97 to Poonam at 14.44% annual interest for 60 months.",
+      "schema": {
+        "lender": "string",
+        "borrower": "string",
+        "loan_terms": {
+          "principal_amount": "number",
+          "interest_rate_percent": "number",
+          "tenure_months": "integer",
+          "is_secured": "boolean"
+        },
+        "collateral_description": "string"
+      },
+      "expected": {
+        "lender": "IDFC FIRST",
+        "borrower": "Poonam",
+        "loan_terms": {
+          "principal_amount": 37280.97,
+          "interest_rate_percent": 14.44,
+          "tenure_months": 60,
+          "is_secured": null
+        },
+        "collateral_description": null
+      },
+      "predicted_text": "{\"lender\": \"IDFC FIRST\", \"borrower\": \"Poonam\", \"loan_terms\": {\"principal_amount\": 37280.97, \"interest_rate_percent\": 14.44, \"tenure_months\": 60}, \"collateral_description\": null}"
+    },
+    {
+      "split": "unseen-schema",
+      "id": "2a5b79d9-0379-43a2-9010-f498e7e9bd0d",
+      "domain": "hr",
+      "schema_id": "hr_employee_synonym_v1",
+      "primary_category": "schema_mismatch",
+      "all_categories": [
+        "schema_mismatch",
+        "missing_information"
+      ],
+      "compliance_error": "root.demographics: missing key 'work_location'",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [
+          "root.demographics.work_location"
+        ],
+        "wrong_values": [],
+        "nested_errors": []
+      },
+      "input": "Poonam is a Systems Engineer at Lenskart based in Bhopal. Age: 47. Total experience: 11 years. Package: 40 LPA.",
+      "schema": {
+        "individual": "string",
+        "demographics": {
+          "age": "integer",
+          "work_location": "string"
+        },
+        "career": {
+          "designation": "string",
+          "organization": "string",
+          "tenure_years": "number",
+          "ctc_lpa": "number"
+        }
+      },
+      "expected": {
+        "individual": "Poonam",
+        "demographics": {
+          "age": 47,
+          "work_location": "Bhopal"
+        },
+        "career": {
+          "designation": "Systems Engineer",
+          "organization": "Lenskart",
+          "tenure_years": 11,
+          "ctc_lpa": 40
+        }
+      },
+      "predicted_text": "{\"individual\": \"Poonam\", \"demographics\": {\"age\": 47}, \"career\": {\"designation\": \"Systems Engineer\", \"organization\": \"Lenskart\", \"tenure_years\": 11, \"ctc_lpa\": 40}}"
+    },
+    {
+      "split": "unseen-schema",
+      "id": "e559d8b0-d16a-4cff-a14b-a0efc7086df8",
+      "domain": "hr",
+      "schema_id": "hr_employee_synonym_v1",
+      "primary_category": "schema_mismatch",
+      "all_categories": [
+        "schema_mismatch",
+        "missing_information"
+      ],
+      "compliance_error": "root.demographics: missing key 'work_location'",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [
+          "root.demographics.work_location"
+        ],
+        "wrong_values": [],
+        "nested_errors": []
+      },
+      "input": "Meera is a Data Engineer at Freshworks based in Jaipur. Age: 25. Total experience: 5 years. Package: 8 LPA.",
+      "schema": {
+        "individual": "string",
+        "demographics": {
+          "age": "integer",
+          "work_location": "string"
+        },
+        "career": {
+          "designation": "string",
+          "organization": "string",
+          "tenure_years": "number",
+          "ctc_lpa": "number"
+        }
+      },
+      "expected": {
+        "individual": "Meera",
+        "demographics": {
+          "age": 25,
+          "work_location": "Jaipur"
+        },
+        "career": {
+          "designation": "Data Engineer",
+          "organization": "Freshworks",
+          "tenure_years": 5,
+          "ctc_lpa": 8
+        }
+      },
+      "predicted_text": "{\"individual\": \"Meera\", \"demographics\": {\"age\": 25}, \"career\": {\"designation\": \"Data Engineer\", \"organization\": \"Freshworks\", \"tenure_years\": 5, \"ctc_lpa\": 8}}"
+    },
+    {
+      "split": "unseen-schema",
+      "id": "8d5c46ed-bcda-4ed5-aab9-1e4697cecc6e",
+      "domain": "finance",
+      "schema_id": "fin_loan_terms_v1",
+      "primary_category": "schema_mismatch",
+      "all_categories": [
+        "schema_mismatch",
+        "missing_information"
+      ],
+      "compliance_error": "root.loan_terms: missing key 'is_secured'",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [
+          "root.loan_terms.is_secured"
+        ],
+        "wrong_values": [],
+        "nested_errors": []
+      },
+      "input": "A personal loan of Rs. 20,011.85 was sanctioned by Axis Bank to Riya at 14.05% p.a. for 12 months.",
+      "schema": {
+        "lender": "string",
+        "borrower": "string",
+        "loan_terms": {
+          "principal_amount": "number",
+          "interest_rate_percent": "number",
+          "tenure_months": "integer",
+          "is_secured": "boolean"
+        },
+        "collateral_description": "string"
+      },
+      "expected": {
+        "lender": "Axis Bank",
+        "borrower": "Riya",
+        "loan_terms": {
+          "principal_amount": 20011.85,
+          "interest_rate_percent": 14.05,
+          "tenure_months": 12,
+          "is_secured": false
+        },
+        "collateral_description": null
+      },
+      "predicted_text": "{\"lender\": \"Axis Bank\", \"borrower\": \"Riya\", \"loan_terms\": {\"principal_amount\": 20011.85, \"interest_rate_percent\": 14.05, \"tenure_months\": 12}, \"collateral_description\": null}"
+    }
+  ]
+}

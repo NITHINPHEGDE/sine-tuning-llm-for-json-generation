@@ -1,0 +1,62 @@
+{
+  "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "quantization_format": "GGUF Q4_K_M",
+  "gguf_path": "C:\\Users\\npheg\\Desktop\\project\\structured-extraction-llm\\models\\quantized\\qwen2.5-1.5b-structured-q4_k_m.gguf",
+  "fp16_merged_size_mb": 3087.0,
+  "q4_k_m_size_mb": 940.4,
+  "size_reduction_pct": 69.5,
+  "ollama_live_memory": {
+    "ollama_reachable": true,
+    "size_mb": 1057.2,
+    "vram_mb": 1057.2,
+    "ram_mb": 0.0
+  },
+  "metrics_q4_k_m_seen_zero_shot": {
+    "mode": "zero-shot",
+    "dataset": "seen",
+    "n": 750,
+    "json_validity_rate": 0.984,
+    "schema_compliance_rate": 0.9573333333333334,
+    "exact_match_rate": 0.704,
+    "field_precision_mean": 0.9416659451659455,
+    "field_recall_mean": 0.9356616161616165,
+    "field_f1_mean": 0.938406317836753,
+    "hallucination_rate": 0.012,
+    "latency_mean_s": 0.8429958555999328,
+    "latency_p50_s": 0.8240646999911405,
+    "latency_p95_s": 1.3346672999905422,
+    "latency_total_s": 632.2468916999496
+  },
+  "metrics_q4_k_m_unseen_domain_zero_shot": {
+    "mode": "zero-shot",
+    "dataset": "unseen-domain",
+    "n": 1000,
+    "json_validity_rate": 1.0,
+    "schema_compliance_rate": 0.95,
+    "exact_match_rate": 0.609,
+    "field_precision_mean": 0.9484261904761905,
+    "field_recall_mean": 0.8859011904761908,
+    "field_f1_mean": 0.9102855311355273,
+    "hallucination_rate": 0.016,
+    "latency_mean_s": 0.6151342019999428,
+    "latency_p50_s": 0.6148833000042941,
+    "latency_p95_s": 0.8575151999975787,
+    "latency_total_s": 615.1342019999429
+  },
+  "metrics_base_q4_seen_zero_shot": {
+    "mode": "zero-shot",
+    "dataset": "seen",
+    "n": 750,
+    "json_validity_rate": 1.0,
+    "schema_compliance_rate": 1.0,
+    "exact_match_rate": 0.612,
+    "field_precision_mean": 0.9086500721500711,
+    "field_recall_mean": 0.9089430014430002,
+    "field_f1_mean": 0.9087901687684284,
+    "hallucination_rate": 0.15066666666666667,
+    "latency_mean_s": 0.7308875525333325,
+    "latency_p50_s": 0.7256942000000208,
+    "latency_p95_s": 1.1829864000000043,
+    "latency_total_s": 548.1656643999994
+  }
+}

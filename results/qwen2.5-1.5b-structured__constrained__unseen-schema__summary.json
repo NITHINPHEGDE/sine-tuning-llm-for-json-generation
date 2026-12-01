@@ -1,0 +1,17 @@
+{
+  "model": "qwen2.5-1.5b-structured",
+  "mode": "constrained",
+  "dataset": "unseen-schema",
+  "n": 600,
+  "json_validity_rate": 1.0,
+  "schema_compliance_rate": 0.9883333333333333,
+  "exact_match_rate": 0.5416666666666666,
+  "field_precision_mean": 0.898724206349205,
+  "field_recall_mean": 0.8847235449735433,
+  "field_f1_mean": 0.8895066436831126,
+  "hallucination_rate": 0.10333333333333333,
+  "latency_mean_s": 0.5518659118328894,
+  "latency_p50_s": 0.5554426000016974,
+  "latency_p95_s": 0.8471795999939786,
+  "latency_total_s": 331.1195470997336
+}

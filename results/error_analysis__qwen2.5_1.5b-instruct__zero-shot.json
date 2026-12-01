@@ -1,0 +1,2540 @@
+{
+  "model": "qwen2.5_1.5b-instruct",
+  "mode": "zero-shot",
+  "total_examples": 2350,
+  "total_failures": 927,
+  "overall_exact_match_pct": 60.55,
+  "overall_primary_counts": {
+    "nested_structure_error": 383,
+    "missing_information": 314,
+    "hallucinated_information": 181,
+    "schema_mismatch": 49
+  },
+  "overall_all_tag_counts": {
+    "missing_information": 911,
+    "incorrect_information": 669,
+    "nested_structure_error": 548,
+    "hallucinated_information": 224,
+    "schema_mismatch": 49
+  },
+  "splits": {
+    "seen": {
+      "total": 750,
+      "failures": 291,
+      "exact_match_pct": 61.2,
+      "primary_category_counts": {
+        "missing_information": 118,
+        "hallucinated_information": 113,
+        "nested_structure_error": 60
+      },
+      "all_category_counts": {
+        "missing_information": 291,
+        "incorrect_information": 233,
+        "nested_structure_error": 123,
+        "hallucinated_information": 113
+      },
+      "failures_by_domain": {
+        "ecommerce": 113,
+        "finance": 94,
+        "general": 49,
+        "hr": 35
+      },
+      "worst_schemas": [
+        {
+          "schema_id": "ecom_product_flat_v1",
+          "failures": 59,
+          "total": 71,
+          "fail_rate_pct": 83.1
+        },
+        {
+          "schema_id": "ecom_product_nested_v1",
+          "failures": 54,
+          "total": 57,
+          "fail_rate_pct": 94.7
+        },
+        {
+          "schema_id": "fin_transaction_flat_v1",
+          "failures": 45,
+          "total": 61,
+          "fail_rate_pct": 73.8
+        },
+        {
+          "schema_id": "fin_transaction_nested_v1",
+          "failures": 36,
+          "total": 66,
+          "fail_rate_pct": 54.5
+        },
+        {
+          "schema_id": "hr_resume_experience_v1",
+          "failures": 35,
+          "total": 70,
+          "fail_rate_pct": 50.0
+        },
+        {
+          "schema_id": "gen_event_details_v1",
+          "failures": 28,
+          "total": 58,
+          "fail_rate_pct": 48.3
+        },
+        {
+          "schema_id": "fin_invoice_items_v1",
+          "failures": 13,
+          "total": 55,
+          "fail_rate_pct": 23.6
+        },
+        {
+          "schema_id": "gen_person_nested_v1",
+          "failures": 11,
+          "total": 64,
+          "fail_rate_pct": 17.2
+        },
+        {
+          "schema_id": "gen_person_flat_v1",
+          "failures": 10,
+          "total": 56,
+          "fail_rate_pct": 17.9
+        }
+      ]
+    },
+    "unseen-schema": {
+      "total": 600,
+      "failures": 215,
+      "exact_match_pct": 64.17,
+      "primary_category_counts": {
+        "nested_structure_error": 92,
+        "missing_information": 87,
+        "hallucinated_information": 36
+      },
+      "all_category_counts": {
+        "missing_information": 215,
+        "incorrect_information": 159,
+        "nested_structure_error": 125,
+        "hallucinated_information": 36
+      },
+      "failures_by_domain": {
+        "ecommerce": 88,
+        "finance": 87,
+        "hr": 29,
+        "general": 11
+      },
+      "worst_schemas": [
+        {
+          "schema_id": "ecom_product_synonym_v1",
+          "failures": 71,
+          "total": 75,
+          "fail_rate_pct": 94.7
+        },
+        {
+          "schema_id": "fin_transaction_synonym_v1",
+          "failures": 56,
+          "total": 75,
+          "fail_rate_pct": 74.7
+        },
+        {
+          "schema_id": "fin_loan_terms_v1",
+          "failures": 31,
+          "total": 75,
+          "fail_rate_pct": 41.3
+        },
+        {
+          "schema_id": "hr_job_posting_v1",
+          "failures": 29,
+          "total": 75,
+          "fail_rate_pct": 38.7
+        },
+        {
+          "schema_id": "ecom_order_discount_v1",
+          "failures": 17,
+          "total": 75,
+          "fail_rate_pct": 22.7
+        },
+        {
+          "schema_id": "gen_person_synonym_v1",
+          "failures": 11,
+          "total": 75,
+          "fail_rate_pct": 14.7
+        }
+      ]
+    },
+    "unseen-domain": {
+      "total": 1000,
+      "failures": 421,
+      "exact_match_pct": 57.9,
+      "primary_category_counts": {
+        "nested_structure_error": 231,
+        "missing_information": 109,
+        "schema_mismatch": 49,
+        "hallucinated_information": 32
+      },
+      "all_category_counts": {
+        "missing_information": 405,
+        "nested_structure_error": 300,
+        "incorrect_information": 277,
+        "hallucinated_information": 75,
+        "schema_mismatch": 49
+      },
+      "failures_by_domain": {
+        "legal": 421
+      },
+      "worst_schemas": [
+        {
+          "schema_id": "legal_obligations_v1",
+          "failures": 163,
+          "total": 200,
+          "fail_rate_pct": 81.5
+        },
+        {
+          "schema_id": "legal_nda_terms_v1",
+          "failures": 100,
+          "total": 200,
+          "fail_rate_pct": 50.0
+        },
+        {
+          "schema_id": "legal_contract_synonym_v1",
+          "failures": 72,
+          "total": 200,
+          "fail_rate_pct": 36.0
+        },
+        {
+          "schema_id": "legal_contract_flat_v1",
+          "failures": 46,
+          "total": 200,
+          "fail_rate_pct": 23.0
+        },
+        {
+          "schema_id": "legal_contract_nested_v1",
+          "failures": 40,
+          "total": 200,
+          "fail_rate_pct": 20.0
+        }
+      ]
+    }
+  },
+  "inspected_samples": [
+    {
+      "split": "unseen-domain",
+      "id": "b43a3b0e-9144-4298-bb32-965e0a3ec10f",
+      "domain": "legal",
+      "schema_id": "legal_contract_synonym_v1",
+      "primary_category": "nested_structure_error",
+      "all_categories": [
+        "nested_structure_error",
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.parties.client: 'Vertex Labs Inc.' != 'Horizon Logistics Ltd.'",
+          "root.parties.vendor: 'Horizon Logistics Ltd.' != 'Vertex Labs Inc.'"
+        ],
+        "nested_errors": [
+          "root.parties.client",
+          "root.parties.vendor"
+        ]
+      },
+      "input": "Supply Agreement signed by Horizon Logistics Ltd. and Vertex Labs Inc. on 2025-06-21. Duration: 24 months. Jurisdiction: Karnataka.",
+      "schema": {
+        "documentName": "string",
+        "parties": {
+          "client": "string",
+          "vendor": "string"
+        },
+        "validity": {
+          "startDate": "date",
+          "lengthMonths": "integer",
+          "applicableLaw": "string"
+        }
+      },
+      "expected": {
+        "documentName": "Supply Agreement",
+        "parties": {
+          "client": "Horizon Logistics Ltd.",
+          "vendor": "Vertex Labs Inc."
+        },
+        "validity": {
+          "startDate": "2025-06-21",
+          "lengthMonths": 24,
+          "applicableLaw": "Karnataka"
+        }
+      },
+      "predicted_text": "{\n  \"documentName\": \"Supply Agreement\",\n  \"parties\": {\n    \"client\": \"Vertex Labs Inc.\",\n    \"vendor\": \"Horizon Logistics Ltd.\"\n  },\n  \"validity\": {\n    \"startDate\": \"2025-06-21\",\n    \"lengthMonths\": 24,\n    \"applicableLaw\": \"Karnataka\"\n  }\n}"
+    },
+    {
+      "split": "unseen-schema",
+      "id": "01827d7a-6871-4c18-aa85-99c96ea21edf",
+      "domain": "finance",
+      "schema_id": "fin_transaction_synonym_v1",
+      "primary_category": "nested_structure_error",
+      "all_categories": [
+        "nested_structure_error",
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.chargeDetails.currency: 'Rs.' != 'INR'"
+        ],
+        "nested_errors": [
+          "root.chargeDetails.currency"
+        ]
+      },
+      "input": "On 2025-08-24, a payment of Rs. 6,603.65 was made to Jio using Debit Card. Reference: N/A.",
+      "schema": {
+        "payee": "string",
+        "chargeDetails": {
+          "totalDebited": "number",
+          "currency": "string",
+          "settledDate": "date"
+        },
+        "instrument": "string",
+        "utrNumber": "string"
+      },
+      "expected": {
+        "payee": "Jio",
+        "chargeDetails": {
+          "totalDebited": 6603.65,
+          "currency": "INR",
+          "settledDate": "2025-08-24"
+        },
+        "instrument": "Debit Card",
+        "utrNumber": null
+      },
+      "predicted_text": "{\n  \"payee\": \"Jio\",\n  \"chargeDetails\": {\n    \"totalDebited\": 6603.65,\n    \"currency\": \"Rs.\",\n    \"settledDate\": \"2025-08-24\"\n  },\n  \"instrument\": \"Debit Card\",\n  \"utrNumber\": null\n}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "87133569-2fde-4d32-a33f-1e86fd727c17",
+      "domain": "legal",
+      "schema_id": "legal_contract_nested_v1",
+      "primary_category": "nested_structure_error",
+      "all_categories": [
+        "nested_structure_error",
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.signatories[1]: 'BluePeak Solutions Pvt Ltd.' != 'BluePeak Solutions Pvt Ltd'"
+        ],
+        "nested_errors": [
+          "root.signatories[1]"
+        ]
+      },
+      "input": "This Master Services Agreement is between Vertex Labs Inc. and BluePeak Solutions Pvt Ltd, effective 2026-03-26, for 36 months, governed by Karnataka.",
+      "schema": {
+        "contract": {
+          "title": "string",
+          "effective_on": "date",
+          "duration_months": "integer"
+        },
+        "signatories": [
+          "string"
+        ],
+        "jurisdiction": "string",
+        "termination_notice_days": "integer"
+      },
+      "expected": {
+        "contract": {
+          "title": "Master Services Agreement",
+          "effective_on": "2026-03-26",
+          "duration_months": 36
+        },
+        "signatories": [
+          "Vertex Labs Inc.",
+          "BluePeak Solutions Pvt Ltd"
+        ],
+        "jurisdiction": "Karnataka",
+        "termination_notice_days": null
+      },
+      "predicted_text": "{\n  \"contract\": {\n    \"title\": \"Master Services Agreement\",\n    \"effective_on\": \"2026-03-26\",\n    \"duration_months\": 36\n  },\n  \"signatories\": [\n    \"Vertex Labs Inc.\",\n    \"BluePeak Solutions Pvt Ltd.\"\n  ],\n  \"jurisdiction\": \"Karnataka\",\n  \"termination_notice_days\": null\n}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "976b3485-7cf1-4162-a7d2-b9bfad80332d",
+      "domain": "legal",
+      "schema_id": "legal_contract_nested_v1",
+      "primary_category": "nested_structure_error",
+      "all_categories": [
+        "nested_structure_error",
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.signatories[1]: 'NovaBio Corp.' != 'NovaBio Corp'"
+        ],
+        "nested_errors": [
+          "root.signatories[1]"
+        ]
+      },
+      "input": "Agreement: Franchise Agreement. Parties: ClearPath Financial Services & NovaBio Corp. Start date: 2025-01-01. Term: 12 months. Law: Tamil Nadu.",
+      "schema": {
+        "contract": {
+          "title": "string",
+          "effective_on": "date",
+          "duration_months": "integer"
+        },
+        "signatories": [
+          "string"
+        ],
+        "jurisdiction": "string",
+        "termination_notice_days": "integer"
+      },
+      "expected": {
+        "contract": {
+          "title": "Franchise Agreement",
+          "effective_on": "2025-01-01",
+          "duration_months": 12
+        },
+        "signatories": [
+          "ClearPath Financial Services",
+          "NovaBio Corp"
+        ],
+        "jurisdiction": "Tamil Nadu",
+        "termination_notice_days": null
+      },
+      "predicted_text": "{\n  \"contract\": {\n    \"title\": \"Franchise Agreement\",\n    \"effective_on\": \"2025-01-01\",\n    \"duration_months\": 12\n  },\n  \"signatories\": [\n    \"ClearPath Financial Services\",\n    \"NovaBio Corp.\"\n  ],\n  \"jurisdiction\": \"Tamil Nadu\",\n  \"termination_notice_days\": null\n}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "2192deb5-e11e-4a48-926d-2db9fce3b596",
+      "domain": "legal",
+      "schema_id": "legal_contract_synonym_v1",
+      "primary_category": "nested_structure_error",
+      "all_categories": [
+        "nested_structure_error",
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.parties.client: 'BluePeak Solutions Pvt Ltd' != 'GreenLeaf Agro Ltd.'",
+          "root.parties.vendor: 'GreenLeaf Agro Ltd' != 'BluePeak Solutions Pvt Ltd'"
+        ],
+        "nested_errors": [
+          "root.parties.client",
+          "root.parties.vendor"
+        ]
+      },
+      "input": "This Master Services Agreement is between BluePeak Solutions Pvt Ltd and GreenLeaf Agro Ltd., effective 2026-06-16, for 36 months, governed by Telangana.",
+      "schema": {
+        "documentName": "string",
+        "parties": {
+          "client": "string",
+          "vendor": "string"
+        },
+        "validity": {
+          "startDate": "date",
+          "lengthMonths": "integer",
+          "applicableLaw": "string"
+        }
+      },
+      "expected": {
+        "documentName": "Master Services Agreement",
+        "parties": {
+          "client": "GreenLeaf Agro Ltd.",
+          "vendor": "BluePeak Solutions Pvt Ltd"
+        },
+        "validity": {
+          "startDate": "2026-06-16",
+          "lengthMonths": 36,
+          "applicableLaw": "Telangana"
+        }
+      },
+      "predicted_text": "{\n  \"documentName\": \"Master Services Agreement\",\n  \"parties\": {\n    \"client\": \"BluePeak Solutions Pvt Ltd\",\n    \"vendor\": \"GreenLeaf Agro Ltd\"\n  },\n  \"validity\": {\n    \"startDate\": \"2026-06-16\",\n    \"lengthMonths\": 36,\n    \"applicableLaw\": \"Telangana\"\n  }\n}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "3c1cff5f-ce0d-447a-a55e-c30c8a27f1a2",
+      "domain": "legal",
+      "schema_id": "legal_contract_synonym_v1",
+      "primary_category": "nested_structure_error",
+      "all_categories": [
+        "nested_structure_error",
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.parties.client: 'NextGen Retail Pvt Ltd' != 'NextGen Retail Pvt Ltd.'"
+        ],
+        "nested_errors": [
+          "root.parties.client"
+        ]
+      },
+      "input": "Franchise Agreement signed by StrideTech LLP and NextGen Retail Pvt Ltd. on 2025-12-15. Duration: 36 months. Jurisdiction: Delhi.",
+      "schema": {
+        "documentName": "string",
+        "parties": {
+          "client": "string",
+          "vendor": "string"
+        },
+        "validity": {
+          "startDate": "date",
+          "lengthMonths": "integer",
+          "applicableLaw": "string"
+        }
+      },
+      "expected": {
+        "documentName": "Franchise Agreement",
+        "parties": {
+          "client": "NextGen Retail Pvt Ltd.",
+          "vendor": "StrideTech LLP"
+        },
+        "validity": {
+          "startDate": "2025-12-15",
+          "lengthMonths": 36,
+          "applicableLaw": "Delhi"
+        }
+      },
+      "predicted_text": "{\n  \"documentName\": \"Franchise Agreement\",\n  \"parties\": {\n    \"client\": \"NextGen Retail Pvt Ltd\",\n    \"vendor\": \"StrideTech LLP\"\n  },\n  \"validity\": {\n    \"startDate\": \"2025-12-15\",\n    \"lengthMonths\": 36,\n    \"applicableLaw\": \"Delhi\"\n  }\n}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "8eee40bd-e124-48a0-9320-f013cb69556c",
+      "domain": "legal",
+      "schema_id": "legal_obligations_v1",
+      "primary_category": "nested_structure_error",
+      "all_categories": [
+        "nested_structure_error",
+        "missing_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [
+          "root.obligations"
+        ],
+        "wrong_values": [],
+        "nested_errors": [
+          "root.obligations (len 1 != 2)"
+        ]
+      },
+      "input": "DataBridge Analytics Inc. is obligated to complete onboarding by 2025-01-13. GreenLeaf Agro Ltd. to settle the invoice within 30 days. Auto-renewal: No.",
+      "schema": {
+        "obligations": [
+          {
+            "responsible_party": "string",
+            "action": "string",
+            "due_date": "date"
+          }
+        ],
+        "auto_renewal": "boolean",
+        "penalty_clause": "string"
+      },
+      "expected": {
+        "obligations": [
+          {
+            "responsible_party": "DataBridge Analytics Inc.",
+            "action": "complete onboarding",
+            "due_date": "2025-01-13"
+          },
+          {
+            "responsible_party": "GreenLeaf Agro Ltd.",
+            "action": "settle the invoice",
+            "due_date": null
+          }
+        ],
+        "auto_renewal": false,
+        "penalty_clause": null
+      },
+      "predicted_text": "{\n  \"obligations\": [\n    {\n      \"responsible_party\": \"DataBridge Analytics Inc.\",\n      \"action\": \"complete onboarding\",\n      \"due_date\": \"2025-01-13\"\n    }\n  ],\n  \"auto_renewal\": false,\n  \"penalty_clause\": null\n}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "0d2c4124-cce6-41a3-8f26-b6103d189c13",
+      "domain": "legal",
+      "schema_id": "legal_obligations_v1",
+      "primary_category": "nested_structure_error",
+      "all_categories": [
+        "nested_structure_error",
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.obligations[1].responsible_party: 'GreenLeaf Agro Ltd' != 'GreenLeaf Agro Ltd.'"
+        ],
+        "nested_errors": [
+          "root.obligations[1].responsible_party"
+        ]
+      },
+      "input": "The NovaBio Corp must submit monthly reports by 2026-04-15. The GreenLeaf Agro Ltd. must review and approve deliverables. The agreement does not auto-renew.",
+      "schema": {
+        "obligations": [
+          {
+            "responsible_party": "string",
+            "action": "string",
+            "due_date": "date"
+          }
+        ],
+        "auto_renewal": "boolean",
+        "penalty_clause": "string"
+      },
+      "expected": {
+        "obligations": [
+          {
+            "responsible_party": "NovaBio Corp",
+            "action": "submit monthly reports",
+            "due_date": "2026-04-15"
+          },
+          {
+            "responsible_party": "GreenLeaf Agro Ltd.",
+            "action": "review and approve deliverables",
+            "due_date": null
+          }
+        ],
+        "auto_renewal": false,
+        "penalty_clause": null
+      },
+      "predicted_text": "{\n  \"obligations\": [\n    {\n      \"responsible_party\": \"NovaBio Corp\",\n      \"action\": \"submit monthly reports\",\n      \"due_date\": \"2026-04-15\"\n    },\n    {\n      \"responsible_party\": \"GreenLeaf Agro Ltd\",\n      \"action\": \"review and approve deliverables\",\n      \"due_date\": null\n    }\n  ],\n  \"auto_renewal\": false,\n  \"penalty_clause\": null\n}"
+    },
+    {
+      "split": "unseen-schema",
+      "id": "04c07554-63c0-4c36-bea0-71c8dfa59088",
+      "domain": "finance",
+      "schema_id": "fin_transaction_synonym_v1",
+      "primary_category": "nested_structure_error",
+      "all_categories": [
+        "nested_structure_error",
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [
+          "root.utrNumber"
+        ],
+        "wrong_values": [
+          "root.chargeDetails.currency: 'INR' != 'Rs.'"
+        ],
+        "nested_errors": [
+          "root.chargeDetails.currency"
+        ]
+      },
+      "input": "On 2025-06-13, a payment of Rs. 15,736.49 was made to MakeMyTrip using NEFT. Reference: N/A.",
+      "schema": {
+        "payee": "string",
+        "chargeDetails": {
+          "totalDebited": "number",
+          "currency": "string",
+          "settledDate": "date"
+        },
+        "instrument": "string",
+        "utrNumber": "string"
+      },
+      "expected": {
+        "payee": "MakeMyTrip",
+        "chargeDetails": {
+          "totalDebited": 15736.49,
+          "currency": "Rs.",
+          "settledDate": "2025-06-13"
+        },
+        "instrument": "NEFT",
+        "utrNumber": "N/A"
+      },
+      "predicted_text": "{\n  \"payee\": \"MakeMyTrip\",\n  \"chargeDetails\": {\n    \"totalDebited\": 15736.49,\n    \"currency\": \"INR\",\n    \"settledDate\": \"2025-06-13\"\n  },\n  \"instrument\": \"NEFT\",\n  \"utrNumber\": null\n}"
+    },
+    {
+      "split": "unseen-schema",
+      "id": "00965c65-ac50-4d64-8fef-d9ef6cc68116",
+      "domain": "finance",
+      "schema_id": "fin_transaction_synonym_v1",
+      "primary_category": "nested_structure_error",
+      "all_categories": [
+        "nested_structure_error",
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [
+          "root.instrument"
+        ],
+        "wrong_values": [
+          "root.chargeDetails.currency: 'INR' != 'Rs'"
+        ],
+        "nested_errors": [
+          "root.chargeDetails.currency"
+        ]
+      },
+      "input": "A IMPS transaction of Rs. 46,162.93 to PayTM Mall was processed on 2025-05-26.",
+      "schema": {
+        "payee": "string",
+        "chargeDetails": {
+          "totalDebited": "number",
+          "currency": "string",
+          "settledDate": "date"
+        },
+        "instrument": "string",
+        "utrNumber": "string"
+      },
+      "expected": {
+        "payee": "PayTM Mall",
+        "chargeDetails": {
+          "totalDebited": 46162.93,
+          "currency": "Rs",
+          "settledDate": "2025-05-26"
+        },
+        "instrument": "IMPS",
+        "utrNumber": null
+      },
+      "predicted_text": "{\n  \"payee\": \"PayTM Mall\",\n  \"chargeDetails\": {\n    \"totalDebited\": 46162.93,\n    \"currency\": \"INR\",\n    \"settledDate\": \"2025-05-26\"\n  },\n  \"instrument\": null,\n  \"utrNumber\": null\n}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "182ab042-91a5-40df-81a0-22d7d2a9d335",
+      "domain": "legal",
+      "schema_id": "legal_obligations_v1",
+      "primary_category": "nested_structure_error",
+      "all_categories": [
+        "nested_structure_error",
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.obligations[0].responsible_party: 'The BluePeak Solutions Pvt Ltd' != 'BluePeak Solutions Pvt Ltd'"
+        ],
+        "nested_errors": [
+          "root.obligations[0].responsible_party"
+        ]
+      },
+      "input": "The BluePeak Solutions Pvt Ltd must complete onboarding by 2025-01-26. The StrideTech LLP must review and approve deliverables. The agreement auto-renews annually.",
+      "schema": {
+        "obligations": [
+          {
+            "responsible_party": "string",
+            "action": "string",
+            "due_date": "date"
+          }
+        ],
+        "auto_renewal": "boolean",
+        "penalty_clause": "string"
+      },
+      "expected": {
+        "obligations": [
+          {
+            "responsible_party": "BluePeak Solutions Pvt Ltd",
+            "action": "complete onboarding",
+            "due_date": "2025-01-26"
+          },
+          {
+            "responsible_party": "StrideTech LLP",
+            "action": "review and approve deliverables",
+            "due_date": null
+          }
+        ],
+        "auto_renewal": true,
+        "penalty_clause": null
+      },
+      "predicted_text": "{\n  \"obligations\": [\n    {\n      \"responsible_party\": \"The BluePeak Solutions Pvt Ltd\",\n      \"action\": \"complete onboarding\",\n      \"due_date\": \"2025-01-26\"\n    },\n    {\n      \"responsible_party\": \"StrideTech LLP\",\n      \"action\": \"review and approve deliverables\",\n      \"due_date\": null\n    }\n  ],\n  \"auto_renewal\": true,\n  \"penalty_clause\": null\n}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "7302ba31-48bc-4a74-b92d-75da38236444",
+      "domain": "legal",
+      "schema_id": "legal_obligations_v1",
+      "primary_category": "hallucinated_information",
+      "all_categories": [
+        "hallucinated_information",
+        "nested_structure_error",
+        "missing_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [
+        "penalty_clause"
+      ],
+      "diffs": {
+        "type_errors": [],
+        "missing": [
+          "root.obligations"
+        ],
+        "wrong_values": [],
+        "nested_errors": [
+          "root.obligations (len 1 != 2)"
+        ]
+      },
+      "input": "GreenLeaf Agro Ltd. is obligated to deliver hardware units by 2025-07-09. ClearPath Financial Services to settle the invoice within 30 days. Auto-renewal: No.",
+      "schema": {
+        "obligations": [
+          {
+            "responsible_party": "string",
+            "action": "string",
+            "due_date": "date"
+          }
+        ],
+        "auto_renewal": "boolean",
+        "penalty_clause": "string"
+      },
+      "expected": {
+        "obligations": [
+          {
+            "responsible_party": "GreenLeaf Agro Ltd.",
+            "action": "deliver hardware units",
+            "due_date": "2025-07-09"
+          },
+          {
+            "responsible_party": "ClearPath Financial Services",
+            "action": "settle the invoice",
+            "due_date": null
+          }
+        ],
+        "auto_renewal": false,
+        "penalty_clause": null
+      },
+      "predicted_text": "{\n  \"obligations\": [\n    {\n      \"responsible_party\": \"GreenLeaf Agro Ltd.\",\n      \"action\": \"deliver hardware units\",\n      \"due_date\": \"2025-07-09\"\n    }\n  ],\n  \"auto_renewal\": false,\n  \"penalty_clause\": \"No\"\n}"
+    },
+    {
+      "split": "seen",
+      "id": "84c15627-68e5-4594-8d5e-71ddf4f49ff4",
+      "domain": "ecommerce",
+      "schema_id": "ecom_product_flat_v1",
+      "primary_category": "hallucinated_information",
+      "all_categories": [
+        "hallucinated_information",
+        "missing_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [
+        "in_stock"
+      ],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [],
+        "nested_errors": []
+      },
+      "input": "Wireless Headphones (Lenovo) — Wearables, priced at $424.34. No warranty info available.",
+      "schema": {
+        "product_name": "string",
+        "brand": "string",
+        "category": "string",
+        "price": "number",
+        "currency": "string",
+        "in_stock": "boolean",
+        "warranty_months": "integer"
+      },
+      "expected": {
+        "product_name": "Wireless Headphones",
+        "brand": "Lenovo",
+        "category": "Wearables",
+        "price": 424.34,
+        "currency": "USD",
+        "in_stock": null,
+        "warranty_months": null
+      },
+      "predicted_text": "{\n  \"product_name\": \"Wireless Headphones\",\n  \"brand\": \"Lenovo\",\n  \"category\": \"Wearables\",\n  \"price\": 424.34,\n  \"currency\": \"USD\",\n  \"in_stock\": true,\n  \"warranty_months\": null\n}"
+    },
+    {
+      "split": "seen",
+      "id": "c7042798-b856-45bb-9752-1f300a9f15f5",
+      "domain": "ecommerce",
+      "schema_id": "ecom_product_flat_v1",
+      "primary_category": "hallucinated_information",
+      "all_categories": [
+        "hallucinated_information",
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [
+        "in_stock"
+      ],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.product_name: 'SSD (JBL)' != 'SSD'",
+          "root.currency: 'USD' != '$'"
+        ],
+        "nested_errors": []
+      },
+      "input": "SSD (JBL) — Mobile, priced at $1231.57. No warranty info available.",
+      "schema": {
+        "product_name": "string",
+        "brand": "string",
+        "category": "string",
+        "price": "number",
+        "currency": "string",
+        "in_stock": "boolean",
+        "warranty_months": "integer"
+      },
+      "expected": {
+        "product_name": "SSD",
+        "brand": "JBL",
+        "category": "Mobile",
+        "price": 1231.57,
+        "currency": "$",
+        "in_stock": null,
+        "warranty_months": null
+      },
+      "predicted_text": "{\n  \"product_name\": \"SSD (JBL)\",\n  \"brand\": \"JBL\",\n  \"category\": \"Mobile\",\n  \"price\": 1231.57,\n  \"currency\": \"USD\",\n  \"in_stock\": true,\n  \"warranty_months\": null\n}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "e061e5ae-3bf8-4f1c-9ba2-c17153be5c04",
+      "domain": "legal",
+      "schema_id": "legal_nda_terms_v1",
+      "primary_category": "hallucinated_information",
+      "all_categories": [
+        "hallucinated_information",
+        "missing_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [
+        "disclosing_party",
+        "receiving_party"
+      ],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [],
+        "nested_errors": []
+      },
+      "input": "This mutual NDA is between StrideTech LLP and NovaBio Corp. Confidentiality lasts 6 years. Exclusions: information received from a third party and independently developed information.",
+      "schema": {
+        "disclosing_party": "string",
+        "receiving_party": "string",
+        "is_mutual": "boolean",
+        "confidentiality_years": "integer",
+        "exclusions": [
+          "string"
+        ]
+      },
+      "expected": {
+        "disclosing_party": null,
+        "receiving_party": null,
+        "is_mutual": true,
+        "confidentiality_years": 6,
+        "exclusions": [
+          "information received from a third party",
+          "independently developed information"
+        ]
+      },
+      "predicted_text": "{\n  \"disclosing_party\": \"StrideTech LLP\",\n  \"receiving_party\": \"NovaBio Corp\",\n  \"is_mutual\": true,\n  \"confidentiality_years\": 6,\n  \"exclusions\": [\n    \"information received from a third party\",\n    \"independently developed information\"\n  ]\n}"
+    },
+    {
+      "split": "seen",
+      "id": "16ff9df0-a244-47d8-873a-63978be316ba",
+      "domain": "ecommerce",
+      "schema_id": "ecom_product_nested_v1",
+      "primary_category": "hallucinated_information",
+      "all_categories": [
+        "hallucinated_information",
+        "nested_structure_error",
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [
+        "availability.is_available"
+      ],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.item.title: 'Realme' != 'Earbuds (Realme)'"
+        ],
+        "nested_errors": [
+          "root.item.title",
+          "root.availability.is_available"
+        ]
+      },
+      "input": "Earbuds (Realme) — Wearables, priced at $733.19. No warranty info available.",
+      "schema": {
+        "item": {
+          "title": "string",
+          "manufacturer": "string",
+          "department": "string"
+        },
+        "pricing": {
+          "amount": "number",
+          "currency": "string"
+        },
+        "availability": {
+          "is_available": "boolean",
+          "warranty_period_months": "integer"
+        }
+      },
+      "expected": {
+        "item": {
+          "title": "Earbuds (Realme)",
+          "manufacturer": "Realme",
+          "department": "Wearables"
+        },
+        "pricing": {
+          "amount": 733.19,
+          "currency": "USD"
+        },
+        "availability": {
+          "is_available": null,
+          "warranty_period_months": null
+        }
+      },
+      "predicted_text": "{\n  \"item\": {\n    \"title\": \"Realme\",\n    \"manufacturer\": \"Realme\",\n    \"department\": \"Wearables\"\n  },\n  \"pricing\": {\n    \"amount\": 733.19,\n    \"currency\": \"USD\"\n  },\n  \"availability\": {\n    \"is_available\": true,\n    \"warranty_period_months\": null\n  }\n}"
+    },
+    {
+      "split": "seen",
+      "id": "7ec7e3d5-b120-467a-8c52-e2628ff29ed8",
+      "domain": "ecommerce",
+      "schema_id": "ecom_product_flat_v1",
+      "primary_category": "hallucinated_information",
+      "all_categories": [
+        "hallucinated_information",
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [
+        "in_stock"
+      ],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.product_name: 'Wireless Headphones (JBL)' != 'Wireless Headphones'"
+        ],
+        "nested_errors": []
+      },
+      "input": "Wireless Headphones (JBL) — Audio, priced at $1094.08. No warranty info available.",
+      "schema": {
+        "product_name": "string",
+        "brand": "string",
+        "category": "string",
+        "price": "number",
+        "currency": "string",
+        "in_stock": "boolean",
+        "warranty_months": "integer"
+      },
+      "expected": {
+        "product_name": "Wireless Headphones",
+        "brand": "JBL",
+        "category": "Audio",
+        "price": 1094.08,
+        "currency": "$",
+        "in_stock": null,
+        "warranty_months": null
+      },
+      "predicted_text": "{\n  \"product_name\": \"Wireless Headphones (JBL)\",\n  \"brand\": \"JBL\",\n  \"category\": \"Audio\",\n  \"price\": 1094.08,\n  \"currency\": \"$\",\n  \"in_stock\": true,\n  \"warranty_months\": null\n}"
+    },
+    {
+      "split": "unseen-schema",
+      "id": "97964b9c-a92b-423d-804d-5f96581005b0",
+      "domain": "ecommerce",
+      "schema_id": "ecom_product_synonym_v1",
+      "primary_category": "hallucinated_information",
+      "all_categories": [
+        "hallucinated_information",
+        "nested_structure_error",
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [
+        "offer.stockStatus"
+      ],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.productType: 'Wearable' != 'Wearables'"
+        ],
+        "nested_errors": [
+          "root.offer.stockStatus"
+        ]
+      },
+      "input": "USB Hub (Bose) — Wearables, priced at $295.9. No warranty info available.",
+      "schema": {
+        "skuTitle": "string",
+        "maker": "string",
+        "productType": "string",
+        "offer": {
+          "listPrice": "number",
+          "currencyCode": "string",
+          "stockStatus": "boolean"
+        },
+        "warrantyMonths": "integer"
+      },
+      "expected": {
+        "skuTitle": "USB Hub (Bose)",
+        "maker": "Bose",
+        "productType": "Wearables",
+        "offer": {
+          "listPrice": 295.9,
+          "currencyCode": "USD",
+          "stockStatus": null
+        },
+        "warrantyMonths": null
+      },
+      "predicted_text": "{\n  \"skuTitle\": \"USB Hub (Bose)\",\n  \"maker\": \"Bose\",\n  \"productType\": \"Wearable\",\n  \"offer\": {\n    \"listPrice\": 295.9,\n    \"currencyCode\": \"USD\",\n    \"stockStatus\": true\n  },\n  \"warrantyMonths\": null\n}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "483e5377-679f-43b9-87bc-0b6e17cf017b",
+      "domain": "legal",
+      "schema_id": "legal_obligations_v1",
+      "primary_category": "hallucinated_information",
+      "all_categories": [
+        "hallucinated_information",
+        "nested_structure_error",
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [
+        "obligations[1].due_date"
+      ],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.obligations[1].responsible_party: 'BluePeak Solutions Pvt Ltd.' != 'BluePeak Solutions Pvt Ltd'",
+          "root.obligations[1].action: 'settle invoice' != 'settle the invoice'"
+        ],
+        "nested_errors": [
+          "root.obligations[1].responsible_party",
+          "root.obligations[1].action",
+          "root.obligations[1].due_date"
+        ]
+      },
+      "input": "The Vertex Labs Inc. must deliver hardware units by 2026-10-14. The BluePeak Solutions Pvt Ltd must settle the invoice within 30 days. The agreement does not auto-renew.",
+      "schema": {
+        "obligations": [
+          {
+            "responsible_party": "string",
+            "action": "string",
+            "due_date": "date"
+          }
+        ],
+        "auto_renewal": "boolean",
+        "penalty_clause": "string"
+      },
+      "expected": {
+        "obligations": [
+          {
+            "responsible_party": "Vertex Labs Inc.",
+            "action": "deliver hardware units",
+            "due_date": "2026-10-14"
+          },
+          {
+            "responsible_party": "BluePeak Solutions Pvt Ltd",
+            "action": "settle the invoice",
+            "due_date": null
+          }
+        ],
+        "auto_renewal": false,
+        "penalty_clause": null
+      },
+      "predicted_text": "{\n  \"obligations\": [\n    {\n      \"responsible_party\": \"Vertex Labs Inc.\",\n      \"action\": \"deliver hardware units\",\n      \"due_date\": \"2026-10-14\"\n    },\n    {\n      \"responsible_party\": \"BluePeak Solutions Pvt Ltd.\",\n      \"action\": \"settle invoice\",\n      \"due_date\": \"2026-10-14\"\n    }\n  ],\n  \"auto_renewal\": false,\n  \"penalty_clause\": null\n}"
+    },
+    {
+      "split": "seen",
+      "id": "80d913cd-83e2-4484-b1e9-21ee463ad309",
+      "domain": "hr",
+      "schema_id": "hr_resume_experience_v1",
+      "primary_category": "hallucinated_information",
+      "all_categories": [
+        "hallucinated_information",
+        "missing_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [
+        "highest_degree"
+      ],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [],
+        "nested_errors": []
+      },
+      "input": "Sanjay (prakash27@example.com) holds a degree. Skills: AWS, PostgreSQL, Azure. Worked at Wipro as Product Manager for 24 months and at Accenture as Python Developer for 36 months.",
+      "schema": {
+        "candidate_name": "string",
+        "email": "string",
+        "skills": [
+          "string"
+        ],
+        "work_history": [
+          {
+            "company": "string",
+            "role": "string",
+            "duration_months": "integer"
+          }
+        ],
+        "highest_degree": "string"
+      },
+      "expected": {
+        "candidate_name": "Sanjay",
+        "email": "prakash27@example.com",
+        "skills": [
+          "AWS",
+          "PostgreSQL",
+          "Azure"
+        ],
+        "work_history": [
+          {
+            "company": "Wipro",
+            "role": "Product Manager",
+            "duration_months": 24
+          },
+          {
+            "company": "Accenture",
+            "role": "Python Developer",
+            "duration_months": 36
+          }
+        ],
+        "highest_degree": null
+      },
+      "predicted_text": "{\n  \"candidate_name\": \"Sanjay\",\n  \"email\": \"prakash27@example.com\",\n  \"skills\": [\n    \"AWS\",\n    \"PostgreSQL\",\n    \"Azure\"\n  ],\n  \"work_history\": [\n    {\n      \"company\": \"Wipro\",\n      \"role\": \"Product Manager\",\n      \"duration_months\": 24\n    },\n    {\n      \"company\": \"Accenture\",\n      \"role\": \"Python Developer\",\n      \"duration_months\": 36\n    }\n  ],\n  \"highest_degree\": \"null\"\n}"
+    },
+    {
+      "split": "seen",
+      "id": "c35ccdf5-2393-45bd-a5a9-b6887f2d3898",
+      "domain": "ecommerce",
+      "schema_id": "ecom_product_nested_v1",
+      "primary_category": "hallucinated_information",
+      "all_categories": [
+        "hallucinated_information",
+        "nested_structure_error",
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [
+        "availability.warranty_period_months"
+      ],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.item.title: 'Monitor by Microsoft' != 'Monitor'",
+          "root.pricing.currency: 'USD' != '$'"
+        ],
+        "nested_errors": [
+          "root.item.title",
+          "root.pricing.currency",
+          "root.availability.warranty_period_months"
+        ]
+      },
+      "input": "Monitor by Microsoft in Wearables. Price: $1226.24. Currently in stock.",
+      "schema": {
+        "item": {
+          "title": "string",
+          "manufacturer": "string",
+          "department": "string"
+        },
+        "pricing": {
+          "amount": "number",
+          "currency": "string"
+        },
+        "availability": {
+          "is_available": "boolean",
+          "warranty_period_months": "integer"
+        }
+      },
+      "expected": {
+        "item": {
+          "title": "Monitor",
+          "manufacturer": "Microsoft",
+          "department": "Wearables"
+        },
+        "pricing": {
+          "amount": 1226.24,
+          "currency": "$"
+        },
+        "availability": {
+          "is_available": true,
+          "warranty_period_months": null
+        }
+      },
+      "predicted_text": "{\n  \"item\": {\n    \"title\": \"Monitor by Microsoft\",\n    \"manufacturer\": \"Microsoft\",\n    \"department\": \"Wearables\"\n  },\n  \"pricing\": {\n    \"amount\": 1226.24,\n    \"currency\": \"USD\"\n  },\n  \"availability\": {\n    \"is_available\": true,\n    \"warranty_period_months\": 0\n  }\n}"
+    },
+    {
+      "split": "seen",
+      "id": "7e4e852e-3ad0-4f67-8575-6a0aa60ed166",
+      "domain": "ecommerce",
+      "schema_id": "ecom_product_nested_v1",
+      "primary_category": "hallucinated_information",
+      "all_categories": [
+        "hallucinated_information",
+        "nested_structure_error",
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [
+        "availability.warranty_period_months"
+      ],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.item.title: 'Monitor by Boat' != 'Monitor'",
+          "root.pricing.currency: 'USD' != '$'"
+        ],
+        "nested_errors": [
+          "root.item.title",
+          "root.pricing.currency",
+          "root.availability.warranty_period_months"
+        ]
+      },
+      "input": "Monitor by Boat in Electronics. Price: $380.38. Currently in stock.",
+      "schema": {
+        "item": {
+          "title": "string",
+          "manufacturer": "string",
+          "department": "string"
+        },
+        "pricing": {
+          "amount": "number",
+          "currency": "string"
+        },
+        "availability": {
+          "is_available": "boolean",
+          "warranty_period_months": "integer"
+        }
+      },
+      "expected": {
+        "item": {
+          "title": "Monitor",
+          "manufacturer": "Boat",
+          "department": "Electronics"
+        },
+        "pricing": {
+          "amount": 380.38,
+          "currency": "$"
+        },
+        "availability": {
+          "is_available": true,
+          "warranty_period_months": null
+        }
+      },
+      "predicted_text": "{\n  \"item\": {\n    \"title\": \"Monitor by Boat\",\n    \"manufacturer\": \"Boat\",\n    \"department\": \"Electronics\"\n  },\n  \"pricing\": {\n    \"amount\": 380.38,\n    \"currency\": \"USD\"\n  },\n  \"availability\": {\n    \"is_available\": true,\n    \"warranty_period_months\": 0\n  }\n}"
+    },
+    {
+      "split": "seen",
+      "id": "6bdbf842-2df5-4eee-89ee-6ab9043c11ca",
+      "domain": "finance",
+      "schema_id": "fin_transaction_flat_v1",
+      "primary_category": "missing_information",
+      "all_categories": [
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.currency: 'INR' != 'Rs.'"
+        ],
+        "nested_errors": []
+      },
+      "input": "On 2026-06-22, a payment of Rs. 21,502.96 was made to MakeMyTrip using Wallet. Reference: N/A.",
+      "schema": {
+        "merchant": "string",
+        "amount": "number",
+        "currency": "string",
+        "transaction_date": "date",
+        "payment_method": "string",
+        "reference_id": "string"
+      },
+      "expected": {
+        "merchant": "MakeMyTrip",
+        "amount": 21502.96,
+        "currency": "Rs.",
+        "transaction_date": "2026-06-22",
+        "payment_method": "Wallet",
+        "reference_id": null
+      },
+      "predicted_text": "{\n  \"merchant\": \"MakeMyTrip\",\n  \"amount\": 21502.96,\n  \"currency\": \"INR\",\n  \"transaction_date\": \"2026-06-22\",\n  \"payment_method\": \"Wallet\",\n  \"reference_id\": null\n}"
+    },
+    {
+      "split": "unseen-schema",
+      "id": "957a20a1-2a10-46c0-a060-4601949041b9",
+      "domain": "general",
+      "schema_id": "gen_person_synonym_v1",
+      "primary_category": "missing_information",
+      "all_categories": [
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.profession: 'Freelance Frontend Engineer' != 'freelance Frontend Engineer'"
+        ],
+        "nested_errors": []
+      },
+      "input": "Name: Rajesh. Age: 42. Location: Delhi. She is a freelance Frontend Engineer.",
+      "schema": {
+        "individual": "string",
+        "demographics": {
+          "age": "integer"
+        },
+        "contact_location": "string",
+        "profession": "string"
+      },
+      "expected": {
+        "individual": "Rajesh",
+        "demographics": {
+          "age": 42
+        },
+        "contact_location": "Delhi",
+        "profession": "freelance Frontend Engineer"
+      },
+      "predicted_text": "{\n  \"individual\": \"Rajesh\",\n  \"demographics\": {\n    \"age\": 42\n  },\n  \"contact_location\": \"Delhi\",\n  \"profession\": \"Freelance Frontend Engineer\"\n}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "144a206c-4637-423c-b2ca-a0bccaf2cccd",
+      "domain": "legal",
+      "schema_id": "legal_nda_terms_v1",
+      "primary_category": "missing_information",
+      "all_categories": [
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.disclosing_party: 'GreenLeaf Agro Ltd.' != 'GreenLeaf Agro Ltd. and Vertex Labs Inc.'",
+          "root.receiving_party: 'Vertex Labs Inc.' != 'GreenLeaf Agro Ltd. and Vertex Labs Inc.'"
+        ],
+        "nested_errors": []
+      },
+      "input": "Mutual NDA between GreenLeaf Agro Ltd. and Vertex Labs Inc. for 2 years. Excluded: publicly available information, information required to be disclosed by law.",
+      "schema": {
+        "disclosing_party": "string",
+        "receiving_party": "string",
+        "is_mutual": "boolean",
+        "confidentiality_years": "integer",
+        "exclusions": [
+          "string"
+        ]
+      },
+      "expected": {
+        "disclosing_party": "GreenLeaf Agro Ltd. and Vertex Labs Inc.",
+        "receiving_party": "GreenLeaf Agro Ltd. and Vertex Labs Inc.",
+        "is_mutual": true,
+        "confidentiality_years": 2,
+        "exclusions": [
+          "publicly available information",
+          "information required to be disclosed by law"
+        ]
+      },
+      "predicted_text": "{\n  \"disclosing_party\": \"GreenLeaf Agro Ltd.\",\n  \"receiving_party\": \"Vertex Labs Inc.\",\n  \"is_mutual\": true,\n  \"confidentiality_years\": 2,\n  \"exclusions\": [\n    \"publicly available information\",\n    \"information required to be disclosed by law\"\n  ]\n}"
+    },
+    {
+      "split": "unseen-schema",
+      "id": "bd450302-f22e-4d84-942f-019795123235",
+      "domain": "hr",
+      "schema_id": "hr_job_posting_v1",
+      "primary_category": "missing_information",
+      "all_categories": [
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.department: 'Data' != 'Data team'"
+        ],
+        "nested_errors": []
+      },
+      "input": "Hiring a Backend Developer for the Data team. On-site only. Minimum 14 years of experience. Must know Kafka, LangChain, and Docker.",
+      "schema": {
+        "job_title": "string",
+        "department": "string",
+        "remote_allowed": "boolean",
+        "min_experience_years": "integer",
+        "required_skills": [
+          "string"
+        ],
+        "application_deadline": "date"
+      },
+      "expected": {
+        "job_title": "Backend Developer",
+        "department": "Data team",
+        "remote_allowed": false,
+        "min_experience_years": 14,
+        "required_skills": [
+          "Kafka",
+          "LangChain",
+          "Docker"
+        ],
+        "application_deadline": null
+      },
+      "predicted_text": "{\n  \"job_title\": \"Backend Developer\",\n  \"department\": \"Data\",\n  \"remote_allowed\": false,\n  \"min_experience_years\": 14,\n  \"required_skills\": [\n    \"Kafka\",\n    \"LangChain\",\n    \"Docker\"\n  ],\n  \"application_deadline\": null\n}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "f33c8d09-3816-4bfd-a5c6-9fdea572ddcc",
+      "domain": "legal",
+      "schema_id": "legal_nda_terms_v1",
+      "primary_category": "missing_information",
+      "all_categories": [
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.disclosing_party: 'Horizon Logistics Ltd.' != 'Horizon Logistics Ltd. and BluePeak Solutions Pvt Ltd.'",
+          "root.receiving_party: 'BluePeak Solutions Pvt Ltd.' != 'Horizon Logistics Ltd. and BluePeak Solutions Pvt Ltd.'"
+        ],
+        "nested_errors": []
+      },
+      "input": "This mutual NDA is between Horizon Logistics Ltd. and BluePeak Solutions Pvt Ltd. Confidentiality lasts 6 years. Exclusions: independently developed information and information required to be disclosed by law.",
+      "schema": {
+        "disclosing_party": "string",
+        "receiving_party": "string",
+        "is_mutual": "boolean",
+        "confidentiality_years": "integer",
+        "exclusions": [
+          "string"
+        ]
+      },
+      "expected": {
+        "disclosing_party": "Horizon Logistics Ltd. and BluePeak Solutions Pvt Ltd.",
+        "receiving_party": "Horizon Logistics Ltd. and BluePeak Solutions Pvt Ltd.",
+        "is_mutual": true,
+        "confidentiality_years": 6,
+        "exclusions": [
+          "independently developed information",
+          "information required to be disclosed by law"
+        ]
+      },
+      "predicted_text": "{\n  \"disclosing_party\": \"Horizon Logistics Ltd.\",\n  \"receiving_party\": \"BluePeak Solutions Pvt Ltd.\",\n  \"is_mutual\": true,\n  \"confidentiality_years\": 6,\n  \"exclusions\": [\n    \"independently developed information\",\n    \"information required to be disclosed by law\"\n  ]\n}"
+    },
+    {
+      "split": "seen",
+      "id": "23126d0d-0b2f-447c-871d-bda365232f08",
+      "domain": "general",
+      "schema_id": "gen_person_nested_v1",
+      "primary_category": "missing_information",
+      "all_categories": [
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.role: 'ML Engineer' != 'ML Engineer at CRED'"
+        ],
+        "nested_errors": []
+      },
+      "input": "Anjali, 43, resides in Pune. Works as a ML Engineer at CRED.",
+      "schema": {
+        "person": {
+          "name": "string",
+          "age": "integer",
+          "location": "string"
+        },
+        "role": "string"
+      },
+      "expected": {
+        "person": {
+          "name": "Anjali",
+          "age": 43,
+          "location": "Pune"
+        },
+        "role": "ML Engineer at CRED"
+      },
+      "predicted_text": "{\n  \"person\": {\n    \"name\": \"Anjali\",\n    \"age\": 43,\n    \"location\": \"Pune\"\n  },\n  \"role\": \"ML Engineer\"\n}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "b3ffd5e7-6c0d-4791-8630-d3c7aec17422",
+      "domain": "legal",
+      "schema_id": "legal_contract_flat_v1",
+      "primary_category": "missing_information",
+      "all_categories": [
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.party_two: 'Vertex Labs Inc' != 'Vertex Labs Inc.'"
+        ],
+        "nested_errors": []
+      },
+      "input": "Agreement: Software License Agreement. Parties: BluePeak Solutions Pvt Ltd & Vertex Labs Inc.. Start date: 2026-09-28. Term: 84 months. Law: Telangana.",
+      "schema": {
+        "agreement_title": "string",
+        "party_one": "string",
+        "party_two": "string",
+        "effective_date": "date",
+        "term_months": "integer",
+        "governing_law": "string"
+      },
+      "expected": {
+        "agreement_title": "Software License Agreement",
+        "party_one": "BluePeak Solutions Pvt Ltd",
+        "party_two": "Vertex Labs Inc.",
+        "effective_date": "2026-09-28",
+        "term_months": 84,
+        "governing_law": "Telangana"
+      },
+      "predicted_text": "{\n  \"agreement_title\": \"Software License Agreement\",\n  \"party_one\": \"BluePeak Solutions Pvt Ltd\",\n  \"party_two\": \"Vertex Labs Inc\",\n  \"effective_date\": \"2026-09-28\",\n  \"term_months\": 84,\n  \"governing_law\": \"Telangana\"\n}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "b4268abf-1ee1-476b-a654-0c1adeb028d9",
+      "domain": "legal",
+      "schema_id": "legal_contract_flat_v1",
+      "primary_category": "missing_information",
+      "all_categories": [
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.party_two: 'NextGen Retail Pvt Ltd' != 'NextGen Retail Pvt Ltd.'"
+        ],
+        "nested_errors": []
+      },
+      "input": "Agreement: Master Services Agreement. Parties: StrideTech LLP & NextGen Retail Pvt Ltd.. Start date: 2026-03-12. Term: 84 months. Law: Maharashtra.",
+      "schema": {
+        "agreement_title": "string",
+        "party_one": "string",
+        "party_two": "string",
+        "effective_date": "date",
+        "term_months": "integer",
+        "governing_law": "string"
+      },
+      "expected": {
+        "agreement_title": "Master Services Agreement",
+        "party_one": "StrideTech LLP",
+        "party_two": "NextGen Retail Pvt Ltd.",
+        "effective_date": "2026-03-12",
+        "term_months": 84,
+        "governing_law": "Maharashtra"
+      },
+      "predicted_text": "{\n  \"agreement_title\": \"Master Services Agreement\",\n  \"party_one\": \"StrideTech LLP\",\n  \"party_two\": \"NextGen Retail Pvt Ltd\",\n  \"effective_date\": \"2026-03-12\",\n  \"term_months\": 84,\n  \"governing_law\": \"Maharashtra\"\n}"
+    },
+    {
+      "split": "unseen-schema",
+      "id": "aec76743-b40e-4ba7-a31d-a04ffc84abd2",
+      "domain": "finance",
+      "schema_id": "fin_transaction_synonym_v1",
+      "primary_category": "missing_information",
+      "all_categories": [
+        "missing_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [
+          "root.utrNumber"
+        ],
+        "wrong_values": [],
+        "nested_errors": []
+      },
+      "input": "On 2025-10-16, a payment of Rs. 604.38 was made to Amazon using Wallet. Reference: TXN814503.",
+      "schema": {
+        "payee": "string",
+        "chargeDetails": {
+          "totalDebited": "number",
+          "currency": "string",
+          "settledDate": "date"
+        },
+        "instrument": "string",
+        "utrNumber": "string"
+      },
+      "expected": {
+        "payee": "Amazon",
+        "chargeDetails": {
+          "totalDebited": 604.38,
+          "currency": "Rs.",
+          "settledDate": "2025-10-16"
+        },
+        "instrument": "Wallet",
+        "utrNumber": "TXN814503"
+      },
+      "predicted_text": "{\n  \"payee\": \"Amazon\",\n  \"chargeDetails\": {\n    \"totalDebited\": 604.38,\n    \"currency\": \"Rs.\",\n    \"settledDate\": \"2025-10-16\"\n  },\n  \"instrument\": \"Wallet\",\n  \"utrNumber\": null\n}"
+    },
+    {
+      "split": "seen",
+      "id": "c5d2e575-eada-400f-9baa-b8416121a909",
+      "domain": "ecommerce",
+      "schema_id": "ecom_product_flat_v1",
+      "primary_category": "missing_information",
+      "all_categories": [
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.currency: 'USD' != '$'"
+        ],
+        "nested_errors": []
+      },
+      "input": "Laptop by Asus in Electronics. Price: $482.91. Currently in stock.",
+      "schema": {
+        "product_name": "string",
+        "brand": "string",
+        "category": "string",
+        "price": "number",
+        "currency": "string",
+        "in_stock": "boolean",
+        "warranty_months": "integer"
+      },
+      "expected": {
+        "product_name": "Laptop",
+        "brand": "Asus",
+        "category": "Electronics",
+        "price": 482.91,
+        "currency": "$",
+        "in_stock": true,
+        "warranty_months": null
+      },
+      "predicted_text": "{\n  \"product_name\": \"Laptop\",\n  \"brand\": \"Asus\",\n  \"category\": \"Electronics\",\n  \"price\": 482.91,\n  \"currency\": \"USD\",\n  \"in_stock\": true,\n  \"warranty_months\": null\n}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "04ed915f-ef7f-4320-b822-dd28d953b02a",
+      "domain": "legal",
+      "schema_id": "legal_contract_flat_v1",
+      "primary_category": "missing_information",
+      "all_categories": [
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.party_two: 'NextGen Retail Pvt Ltd' != 'NextGen Retail Pvt Ltd.'"
+        ],
+        "nested_errors": []
+      },
+      "input": "Agreement: Consulting Agreement. Parties: BluePeak Solutions Pvt Ltd & NextGen Retail Pvt Ltd.. Start date: 2026-08-26. Term: 60 months. Law: Maharashtra.",
+      "schema": {
+        "agreement_title": "string",
+        "party_one": "string",
+        "party_two": "string",
+        "effective_date": "date",
+        "term_months": "integer",
+        "governing_law": "string"
+      },
+      "expected": {
+        "agreement_title": "Consulting Agreement",
+        "party_one": "BluePeak Solutions Pvt Ltd",
+        "party_two": "NextGen Retail Pvt Ltd.",
+        "effective_date": "2026-08-26",
+        "term_months": 60,
+        "governing_law": "Maharashtra"
+      },
+      "predicted_text": "{\n  \"agreement_title\": \"Consulting Agreement\",\n  \"party_one\": \"BluePeak Solutions Pvt Ltd\",\n  \"party_two\": \"NextGen Retail Pvt Ltd\",\n  \"effective_date\": \"2026-08-26\",\n  \"term_months\": 60,\n  \"governing_law\": \"Maharashtra\"\n}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "2166398b-f288-49f8-ac0c-bb28055ad01c",
+      "domain": "legal",
+      "schema_id": "legal_obligations_v1",
+      "primary_category": "schema_mismatch",
+      "all_categories": [
+        "schema_mismatch",
+        "nested_structure_error",
+        "hallucinated_information",
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "root.obligations[1].due_date: date must be YYYY-MM-DD, got '30 days'",
+      "extra_keys": [],
+      "value_conflicts": [
+        "obligations[1].due_date"
+      ],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.obligations[0].responsible_party: 'The ClearPath Financial Services' != 'ClearPath Financial Services'",
+          "root.obligations[1].responsible_party: 'The Vertex Labs Inc.' != 'Vertex Labs Inc.'"
+        ],
+        "nested_errors": [
+          "root.obligations[0].responsible_party",
+          "root.obligations[1].responsible_party",
+          "root.obligations[1].due_date"
+        ]
+      },
+      "input": "The ClearPath Financial Services must complete onboarding by 2025-06-14. The Vertex Labs Inc. must settle the invoice within 30 days. The agreement auto-renews annually.",
+      "schema": {
+        "obligations": [
+          {
+            "responsible_party": "string",
+            "action": "string",
+            "due_date": "date"
+          }
+        ],
+        "auto_renewal": "boolean",
+        "penalty_clause": "string"
+      },
+      "expected": {
+        "obligations": [
+          {
+            "responsible_party": "ClearPath Financial Services",
+            "action": "complete onboarding",
+            "due_date": "2025-06-14"
+          },
+          {
+            "responsible_party": "Vertex Labs Inc.",
+            "action": "settle the invoice",
+            "due_date": null
+          }
+        ],
+        "auto_renewal": true,
+        "penalty_clause": null
+      },
+      "predicted_text": "{\n  \"obligations\": [\n    {\n      \"responsible_party\": \"The ClearPath Financial Services\",\n      \"action\": \"complete onboarding\",\n      \"due_date\": \"2025-06-14\"\n    },\n    {\n      \"responsible_party\": \"The Vertex Labs Inc.\",\n      \"action\": \"settle the invoice\",\n      \"due_date\": \"30 days\"\n    }\n  ],\n  \"auto_renewal\": true,\n  \"penalty_clause\": null\n}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "e569ff2c-db21-4b1a-8fb4-0ae4bcbe387b",
+      "domain": "legal",
+      "schema_id": "legal_obligations_v1",
+      "primary_category": "schema_mismatch",
+      "all_categories": [
+        "schema_mismatch",
+        "nested_structure_error",
+        "hallucinated_information",
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "root.obligations[1].due_date: date must be YYYY-MM-DD, got '30 days'",
+      "extra_keys": [],
+      "value_conflicts": [
+        "obligations[1].due_date"
+      ],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.obligations[1].action: 'settle invoice' != 'settle the invoice'"
+        ],
+        "nested_errors": [
+          "root.obligations[1].action",
+          "root.obligations[1].due_date"
+        ]
+      },
+      "input": "The Vertex Labs Inc. must submit monthly reports by 2025-06-15. The Apex Diagnostics must settle the invoice within 30 days. The agreement auto-renews annually.",
+      "schema": {
+        "obligations": [
+          {
+            "responsible_party": "string",
+            "action": "string",
+            "due_date": "date"
+          }
+        ],
+        "auto_renewal": "boolean",
+        "penalty_clause": "string"
+      },
+      "expected": {
+        "obligations": [
+          {
+            "responsible_party": "Vertex Labs Inc.",
+            "action": "submit monthly reports",
+            "due_date": "2025-06-15"
+          },
+          {
+            "responsible_party": "Apex Diagnostics",
+            "action": "settle the invoice",
+            "due_date": null
+          }
+        ],
+        "auto_renewal": true,
+        "penalty_clause": null
+      },
+      "predicted_text": "{\n  \"obligations\": [\n    {\n      \"responsible_party\": \"Vertex Labs Inc.\",\n      \"action\": \"submit monthly reports\",\n      \"due_date\": \"2025-06-15\"\n    },\n    {\n      \"responsible_party\": \"Apex Diagnostics\",\n      \"action\": \"settle invoice\",\n      \"due_date\": \"30 days\"\n    }\n  ],\n  \"auto_renewal\": true,\n  \"penalty_clause\": null\n}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "e329afff-9651-4607-8719-7ee262fe65e2",
+      "domain": "legal",
+      "schema_id": "legal_obligations_v1",
+      "primary_category": "schema_mismatch",
+      "all_categories": [
+        "schema_mismatch",
+        "nested_structure_error",
+        "hallucinated_information",
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "root.obligations[1].due_date: date must be YYYY-MM-DD, got '30 days'",
+      "extra_keys": [],
+      "value_conflicts": [
+        "obligations[1].due_date"
+      ],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.obligations[1].action: 'settle invoice' != 'settle the invoice within 30 days'"
+        ],
+        "nested_errors": [
+          "root.obligations[1].action",
+          "root.obligations[1].due_date"
+        ]
+      },
+      "input": "The StrideTech LLP must deliver hardware units by 2026-04-18. The Apex Diagnostics must settle the invoice within 30 days. The agreement auto-renews annually.",
+      "schema": {
+        "obligations": [
+          {
+            "responsible_party": "string",
+            "action": "string",
+            "due_date": "date"
+          }
+        ],
+        "auto_renewal": "boolean",
+        "penalty_clause": "string"
+      },
+      "expected": {
+        "obligations": [
+          {
+            "responsible_party": "StrideTech LLP",
+            "action": "deliver hardware units",
+            "due_date": "2026-04-18"
+          },
+          {
+            "responsible_party": "Apex Diagnostics",
+            "action": "settle the invoice within 30 days",
+            "due_date": null
+          }
+        ],
+        "auto_renewal": true,
+        "penalty_clause": null
+      },
+      "predicted_text": "{\n  \"obligations\": [\n    {\n      \"responsible_party\": \"StrideTech LLP\",\n      \"action\": \"deliver hardware units\",\n      \"due_date\": \"2026-04-18\"\n    },\n    {\n      \"responsible_party\": \"Apex Diagnostics\",\n      \"action\": \"settle invoice\",\n      \"due_date\": \"30 days\"\n    }\n  ],\n  \"auto_renewal\": true,\n  \"penalty_clause\": null\n}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "24ed3f72-05d3-4188-ab77-f79bed4342fa",
+      "domain": "legal",
+      "schema_id": "legal_obligations_v1",
+      "primary_category": "schema_mismatch",
+      "all_categories": [
+        "schema_mismatch",
+        "nested_structure_error",
+        "hallucinated_information",
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "root.obligations[1].due_date: date must be YYYY-MM-DD, got '30 days'",
+      "extra_keys": [],
+      "value_conflicts": [
+        "obligations[1].due_date"
+      ],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.obligations[0].responsible_party: 'The BluePeak Solutions Pvt Ltd' != 'BluePeak Solutions Pvt Ltd'",
+          "root.obligations[1].responsible_party: 'The NextGen Retail Pvt Ltd' != 'NextGen Retail Pvt Ltd.'"
+        ],
+        "nested_errors": [
+          "root.obligations[0].responsible_party",
+          "root.obligations[1].responsible_party",
+          "root.obligations[1].due_date"
+        ]
+      },
+      "input": "The BluePeak Solutions Pvt Ltd must provide system access by 2025-03-23. The NextGen Retail Pvt Ltd. must settle the invoice within 30 days. The agreement auto-renews annually.",
+      "schema": {
+        "obligations": [
+          {
+            "responsible_party": "string",
+            "action": "string",
+            "due_date": "date"
+          }
+        ],
+        "auto_renewal": "boolean",
+        "penalty_clause": "string"
+      },
+      "expected": {
+        "obligations": [
+          {
+            "responsible_party": "BluePeak Solutions Pvt Ltd",
+            "action": "provide system access",
+            "due_date": "2025-03-23"
+          },
+          {
+            "responsible_party": "NextGen Retail Pvt Ltd.",
+            "action": "settle the invoice",
+            "due_date": null
+          }
+        ],
+        "auto_renewal": true,
+        "penalty_clause": null
+      },
+      "predicted_text": "{\n  \"obligations\": [\n    {\n      \"responsible_party\": \"The BluePeak Solutions Pvt Ltd\",\n      \"action\": \"provide system access\",\n      \"due_date\": \"2025-03-23\"\n    },\n    {\n      \"responsible_party\": \"The NextGen Retail Pvt Ltd\",\n      \"action\": \"settle the invoice\",\n      \"due_date\": \"30 days\"\n    }\n  ],\n  \"auto_renewal\": true,\n  \"penalty_clause\": null\n}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "5968f71a-a697-4704-ab54-ce974be3a4f1",
+      "domain": "legal",
+      "schema_id": "legal_obligations_v1",
+      "primary_category": "schema_mismatch",
+      "all_categories": [
+        "schema_mismatch",
+        "nested_structure_error",
+        "hallucinated_information",
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "root.obligations[1].due_date: date must be YYYY-MM-DD, got '30 days'",
+      "extra_keys": [],
+      "value_conflicts": [
+        "obligations[1].due_date"
+      ],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.obligations[0].responsible_party: 'The ClearPath Financial Services' != 'ClearPath Financial Services'",
+          "root.obligations[1].responsible_party: 'The ClearPath Financial Services' != 'ClearPath Financial Services'"
+        ],
+        "nested_errors": [
+          "root.obligations[0].responsible_party",
+          "root.obligations[1].responsible_party",
+          "root.obligations[1].due_date"
+        ]
+      },
+      "input": "The ClearPath Financial Services must deliver hardware units by 2026-08-24. The ClearPath Financial Services must settle the invoice within 30 days. The agreement does not auto-renew.",
+      "schema": {
+        "obligations": [
+          {
+            "responsible_party": "string",
+            "action": "string",
+            "due_date": "date"
+          }
+        ],
+        "auto_renewal": "boolean",
+        "penalty_clause": "string"
+      },
+      "expected": {
+        "obligations": [
+          {
+            "responsible_party": "ClearPath Financial Services",
+            "action": "deliver hardware units",
+            "due_date": "2026-08-24"
+          },
+          {
+            "responsible_party": "ClearPath Financial Services",
+            "action": "settle the invoice",
+            "due_date": null
+          }
+        ],
+        "auto_renewal": false,
+        "penalty_clause": null
+      },
+      "predicted_text": "{\n  \"obligations\": [\n    {\n      \"responsible_party\": \"The ClearPath Financial Services\",\n      \"action\": \"deliver hardware units\",\n      \"due_date\": \"2026-08-24\"\n    },\n    {\n      \"responsible_party\": \"The ClearPath Financial Services\",\n      \"action\": \"settle the invoice\",\n      \"due_date\": \"30 days\"\n    }\n  ],\n  \"auto_renewal\": false,\n  \"penalty_clause\": null\n}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "926a8b25-942d-46d7-9824-c34385c0d7d8",
+      "domain": "legal",
+      "schema_id": "legal_obligations_v1",
+      "primary_category": "schema_mismatch",
+      "all_categories": [
+        "schema_mismatch",
+        "nested_structure_error",
+        "hallucinated_information",
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "root.obligations[1].due_date: date must be YYYY-MM-DD, got '30 days'",
+      "extra_keys": [],
+      "value_conflicts": [
+        "obligations[1].due_date"
+      ],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.obligations[1].action: 'settle invoice' != 'settle the invoice'"
+        ],
+        "nested_errors": [
+          "root.obligations[1].action",
+          "root.obligations[1].due_date"
+        ]
+      },
+      "input": "The Horizon Logistics Ltd. must deliver hardware units by 2025-03-02. The ClearPath Financial Services must settle the invoice within 30 days. The agreement does not auto-renew.",
+      "schema": {
+        "obligations": [
+          {
+            "responsible_party": "string",
+            "action": "string",
+            "due_date": "date"
+          }
+        ],
+        "auto_renewal": "boolean",
+        "penalty_clause": "string"
+      },
+      "expected": {
+        "obligations": [
+          {
+            "responsible_party": "Horizon Logistics Ltd.",
+            "action": "deliver hardware units",
+            "due_date": "2025-03-02"
+          },
+          {
+            "responsible_party": "ClearPath Financial Services",
+            "action": "settle the invoice",
+            "due_date": null
+          }
+        ],
+        "auto_renewal": false,
+        "penalty_clause": null
+      },
+      "predicted_text": "{\n  \"obligations\": [\n    {\n      \"responsible_party\": \"Horizon Logistics Ltd.\",\n      \"action\": \"deliver hardware units\",\n      \"due_date\": \"2025-03-02\"\n    },\n    {\n      \"responsible_party\": \"ClearPath Financial Services\",\n      \"action\": \"settle invoice\",\n      \"due_date\": \"30 days\"\n    }\n  ],\n  \"auto_renewal\": false,\n  \"penalty_clause\": null\n}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "de057b9f-57a1-4e9c-8276-3b11e6bcc130",
+      "domain": "legal",
+      "schema_id": "legal_obligations_v1",
+      "primary_category": "schema_mismatch",
+      "all_categories": [
+        "schema_mismatch",
+        "nested_structure_error",
+        "hallucinated_information",
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "root.obligations[1].due_date: date must be YYYY-MM-DD, got '30 days'",
+      "extra_keys": [],
+      "value_conflicts": [
+        "obligations[1].due_date"
+      ],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.obligations[0].responsible_party: 'The GreenLeaf Agro Ltd.' != 'GreenLeaf Agro Ltd.'",
+          "root.obligations[1].responsible_party: 'The GreenLeaf Agro Ltd.' != 'GreenLeaf Agro Ltd.'"
+        ],
+        "nested_errors": [
+          "root.obligations[0].responsible_party",
+          "root.obligations[1].responsible_party",
+          "root.obligations[1].due_date"
+        ]
+      },
+      "input": "The GreenLeaf Agro Ltd. must submit monthly reports by 2025-03-05. The GreenLeaf Agro Ltd. must settle the invoice within 30 days. The agreement auto-renews annually.",
+      "schema": {
+        "obligations": [
+          {
+            "responsible_party": "string",
+            "action": "string",
+            "due_date": "date"
+          }
+        ],
+        "auto_renewal": "boolean",
+        "penalty_clause": "string"
+      },
+      "expected": {
+        "obligations": [
+          {
+            "responsible_party": "GreenLeaf Agro Ltd.",
+            "action": "submit monthly reports",
+            "due_date": "2025-03-05"
+          },
+          {
+            "responsible_party": "GreenLeaf Agro Ltd.",
+            "action": "settle the invoice",
+            "due_date": null
+          }
+        ],
+        "auto_renewal": true,
+        "penalty_clause": null
+      },
+      "predicted_text": "{\n  \"obligations\": [\n    {\n      \"responsible_party\": \"The GreenLeaf Agro Ltd.\",\n      \"action\": \"submit monthly reports\",\n      \"due_date\": \"2025-03-05\"\n    },\n    {\n      \"responsible_party\": \"The GreenLeaf Agro Ltd.\",\n      \"action\": \"settle the invoice\",\n      \"due_date\": \"30 days\"\n    }\n  ],\n  \"auto_renewal\": true,\n  \"penalty_clause\": null\n}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "72fd005e-ee06-472e-97b8-8154e3071758",
+      "domain": "legal",
+      "schema_id": "legal_obligations_v1",
+      "primary_category": "schema_mismatch",
+      "all_categories": [
+        "schema_mismatch",
+        "nested_structure_error",
+        "hallucinated_information",
+        "missing_information"
+      ],
+      "compliance_error": "root.obligations[1].due_date: date must be YYYY-MM-DD, got '30 days'",
+      "extra_keys": [],
+      "value_conflicts": [
+        "obligations[1].due_date"
+      ],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [],
+        "nested_errors": [
+          "root.obligations[1].due_date"
+        ]
+      },
+      "input": "The DataBridge Analytics Inc. must provide system access by 2025-02-04. The Horizon Logistics Ltd. must settle the invoice within 30 days. The agreement does not auto-renew.",
+      "schema": {
+        "obligations": [
+          {
+            "responsible_party": "string",
+            "action": "string",
+            "due_date": "date"
+          }
+        ],
+        "auto_renewal": "boolean",
+        "penalty_clause": "string"
+      },
+      "expected": {
+        "obligations": [
+          {
+            "responsible_party": "DataBridge Analytics Inc.",
+            "action": "provide system access",
+            "due_date": "2025-02-04"
+          },
+          {
+            "responsible_party": "Horizon Logistics Ltd.",
+            "action": "settle the invoice",
+            "due_date": null
+          }
+        ],
+        "auto_renewal": false,
+        "penalty_clause": null
+      },
+      "predicted_text": "{\n  \"obligations\": [\n    {\n      \"responsible_party\": \"DataBridge Analytics Inc.\",\n      \"action\": \"provide system access\",\n      \"due_date\": \"2025-02-04\"\n    },\n    {\n      \"responsible_party\": \"Horizon Logistics Ltd.\",\n      \"action\": \"settle the invoice\",\n      \"due_date\": \"30 days\"\n    }\n  ],\n  \"auto_renewal\": false,\n  \"penalty_clause\": null\n}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "639518cc-989e-44c0-bf07-1746feba7fa9",
+      "domain": "legal",
+      "schema_id": "legal_obligations_v1",
+      "primary_category": "schema_mismatch",
+      "all_categories": [
+        "schema_mismatch",
+        "nested_structure_error",
+        "hallucinated_information",
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "root.obligations[1].due_date: date must be YYYY-MM-DD, got '30 days'",
+      "extra_keys": [],
+      "value_conflicts": [
+        "obligations[1].due_date"
+      ],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.obligations[1].action: 'settle invoice' != 'settle the invoice'"
+        ],
+        "nested_errors": [
+          "root.obligations[1].action",
+          "root.obligations[1].due_date"
+        ]
+      },
+      "input": "The Horizon Logistics Ltd. must provide system access by 2026-01-13. The Apex Diagnostics must settle the invoice within 30 days. The agreement does not auto-renew.",
+      "schema": {
+        "obligations": [
+          {
+            "responsible_party": "string",
+            "action": "string",
+            "due_date": "date"
+          }
+        ],
+        "auto_renewal": "boolean",
+        "penalty_clause": "string"
+      },
+      "expected": {
+        "obligations": [
+          {
+            "responsible_party": "Horizon Logistics Ltd.",
+            "action": "provide system access",
+            "due_date": "2026-01-13"
+          },
+          {
+            "responsible_party": "Apex Diagnostics",
+            "action": "settle the invoice",
+            "due_date": null
+          }
+        ],
+        "auto_renewal": false,
+        "penalty_clause": null
+      },
+      "predicted_text": "{\n  \"obligations\": [\n    {\n      \"responsible_party\": \"Horizon Logistics Ltd.\",\n      \"action\": \"provide system access\",\n      \"due_date\": \"2026-01-13\"\n    },\n    {\n      \"responsible_party\": \"Apex Diagnostics\",\n      \"action\": \"settle invoice\",\n      \"due_date\": \"30 days\"\n    }\n  ],\n  \"auto_renewal\": false,\n  \"penalty_clause\": null\n}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "0e9ed915-4927-4de3-957c-526148a35a6e",
+      "domain": "legal",
+      "schema_id": "legal_obligations_v1",
+      "primary_category": "schema_mismatch",
+      "all_categories": [
+        "schema_mismatch",
+        "nested_structure_error",
+        "hallucinated_information",
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "root.obligations[1].due_date: date must be YYYY-MM-DD, got '30 days'",
+      "extra_keys": [],
+      "value_conflicts": [
+        "obligations[1].due_date"
+      ],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.obligations[1].action: 'settle invoice' != 'settle the invoice'"
+        ],
+        "nested_errors": [
+          "root.obligations[1].action",
+          "root.obligations[1].due_date"
+        ]
+      },
+      "input": "The Apex Diagnostics must complete onboarding by 2025-05-28. The StrideTech LLP must settle the invoice within 30 days. The agreement auto-renews annually.",
+      "schema": {
+        "obligations": [
+          {
+            "responsible_party": "string",
+            "action": "string",
+            "due_date": "date"
+          }
+        ],
+        "auto_renewal": "boolean",
+        "penalty_clause": "string"
+      },
+      "expected": {
+        "obligations": [
+          {
+            "responsible_party": "Apex Diagnostics",
+            "action": "complete onboarding",
+            "due_date": "2025-05-28"
+          },
+          {
+            "responsible_party": "StrideTech LLP",
+            "action": "settle the invoice",
+            "due_date": null
+          }
+        ],
+        "auto_renewal": true,
+        "penalty_clause": null
+      },
+      "predicted_text": "{\n  \"obligations\": [\n    {\n      \"responsible_party\": \"Apex Diagnostics\",\n      \"action\": \"complete onboarding\",\n      \"due_date\": \"2025-05-28\"\n    },\n    {\n      \"responsible_party\": \"StrideTech LLP\",\n      \"action\": \"settle invoice\",\n      \"due_date\": \"30 days\"\n    }\n  ],\n  \"auto_renewal\": true,\n  \"penalty_clause\": null\n}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "25289f01-145a-4dc6-876e-bd35330c4daa",
+      "domain": "legal",
+      "schema_id": "legal_obligations_v1",
+      "primary_category": "schema_mismatch",
+      "all_categories": [
+        "schema_mismatch",
+        "nested_structure_error",
+        "hallucinated_information",
+        "missing_information",
+        "incorrect_information"
+      ],
+      "compliance_error": "root.obligations[1].due_date: date must be YYYY-MM-DD, got '30 days'",
+      "extra_keys": [],
+      "value_conflicts": [
+        "obligations[1].due_date"
+      ],
+      "diffs": {
+        "type_errors": [],
+        "missing": [],
+        "wrong_values": [
+          "root.obligations[1].action: 'settle invoice' != 'settle the invoice'"
+        ],
+        "nested_errors": [
+          "root.obligations[1].action",
+          "root.obligations[1].due_date"
+        ]
+      },
+      "input": "The GreenLeaf Agro Ltd. must deliver hardware units by 2025-05-22. The StrideTech LLP must settle the invoice within 30 days. The agreement auto-renews annually.",
+      "schema": {
+        "obligations": [
+          {
+            "responsible_party": "string",
+            "action": "string",
+            "due_date": "date"
+          }
+        ],
+        "auto_renewal": "boolean",
+        "penalty_clause": "string"
+      },
+      "expected": {
+        "obligations": [
+          {
+            "responsible_party": "GreenLeaf Agro Ltd.",
+            "action": "deliver hardware units",
+            "due_date": "2025-05-22"
+          },
+          {
+            "responsible_party": "StrideTech LLP",
+            "action": "settle the invoice",
+            "due_date": null
+          }
+        ],
+        "auto_renewal": true,
+        "penalty_clause": null
+      },
+      "predicted_text": "{\n  \"obligations\": [\n    {\n      \"responsible_party\": \"GreenLeaf Agro Ltd.\",\n      \"action\": \"deliver hardware units\",\n      \"due_date\": \"2025-05-22\"\n    },\n    {\n      \"responsible_party\": \"StrideTech LLP\",\n      \"action\": \"settle invoice\",\n      \"due_date\": \"30 days\"\n    }\n  ],\n  \"auto_renewal\": true,\n  \"penalty_clause\": null\n}"
+    },
+    {
+      "split": "unseen-domain",
+      "id": "e26ee931-60c8-477d-a58c-b2097c8c6690",
+      "domain": "legal",
+      "schema_id": "legal_obligations_v1",
+      "primary_category": "nested_structure_error",
+      "all_categories": [
+        "nested_structure_error",
+        "missing_information"
+      ],
+      "compliance_error": "",
+      "extra_keys": [],
+      "value_conflicts": [],
+      "diffs": {
+        "type_errors": [],
+        "missing": [
+          "root.obligations"
+        ],
+        "wrong_values": [],
+        "nested_errors": [
+          "root.obligations (len 1 != 2)"
+        ]
+      },
+      "input": "Apex Diagnostics is obligated to provide system access by 2026-04-14. StrideTech LLP to review and approve deliverables. Auto-renewal: No.",
+      "schema": {
+        "obligations": [
+          {
+            "responsible_party": "string",
+            "action": "string",
+            "due_date": "date"
+          }
+        ],
+        "auto_renewal": "boolean",
+        "penalty_clause": "string"
+      },
+      "expected": {
+        "obligations": [
+          {
+            "responsible_party": "Apex Diagnostics",
+            "action": "provide system access",
+            "due_date": "2026-04-14"
+          },
+          {
+            "responsible_party": "StrideTech LLP",
+            "action": "review and approve deliverables",
+            "due_date": null
+          }
+        ],
+        "auto_renewal": false,
+        "penalty_clause": null
+      },
+      "predicted_text": "{\n  \"obligations\": [\n    {\n      \"responsible_party\": \"Apex Diagnostics\",\n      \"action\": \"provide system access\",\n      \"due_date\": \"2026-04-14\"\n    }\n  ],\n  \"auto_renewal\": false,\n  \"penalty_clause\": null\n}"
+    }
+  ]
+}

@@ -79,8 +79,8 @@ GROQ_API_KEYS    = _collect_keys("GROQ_API_KEY", "GROQ_API_KEYS", "GROQ_API_KEY"
 GOOGLE_API_KEYS  = _collect_keys("GOOGLE_API_KEY", "GOOGLE_API_KEYS", "GOOGLE_API_KEY")
 
 TEACHER_PRIMARY        = os.getenv("TEACHER_PRIMARY", "both")
-TEACHER_MODEL_GROQ     = os.getenv("TEACHER_MODEL_GROQ",    "llama-3.3-70b-versatile")
-TEACHER_MODEL_GEMINI   = os.getenv("TEACHER_MODEL_GEMINI",  "gemini-2.0-flash")
+TEACHER_MODEL_GROQ     = os.getenv("TEACHER_MODEL_GROQ",    "openai/gpt-oss-20b")
+TEACHER_MODEL_GEMINI   = os.getenv("TEACHER_MODEL_GEMINI",  "gemini-3.1-flash-lite")
 
 MAX_RETRIES       = int(os.getenv("MAX_RETRIES",   "3"))
 REQUEST_DELAY     = float(os.getenv("REQUEST_DELAY_SECONDS", "2.0"))

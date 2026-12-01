@@ -1,0 +1,27 @@
+{
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "gpu": "Tesla T4",
+  "dtype": "fp32_lora_4bit_fp16",
+  "train_examples": 1900,
+  "val_examples": 750,
+  "training_time_min": 66.47,
+  "peak_gpu_memory_gb": 1.89,
+  "train_metrics": {
+    "train_runtime": 3987.7706,
+    "train_samples_per_second": 1.429,
+    "train_steps_per_second": 0.09,
+    "total_flos": 1.1883618097219584e+16,
+    "train_loss": 0.20792471060231954,
+    "epoch": 3.0
+  },
+  "eval_metrics": {
+    "eval_loss": 0.125263050198555,
+    "eval_runtime": 102.8774,
+    "eval_samples_per_second": 7.29,
+    "eval_steps_per_second": 3.645,
+    "eval_entropy": 0.12835084126393,
+    "eval_mean_token_accuracy": 0.9524796326955159,
+    "eval_num_tokens": 1348737.0,
+    "epoch": 3.0
+  }
+}

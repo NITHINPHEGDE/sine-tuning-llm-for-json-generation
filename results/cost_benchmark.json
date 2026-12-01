@@ -1,0 +1,29 @@
+{
+  "token_stats": {
+    "n_examples": 2350,
+    "avg_input_tokens": 145.6,
+    "avg_output_tokens": 49.5
+  },
+  "local_fine_tuned": {
+    "model": "qwen2.5-1.5b-structured (Q4_K_M)",
+    "cost_per_1k_requests_usd": 0.0221,
+    "cloud_t4_cost_per_1k_requests_usd": 0.082,
+    "avg_latency_s": 0.843,
+    "throughput_req_per_s": 1.19,
+    "memory_vram_mb": 1057.2,
+    "seen_exact_match_pct": 70.4,
+    "seen_field_f1": 0.9384,
+    "constrained_seen_f1": 0.9464
+  },
+  "teacher_apis": {
+    "gpt4o_mini_cost_per_1k_requests_usd": 0.0515,
+    "gpt4o_cost_per_1k_requests_usd": 0.859,
+    "typical_latency_s": "0.8 - 2.0",
+    "local_memory_mb": 0
+  },
+  "assumptions": {
+    "local_hardware_amortization_per_hr_usd": 0.08,
+    "electricity_per_hr_usd": 0.0144,
+    "cloud_t4_rental_per_hr_usd": 0.35
+  }
+}
